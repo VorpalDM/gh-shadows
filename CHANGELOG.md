@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed the dnd5e compatibility bound that blocked module use in 6.x worlds. Kept Foundry 14.369 as the minimum and generation 14 as the core maximum.
+- Added build checks for core and system version bounds, release URLs, pack types, exact archive paths, and LevelDB manifests.
+- Published the module ZIP and matching manifest through the existing private repository. Documented authenticated downloads and the SFTP upgrade path.
+- Kept all compendium documents, IDs, links and map textures from 0.1.0.
+
 ## 0.1.0 development build
 
 - Extracted and examined all three city map sheets. Established the keyed-plan datum, an Undercity affine fit, and a provisional transfer of the supplied 500-foot scale.

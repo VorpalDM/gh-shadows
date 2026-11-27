@@ -4,12 +4,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compilePack, extractPack } from "@foundryvtt/foundryvtt-cli";
 import { MODULE, assemble, loadSources, readJson } from "./documents.mjs";
+import { validateReleaseManifest } from "./release-manifest.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const work = await mkdtemp(path.join(root, "build", "module-"));
 const source = path.join(root, "module", MODULE);
 const staged = path.join(work, MODULE);
 const data = await loadSources();
+validateReleaseManifest(data.manifest);
 const content = assemble(data);
 const collection = { Adventure: "adventures", Scene: "scenes", JournalEntry: "journal" };
 const writeJson = (file, value) => writeFile(file, JSON.stringify(value, null, 2) + "\n");
@@ -56,6 +58,7 @@ function cliSource(document, collectionName) {
 for (const pack of data.manifest.packs) {
   assert.match(pack.path, /^packs\/[a-z]+$/);
   const documents = content[pack.name];
+  assert(documents.length > 0, `Empty source pack: ${pack.name}`);
   const input = path.join(work, "documents", pack.name);
   const output = path.join(staged, pack.path);
   const readback = path.join(work, "readback", pack.name);
@@ -68,6 +71,8 @@ for (const pack of data.manifest.packs) {
   const files = await readdir(readback);
   const extracted = await Promise.all(files.map(file => readJson(path.join(readback, file))));
   assert.deepEqual(snapshot(extracted), snapshot(documents), `${pack.name} round trip`);
+  assert.deepEqual(extracted.map(doc => doc._key).sort(), documents.map(doc =>
+    `!${collection[pack.type]}!${doc._id}`).sort(), `${pack.name} document types and keys`);
   console.log(`${pack.name}: ${documents.length} documents compiled and verified`);
 }
 const notes = content.adventures[0].scenes[0].notes.length;

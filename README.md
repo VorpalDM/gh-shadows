@@ -2,14 +2,17 @@
 
 Private D&D campaign module for Foundry VTT v14 and dnd5e 6.x. This Release 0.1 development build contains a 30-foot-grid study of the north Citadel approach, an aligned Undercity layer, a separate Service Court calibration scene, and a 1989 source index with GM-only journals.
 
-## Install the development build
+## Install or upgrade
 
-1. Extract the `greyhawk-shadows` folder from the module ZIP into the Foundry user-data `Data/modules/` directory. The manifest should be at `Data/modules/greyhawk-shadows/module.json`.
-2. Open a disposable dnd5e 6.x world on Foundry v14.371 and enable the module from Manage Modules.
-3. Open **Greyhawk Adventures**, choose **Cartographic Foundation**, and import the Adventure. Its journals and notes use the coordinated document IDs.
-4. Open **High Quarter · North Citadel Approach** from the Scenes directory. Inspect the Streets and Undercity layers with Foundry’s native level controls. The Scenes companion pack offers direct art inspection. Use the Adventure import when you need linked location notes.
+1. Download `greyhawk-shadows-0.1.1.zip` from the private GitHub release while signed in. Transfer it to your Foundry host over SFTP. [Greyhawk-Shadows releases](https://github.com/VorpalDM/gh-shadows/releases/latest)
+2. Stop Foundry. If upgrading, move the previous `greyhawk-shadows` folder outside the active modules directory as a backup. Extract the new folder in the same place so `modules/greyhawk-shadows/module.json` is directly below your active data directory. Use the same ownership and permissions as your other modules.
+3. Restart Foundry. Open a dnd5e 6.x world on Foundry v14 build 369 or later and enable **Greyhawk: Shadows of the Free City** in **Manage Modules**. Check that its three compendia appear.
+4. For a first install, open **Greyhawk Adventures**, choose **Cartographic Foundation**, and import the Adventure. An upgrade preserves document IDs and contains identical content, so existing world imports can stay in place.
+5. Open **High Quarter · North Citadel Approach** from the Scenes directory. Inspect the Streets and Undercity layers with Foundry’s native level controls. The Scenes companion pack offers direct art inspection. Use the Adventure import when you need linked location notes.
 
-The ZIP uses native LevelDB packs from the official Foundry compiler. Runtime install, Adventure import, map-note clicks and level switching still need a live smoke test on build 371. Build 369 is the manifest minimum and has the same pending smoke test.
+The published manifest URL is `https://github.com/VorpalDM/gh-shadows/releases/latest/download/module.json`. Both assets require access to the private GitHub repository. Foundry’s server cannot use your browser’s GitHub session. For native installation on a private host, serve the manifest and ZIP from a private HTTPS endpoint accessible to the Foundry server, then set both manifest URLs to that endpoint. [Foundry module management](https://foundryvtt.com/article/modules/) · [GitHub release asset access](https://docs.github.com/en/rest/releases/assets#get-a-release-asset)
+
+The ZIP uses native LevelDB packs from the official Foundry compiler. The compatibility and schema checks ran offline. Activation, Adventure import, map-note clicks, and level switching still need a live smoke test.
 
 ## Build from source
 
@@ -31,7 +34,7 @@ pnpm run build
 python scripts/package-module.py
 ```
 
-The build writes a fresh staging directory under `build/`, with generated JSON and a LevelDB readback beside the module. `dist/` receives the install ZIP. Only the manifest, five original WebP textures and the three compiled packs go in the ZIP. Keep source books, concept images, OCR and registered scans local.
+The build writes a fresh staging directory under `build/`, with generated JSON and a LevelDB readback beside the module. `dist/` receives the install ZIP and a byte-identical copy of its `module.json` for the release. The ZIP contains the manifest, five original WebPs, and three compiled packs. Keep source books, concept images, OCR and registered scans local.
 
 ## Project files
 
