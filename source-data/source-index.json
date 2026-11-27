@@ -1,0 +1,138 @@
+{
+  "source": "cog-1989",
+  "scanOffsetConvention": "Printed pages inside Gem of the Flanaess equal PDF page less 100; Folk, Feuds, and Factions equal PDF page less 2.",
+  "visuallyReviewedPDFPages": [
+    101,
+    102,
+    144,
+    145,
+    146,
+    147,
+    158,
+    159,
+    160,
+    161,
+    167,
+    168,
+    191,
+    192,
+    193,
+    194,
+    246,
+    247,
+    248,
+    249,
+    250
+  ],
+  "ocr": {
+    "engine": "Tesseract.js 7 with pinned English trained data",
+    "pdfRanges": [
+      [
+        3,
+        3
+      ],
+      [
+        101,
+        105
+      ],
+      [
+        116,
+        138
+      ],
+      [
+        140,
+        149
+      ],
+      [
+        158,
+        165
+      ],
+      [
+        191,
+        193
+      ]
+    ],
+    "totalPages": 50,
+    "words": 44532,
+    "confidenceBelow80": 6987,
+    "flagThreshold": 80,
+    "reviewNotes": [
+      "Map identifiers came from map images and visually checked section headings, with no coordinates derived from OCR.",
+      "Multi-column OCR can mix text from parallel sections. PDF page 193 is a known instance.",
+      "Preserve printed Clerkburg and Fioranna Aielestriel spellings. The supplementary annotated illustrated map has variants.",
+      "Text discussing the Processional calls the northern inner crossing High Gate while the keyed map identifies Garden Gate. Keep the visible map label and flag the alias for the GM."
+    ]
+  },
+  "gemChapters": [
+    {
+      "title": "The Gem of the Flanaess",
+      "printedPage": 2,
+      "pdfPage": 102
+    },
+    {
+      "title": "DM’s Guide to the City Campaign",
+      "printedPage": 7,
+      "pdfPage": 107
+    },
+    {
+      "title": "Territory Surrounding Greyhawk",
+      "printedPage": 16,
+      "pdfPage": 116
+    },
+    {
+      "title": "City Walls and Beyond",
+      "printedPage": 40,
+      "pdfPage": 140
+    },
+    {
+      "title": "The Grand Citadel",
+      "printedPage": 47,
+      "pdfPage": 147
+    },
+    {
+      "title": "The High Quarter",
+      "printedPage": 58,
+      "pdfPage": 158
+    },
+    {
+      "title": "Markets and Gardens",
+      "printedPage": 62,
+      "pdfPage": 162
+    },
+    {
+      "title": "Clerkburg",
+      "printedPage": 66,
+      "pdfPage": 166
+    },
+    {
+      "title": "The Artisans’ Quarter",
+      "printedPage": 73,
+      "pdfPage": 173
+    },
+    {
+      "title": "The Foreign Quarter",
+      "printedPage": 77,
+      "pdfPage": 177
+    },
+    {
+      "title": "The River Quarter",
+      "printedPage": 80,
+      "pdfPage": 180
+    },
+    {
+      "title": "The Old City",
+      "printedPage": 84,
+      "pdfPage": 184
+    },
+    {
+      "title": "The Undercity",
+      "printedPage": 91,
+      "pdfPage": 191
+    },
+    {
+      "title": "The Grapevine",
+      "printedPage": 94,
+      "pdfPage": 194
+    }
+  ]
+}

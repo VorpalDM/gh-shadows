@@ -1,0 +1,16 @@
+[
+  {
+    "id": "u7",
+    "map": "undercity",
+    "pdfPage": 249,
+    "observed": "U7 is legible near the High Quarter barracks and sewer branches.",
+    "pending": "Match the label to a textual description and unambiguous feature before creating a location note. Gem of the Flanaess chapter 13 ends after U6."
+  },
+  {
+    "id": "1989-plan-scale",
+    "map": "keyed",
+    "pdfPage": 248,
+    "observed": "No scale bar found on the city plan in this scan.",
+    "pending": "Check physical map or another printing and compare to the transferred 2000 scale."
+  }
+]

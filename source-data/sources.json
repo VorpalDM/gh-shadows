@@ -1,0 +1,82 @@
+{
+  "cog-1989": {
+    "title": "The City of Greyhawk",
+    "publisher": "TSR",
+    "year": 1989,
+    "status": "inspected-local",
+    "role": "primary-cartography-and-setting",
+    "filename": "TSR1043 - Greyhawk - City of Greyhawk.pdf",
+    "pdfPages": 250,
+    "sha256": "e44c64319f104b3bce966a86b19d2dfad532cc2a9bca205e8fc95de2353203b6",
+    "review": "PDF pages 246–250 are region, illustrated surface, keyed streets, Undercity, back cover. Gem of the Flanaess printed page n is PDF page 100+n. Folk, Feuds, and Factions printed page n is PDF page 2+n; visually checked title/index context."
+  },
+  "cog-1989-preview": {
+    "title": "The City of Greyhawk, publisher preview",
+    "publisher": "TSR",
+    "year": 1989,
+    "status": "inspected-excerpt",
+    "role": "primary-setting-excerpt",
+    "url": "https://d1vzi28wh99zvq.cloudfront.net/pdf_previews/224789-sample.pdf",
+    "review": "Six PDF pages of adventure cards. No citywide map. Preview PDF pages 1–2 cover an unkeyed Foreign Quarter bathhouse."
+  },
+  "dmg-2024": {
+    "title": "Dungeon Master's Guide",
+    "publisher": "Wizards of the Coast",
+    "year": 2024,
+    "status": "inspected-project-copy",
+    "role": "modern-rules-and-secondary-geography",
+    "filename": "Dungeons & Dragons 5e [WOTCD37100] Dungeon Master's Guide 2024 (DMG2024) [BM][HQ-SCAN-OCR] [2024-11-12].pdf",
+    "pdfPages": 390,
+    "review": "Visually checked printed pages 151–154, local PDF pages 154–157. The labelled illustrated map cannot establish a primary-plan registration."
+  },
+  "mm-2025": {
+    "title": "Monster Manual",
+    "publisher": "Wizards of the Coast",
+    "year": 2025,
+    "status": "identified-project-copy",
+    "role": "modern-creature-rules",
+    "filename": "Dungeons & Dragons 5e [WOTCD37110] Monster Manual 2024 (MM2024) [BM][HQ-SCAN-OCR] [2025-02-18].pdf",
+    "pdfPages": 390
+  },
+  "annotated-city-overview": {
+    "title": "Annotated Greyhawk city illustration",
+    "status": "inspected-local",
+    "role": "visual-cross-check-only",
+    "filename": "cityofgreyhawk-highres.jpg",
+    "dimensions": [
+      2182,
+      3144
+    ],
+    "review": "Oblique bird’s-eye view with overlays, inset scale bar and compass. Its printed scale is unsuitable for deriving a uniform planimetric grid."
+  },
+  "streets-original": {
+    "title": "Original Greyhawk streets map",
+    "status": "inspected-project",
+    "role": "supplemental-2000-street-plan",
+    "filename": "Greyhawk-Streets.jpg",
+    "dimensions": [
+      1500,
+      2250
+    ],
+    "review": "Credited to Denis Tetreault, 2000 Wizards of the Coast RPGA. North arrow and 500 ft scale bar. Layout variants retained as secondary only."
+  },
+  "night-concept": {
+    "title": "Approved nighttime concept",
+    "status": "inspected-project",
+    "role": "approved-art-direction",
+    "filename": "Greyhawk-Night-Concept.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "review": "Cool shadows, amber pools, slate architecture and warm directional contrast. Labels and scale have no canonical authority. City study uses materials without a permanently lit layer."
+  },
+  "phb-2024": {
+    "title": "Player’s Handbook",
+    "year": 2024,
+    "status": "identified-project-copy",
+    "filename": "Dungeons & Dragons 5e [WOTCD37090] Player's Handbook 2024 (PHB2024) [BM][HQ-SCAN-OCR] [2024-09-17].pdf",
+    "pdfPages": 388,
+    "role": "supplemental-rules"
+  }
+}

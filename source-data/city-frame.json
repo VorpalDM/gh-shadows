@@ -1,0 +1,321 @@
+{
+  "id": "greyhawk-plan-v1",
+  "status": "primary-alignment-provisional-scale",
+  "authority": "cog-1989",
+  "datum": "Upper-left corner of the full 1989 keyed plan scan (PDF page 248); X right, Y down, north approximately up.",
+  "axes": {
+    "x": "rightward on the oriented plan",
+    "y": "downward on the oriented plan",
+    "unit": "foot"
+  },
+  "extentFeet": [
+    5192.396,
+    7921.471
+  ],
+  "scaleEvidence": {
+    "method": "Median of five long corresponding wall-tower baselines, using the supplemental 2000 Denis Tetreault plan’s 500-foot bar. Rescaled source previews are fixed at 1550 pixels high.",
+    "provisional": true,
+    "streetsRulerPixels": 86,
+    "streetsRulerFeet": 500,
+    "feetPerKeyWorkingPixel": 5.1106264554644945,
+    "baselines": [
+      {
+        "start": "wharfgate",
+        "end": "cargo-gate-tower",
+        "keyedPixels": 343.9912789592201,
+        "streetsPixels": 306.3739545065801
+      },
+      {
+        "start": "wharfgate",
+        "end": "marsh-gate-tower",
+        "keyedPixels": 898.4097060918253,
+        "streetsPixels": 788.9721161105759
+      },
+      {
+        "start": "cargo-gate-tower",
+        "end": "druids-gate-tower",
+        "keyedPixels": 747.5112039294127,
+        "streetsPixels": 653.7744259299227
+      },
+      {
+        "start": "marsh-gate-tower",
+        "end": "druids-gate-tower",
+        "keyedPixels": 486.0092591710573,
+        "streetsPixels": 428.8088152078966
+      },
+      {
+        "start": "dukes-gate-tower",
+        "end": "druids-gate-tower",
+        "keyedPixels": 584.7546494043463,
+        "streetsPixels": 514.0155639666955
+      }
+    ],
+    "review": "No printed scale bar survives on the keyed or Undercity sheets. Later street-plan redraw has real local differences, especially at the Citadel and south wall. Do not use it to replace built geometry."
+  },
+  "maps": [
+    {
+      "id": "surface",
+      "pdfPage": 247,
+      "sizePixels": [
+        3507,
+        5346
+      ],
+      "model": "reference-only",
+      "orientation": "portrait, north indicated toward image top by compass",
+      "visualTies": [
+        "Grand Citadel (northeast)",
+        "Selintan riverfront (west)",
+        "Free City Arena (east center)",
+        "Highway Gate (southwest)"
+      ],
+      "reason": "Oblique illustration has no meaningful single planimetric transform."
+    },
+    {
+      "id": "keyed",
+      "pdfPage": 248,
+      "sizePixels": [
+        3502,
+        5344
+      ],
+      "model": "datum",
+      "orientation": "portrait, north approximately up",
+      "workingSize": [
+        1016,
+        1550
+      ]
+    },
+    {
+      "id": "undercity",
+      "pdfPage": 249,
+      "sizePixels": [
+        3509,
+        5365
+      ],
+      "model": "affine",
+      "orientation": "portrait, north approximately up",
+      "workingSize": [
+        1014,
+        1550
+      ],
+      "toleranceFeet": 22
+    }
+  ],
+  "view": {
+    "gridFeet": 30,
+    "targetPixelsPerSquare": 100,
+    "tileCandidates": [
+      2048,
+      4096
+    ]
+  },
+  "levels": [
+    {
+      "id": "deep-foundations",
+      "order": -3
+    },
+    {
+      "id": "catacombs",
+      "order": -2
+    },
+    {
+      "id": "undercity",
+      "order": -1
+    },
+    {
+      "id": "streets",
+      "order": 0
+    },
+    {
+      "id": "rooftops",
+      "order": 1
+    }
+  ],
+  "keyWorkingSize": [
+    1016,
+    1550
+  ],
+  "underWorkingSize": [
+    1014,
+    1550
+  ],
+  "privateRegistrationPixelsPerSquare": 30,
+  "controls": [
+    {
+      "id": "wharfgate",
+      "keyed": [
+        404,
+        213
+      ],
+      "under": [
+        400,
+        214
+      ],
+      "streets": [
+        439,
+        292
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "north-citadel-tower",
+      "keyed": [
+        721,
+        251
+      ],
+      "under": [
+        716,
+        251
+      ],
+      "streets": null,
+      "role": "fit"
+    },
+    {
+      "id": "east-citadel-tower",
+      "keyed": [
+        800,
+        303
+      ],
+      "under": [
+        795,
+        303
+      ],
+      "streets": null,
+      "role": "check"
+    },
+    {
+      "id": "cargo-gate-tower",
+      "keyed": [
+        257,
+        524
+      ],
+      "under": [
+        251,
+        524
+      ],
+      "streets": [
+        306,
+        568
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "garden-west-tower",
+      "keyed": [
+        553,
+        575
+      ],
+      "under": [
+        546,
+        575
+      ],
+      "streets": [
+        568,
+        612
+      ],
+      "role": "check"
+    },
+    {
+      "id": "dukes-gate-tower",
+      "keyed": [
+        896,
+        598
+      ],
+      "under": [
+        888,
+        596
+      ],
+      "streets": [
+        870,
+        631
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "east-wall-junction",
+      "keyed": [
+        902,
+        665
+      ],
+      "under": [
+        893,
+        663
+      ],
+      "streets": [
+        875,
+        690
+      ],
+      "role": "check"
+    },
+    {
+      "id": "marsh-gate-tower",
+      "keyed": [
+        196,
+        1087
+      ],
+      "under": [
+        187,
+        1082
+      ],
+      "streets": [
+        250,
+        1058
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "druids-gate-tower",
+      "keyed": [
+        679,
+        1141
+      ],
+      "under": [
+        670,
+        1139
+      ],
+      "streets": [
+        676,
+        1107
+      ],
+      "role": "check"
+    },
+    {
+      "id": "black-gate-west-tower",
+      "keyed": [
+        420,
+        1101
+      ],
+      "under": [
+        411,
+        1096
+      ],
+      "streets": null,
+      "role": "fit"
+    },
+    {
+      "id": "highway-gate-tower",
+      "keyed": [
+        269,
+        1440
+      ],
+      "under": [
+        258,
+        1433
+      ],
+      "streets": null,
+      "role": "fit"
+    },
+    {
+      "id": "southern-wall-bend",
+      "keyed": [
+        296,
+        1469
+      ],
+      "under": [
+        285,
+        1462
+      ],
+      "streets": null,
+      "role": "fit"
+    }
+  ]
+}

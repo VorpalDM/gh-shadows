@@ -1,0 +1,61 @@
+{
+  "source": {
+    "id": "cog-1989",
+    "book": "Gem of the Flanaess",
+    "printedPage": 2,
+    "pdfPage": 102
+  },
+  "quarters": [
+    {
+      "id": "high-quarter",
+      "name": "High Quarter"
+    },
+    {
+      "id": "garden-quarter",
+      "name": "Garden Quarter"
+    },
+    {
+      "id": "river-quarter",
+      "name": "River Quarter"
+    },
+    {
+      "id": "foreign-quarter",
+      "name": "Foreign Quarter"
+    },
+    {
+      "id": "artisans-quarter",
+      "name": "Artisans’ Quarter"
+    },
+    {
+      "id": "slum-quarter",
+      "name": "Slum Quarter"
+    },
+    {
+      "id": "thieves-quarter",
+      "name": "Thieves’ Quarter"
+    },
+    {
+      "id": "clerkburg",
+      "name": "Clerkburg",
+      "mapPrefix": "C"
+    }
+  ],
+  "streets": [
+    { "id": "processional", "name": "The Processional", "source": "cog-1989", "pdfPage": 146, "geometry": null },
+    { "id": "garden-road", "name": "Garden Road", "source": "cog-1989", "pdfPage": 248, "geometry": null },
+    { "id": "high-street", "name": "High Street", "source": "cog-1989", "pdfPage": 248, "geometry": null },
+    { "id": "marsh-street", "name": "Marsh Street", "source": "cog-1989", "pdfPage": 248, "geometry": null },
+    { "id": "cross-street", "name": "Cross Street", "source": "cog-1989", "pdfPage": 248, "geometry": null },
+    { "id": "old-lane", "name": "Old Lane", "source": "cog-1989", "pdfPage": 248, "geometry": null },
+    { "id": "black-lane", "name": "Black Lane", "source": "cog-1989", "pdfPage": 248, "geometry": null },
+    {
+      "id": "street-of-temples",
+      "name": "Street of Temples",
+      "quarter": "clerkburg",
+      "source": "dmg-2024",
+      "pdfPage": 155,
+      "geometry": null
+    }
+  ],
+  "status": "Eight quarter names and selected street readings. Quarter boundary polygons and reveal layers remain pending."
+}

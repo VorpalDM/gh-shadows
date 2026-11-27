@@ -1,0 +1,1640 @@
+[
+  {
+    "id": "mansion-petrides",
+    "boxedSetMapId": "H1",
+    "name": "Mansion of Count Reichart Petrides",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 58,
+        "pdfPage": 158
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "The Urnst ambassador lives in an estate distinguished by onion-domed towers and a round ballroom.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        488,
+        236
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.48031496062992124,
+      0.15225806451612903
+    ],
+    "sceneCoordinates": [
+      8313,
+      4020
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Reichart Petrides"
+    ],
+    "journalKey": "location/mansion-petrides",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "knights-holy-shielding",
+    "boxedSetMapId": "H2",
+    "name": "House of the Knights of Holy Shielding",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 58,
+        "pdfPage": 158
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "Columned quarters and meeting hall for the Knights of Holy Shielding.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        561,
+        240
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.5521653543307087,
+      0.15483870967741936
+    ],
+    "sceneCoordinates": [
+      9557,
+      4089
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "Knights of Holy Shielding"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/knights-holy-shielding",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "henway-manor",
+    "boxedSetMapId": "H3",
+    "name": "Lord Henway’s Manor and Menagerie",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 58,
+        "pdfPage": 158
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A noble residence and menagerie with a large aviary.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        551,
+        270
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.5423228346456693,
+      0.17419354838709677
+    ],
+    "sceneCoordinates": [
+      9387,
+      4600
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Lord Henway"
+    ],
+    "journalKey": "location/henway-manor",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "aaron-strachan-house",
+    "boxedSetMapId": "H4",
+    "name": "Aaron Strachan’s House",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 59,
+        "pdfPage": 159
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "The Furyondian ambassador’s residence.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        486,
+        365
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.47834645669291337,
+      0.23548387096774193
+    ],
+    "sceneCoordinates": [
+      8279,
+      6218
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Aaron Strachan"
+    ],
+    "journalKey": "location/aaron-strachan-house",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "wheel-of-gold",
+    "boxedSetMapId": "H5",
+    "name": "Wheel of Gold Gambling House",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 59,
+        "pdfPage": 159
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "An exclusive gambling house that expects formal attire.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        582,
+        323
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.5728346456692913,
+      0.20838709677419354
+    ],
+    "sceneCoordinates": [
+      9915,
+      5502
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [],
+    "journalKey": "location/wheel-of-gold",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "patricians-club",
+    "boxedSetMapId": "H6",
+    "name": "Patricians’ Club",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 59,
+        "pdfPage": 159
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A private club with gaming rooms, dining and a formal hall.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        545,
+        427
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.5364173228346457,
+      0.27548387096774196
+    ],
+    "sceneCoordinates": [
+      9284,
+      7274
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Ralston Tour"
+    ],
+    "journalKey": "location/patricians-club",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "silverfox-estate",
+    "boxedSetMapId": "H7",
+    "name": "Estate of Lord Silverfox",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 59,
+        "pdfPage": 159
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A large family manor with gardens and a tradition of raising hounds.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        444,
+        404
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.43700787401574803,
+      0.26064516129032256
+    ],
+    "sceneCoordinates": [
+      7564,
+      6882
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Lord Silverfox"
+    ],
+    "journalKey": "location/silverfox-estate",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "royal-opera-house",
+    "boxedSetMapId": "H8",
+    "name": "Royal Opera House",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 60,
+        "pdfPage": 160
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A grand opera house whose ornament survives in better condition than the building.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        497,
+        501
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.4891732283464567,
+      0.3232258064516129
+    ],
+    "sceneCoordinates": [
+      8467,
+      8535
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [],
+    "journalKey": "location/royal-opera-house",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "lords-tomb",
+    "boxedSetMapId": "H9",
+    "name": "The Lords’ Tomb",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 60,
+        "pdfPage": 160
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A guarded mausoleum serving nobles and families able to pay for private burial.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        662,
+        343
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.6515748031496063,
+      0.22129032258064515
+    ],
+    "sceneCoordinates": [
+      11277,
+      5843
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [],
+    "journalKey": "location/lords-tomb",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "fioranna-villa",
+    "boxedSetMapId": "H10",
+    "name": "Villa of Fioranna Aielestriel",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 60,
+        "pdfPage": 160
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "The Nyrond envoy’s villa has garden courts, fountains and cascading pools.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        777,
+        356
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.764763779527559,
+      0.2296774193548387
+    ],
+    "sceneCoordinates": [
+      13237,
+      6065
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Fioranna Aielestriel"
+    ],
+    "journalKey": "location/fioranna-villa",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "city-guard-barracks",
+    "boxedSetMapId": "H11",
+    "name": "City Guard Barracks",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 60,
+        "pdfPage": 160
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A large reserve barracks for mobilization, also used by the City Watch.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        694,
+        409
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.6830708661417323,
+      0.26387096774193547
+    ],
+    "sceneCoordinates": [
+      11823,
+      6967
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/city-guard-barracks",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "watchhouse-courts-gaol",
+    "boxedSetMapId": "H12",
+    "name": "Watchhouse, Courts of Justice and Gaol",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 60,
+        "pdfPage": 160
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "One building serves the Nightwatchmen, the city courts and the gaol.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        665,
+        459
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.6545275590551181,
+      0.29612903225806453
+    ],
+    "sceneCoordinates": [
+      11329,
+      7819
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "Guild of Nightwatchmen",
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/watchhouse-courts-gaol",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "wizards-guildhall",
+    "boxedSetMapId": "H13",
+    "name": "Wizards’ Guildhall",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 60,
+        "pdfPage": 160
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A pyramid houses the headquarters of the Guild of Wizardry.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        775,
+        423
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.7627952755905512,
+      0.2729032258064516
+    ],
+    "sceneCoordinates": [
+      13202,
+      7206
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "Guild of Wizardry"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/wizards-guildhall",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "mayors-palace",
+    "boxedSetMapId": "H14",
+    "name": "Lord Mayor’s Palace",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 60,
+        "pdfPage": 160
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "The Lord Mayor’s residence includes formal entertaining rooms and a rear office tower.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        762,
+        509
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.75,
+      0.32838709677419353
+    ],
+    "sceneCoordinates": [
+      12981,
+      8671
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Nerof Gasgal"
+    ],
+    "journalKey": "location/mayors-palace",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "org-nenshen-house",
+    "boxedSetMapId": "H15",
+    "name": "Org Nenshen’s House",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 61,
+        "pdfPage": 161
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A discreet residence in the High Quarter with an extensive art collection.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        785,
+        470
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.7726377952755905,
+      0.3032258064516129
+    ],
+    "sceneCoordinates": [
+      13373,
+      8007
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "Thieves’ Guild"
+    ],
+    "associatedNpcs": [
+      "Org Nenshen"
+    ],
+    "journalKey": "location/org-nenshen-house",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "jallarzi-house",
+    "boxedSetMapId": "H16",
+    "name": "Jallarzi Sallavarian’s House",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 61,
+        "pdfPage": 161
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "The High Quarter residence of a wizard of the Circle of Eight.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        835,
+        510
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.8218503937007874,
+      0.32903225806451614
+    ],
+    "sceneCoordinates": [
+      14225,
+      8688
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "Circle of Eight"
+    ],
+    "associatedNpcs": [
+      "Jallarzi Sallavarian"
+    ],
+    "journalKey": "location/jallarzi-house",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "glodreddi-house",
+    "boxedSetMapId": "H17",
+    "name": "Glodreddi Bakkanin’s House",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 61,
+        "pdfPage": 161
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "The tax inspector’s fortified residence.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        858,
+        482
+      ],
+      "kind": "selected on keyed footprint or label"
+    },
+    "normalizedCoordinates": [
+      0.844488188976378,
+      0.3109677419354839
+    ],
+    "sceneCoordinates": [
+      14616,
+      8211
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Glodreddi Bakkanin"
+    ],
+    "journalKey": "location/glodreddi-house",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "grand-citadel",
+    "boxedSetMapId": null,
+    "name": "Grand Citadel",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 47,
+        "pdfPage": 147
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "Fortress on a rise at the north end of the city. Its prison, Redoubt and arsenal surround a guarded court.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        735,
+        297
+      ],
+      "kind": "named fortress courtyard; the city map supplies no alphanumeric key"
+    },
+    "normalizedCoordinates": [
+      0.7234252635520102,
+      0.1916129033702143
+    ],
+    "sceneCoordinates": [
+      12521,
+      5060
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [
+      "Sental Nurev",
+      "Derider Fanshen"
+    ],
+    "journalKey": "location/grand-citadel",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "great-library",
+    "boxedSetMapId": "C2",
+    "name": "Great Library of Greyhawk",
+    "quarter": "clerkburg",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 67,
+        "pdfPage": 167
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      },
+      {
+        "source": "dmg-2024",
+        "printedPage": 154,
+        "pdfPage": 157
+      }
+    ],
+    "canonicalDescriptionSummary": "A public reference library faces the Processional. Its protected collections include valuable works and the city’s official records.",
+    "normalizedCoordinates": [
+      0.5393700787401575,
+      0.44451612903225807
+    ],
+    "sceneCoordinates": [
+      9335,
+      11737
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Gratius Saghast"
+    ],
+    "journalKey": "location/great-library",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null,
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        548,
+        689
+      ],
+      "kind": "selected on keyed building footprint"
+    }
+  },
+  {
+    "id": "black-dragon-inn",
+    "boxedSetMapId": "C4",
+    "name": "Black Dragon Inn",
+    "quarter": "clerkburg",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 68,
+        "pdfPage": 168
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      },
+      {
+        "source": "dmg-2024",
+        "printedPage": 152,
+        "pdfPage": 155
+      }
+    ],
+    "canonicalDescriptionSummary": "A large Clerkburg inn with an overnight common room, private rooms and a stable.",
+    "normalizedCoordinates": [
+      0.5255905511811023,
+      0.5290322580645161
+    ],
+    "sceneCoordinates": [
+      9097,
+      13969
+    ],
+    "level": "streets",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Miklos Dare"
+    ],
+    "journalKey": "location/black-dragon-inn",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null,
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        534,
+        820
+      ],
+      "kind": "selected on keyed building footprint"
+    }
+  },
+  {
+    "id": "highway-gate",
+    "boxedSetMapId": null,
+    "name": "Highway Gate",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 45,
+        "pdfPage": 145
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "Principal southern entrance for caravans. Normally open day and night.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        270,
+        1443
+      ],
+      "kind": "named gate opening or gatehouse; no alphanumeric key is printed"
+    },
+    "normalizedCoordinates": [
+      0.2657480559986976,
+      0.9309677426371018
+    ],
+    "sceneCoordinates": [
+      4600,
+      24582
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/highway-gate",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "cargo-gate",
+    "boxedSetMapId": null,
+    "name": "Cargo Gate",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 45,
+        "pdfPage": 145
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "The busiest freight entrance, joining the wharf to the city.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        256,
+        522
+      ],
+      "kind": "named gate opening or gatehouse; no alphanumeric key is printed"
+    },
+    "normalizedCoordinates": [
+      0.25196852716913554,
+      0.33677419380219487
+    ],
+    "sceneCoordinates": [
+      4361,
+      8892
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/cargo-gate",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "garden-gate",
+    "boxedSetMapId": null,
+    "name": "Garden Gate",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 45,
+        "pdfPage": 145
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "Inner gate on the Processional. Normally open through the night.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        571,
+        575
+      ],
+      "kind": "named gate opening or gatehouse; no alphanumeric key is printed"
+    },
+    "normalizedCoordinates": [
+      0.5620079258342827,
+      0.3709677422150614
+    ],
+    "sceneCoordinates": [
+      9727,
+      9795
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/garden-gate",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "foreign-quarter-bathhouse",
+    "boxedSetMapId": null,
+    "name": "Disused Foreign Quarter bathhouse",
+    "quarter": "foreign-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989-preview",
+        "printedPage": null,
+        "pdfPage": 2
+      }
+    ],
+    "canonicalDescriptionSummary": "A disused bathhouse that serves as the hideout in an adventure card. The card leaves its placement within the Foreign Quarter to the GM.",
+    "normalizedCoordinates": null,
+    "sceneCoordinates": null,
+    "level": "streets",
+    "associatedFactions": [
+      "Followers of Wastri"
+    ],
+    "associatedNpcs": [
+      "Heironymous Spune"
+    ],
+    "journalKey": "location/foreign-quarter-bathhouse",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-text-unplaced",
+    "unresolved": "Leave unplaced unless the GM establishes a campaign location. The preview supplies a tactical floor plan without a city marker."
+  },
+  {
+    "id": "wharfgate",
+    "boxedSetMapId": null,
+    "name": "Wharfgate",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 45,
+        "pdfPage": 145
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "Steep pedestrian access from the river to the northern districts.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        403,
+        209
+      ],
+      "kind": "named gate opening or gatehouse; no alphanumeric key is printed"
+    },
+    "normalizedCoordinates": [
+      0.3966535798795376,
+      0.1348387097790397
+    ],
+    "sceneCoordinates": [
+      6865,
+      3560
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/wharfgate",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "dukes-gate",
+    "boxedSetMapId": null,
+    "name": "Duke’s Gate",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 45,
+        "pdfPage": 145
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "East gate used for provisions from the Cairn Hills and country around the Nyr Dyv.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        897,
+        597
+      ],
+      "kind": "named gate opening or gatehouse; no alphanumeric key is printed"
+    },
+    "normalizedCoordinates": [
+      0.8828740971512288,
+      0.38516129061285503
+    ],
+    "sceneCoordinates": [
+      15281,
+      10170
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/dukes-gate",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "druids-gate",
+    "boxedSetMapId": null,
+    "name": "Druids’ Gate",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 45,
+        "pdfPage": 145
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A little-used gate near the ring of stones outside the east wall.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        681,
+        1142
+      ],
+      "kind": "named gate opening or gatehouse; no alphanumeric key is printed"
+    },
+    "normalizedCoordinates": [
+      0.6702756523522707,
+      0.7367741941036523
+    ],
+    "sceneCoordinates": [
+      11601,
+      19454
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/druids-gate",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "marsh-gate",
+    "boxedSetMapId": null,
+    "name": "Marsh Gate",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 45,
+        "pdfPage": 145
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "Local gate on the west wall serving riverbank farms and docks.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        195,
+        1086
+      ],
+      "kind": "named gate opening or gatehouse; no alphanumeric key is printed"
+    },
+    "normalizedCoordinates": [
+      0.19192915155461496,
+      0.7006451618183595
+    ],
+    "sceneCoordinates": [
+      3322,
+      18500
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/marsh-gate",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "black-gate",
+    "boxedSetMapId": null,
+    "name": "Black Gate",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 46,
+        "pdfPage": 146
+      },
+      {
+        "source": "cog-1989",
+        "map": "keyed",
+        "pdfPage": 248,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "Gate between Old City and New City. It closes overnight.",
+    "coordinateEvidence": {
+      "map": "keyed",
+      "workingPixels": [
+        440,
+        1101
+      ],
+      "kind": "named gate opening or gatehouse; no alphanumeric key is printed"
+    },
+    "normalizedCoordinates": [
+      0.4330709060719517,
+      0.7103225811804914
+    ],
+    "sceneCoordinates": [
+      7496,
+      18756
+    ],
+    "level": "streets",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/black-gate",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "thieves-undercity",
+    "boxedSetMapId": "U1",
+    "name": "Thieves’ Guild passages",
+    "quarter": "thieves-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 93,
+        "pdfPage": 193
+      },
+      {
+        "source": "cog-1989",
+        "map": "undercity",
+        "pdfPage": 249,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A network of training spaces and routes for the Thieves’ Guild.",
+    "coordinateEvidence": {
+      "map": "undercity",
+      "workingPixels": [
+        550,
+        1218
+      ],
+      "kind": "anchor read from the plan"
+    },
+    "normalizedCoordinates": [
+      0.5515857232672126,
+      0.7896668529124558
+    ],
+    "sceneCoordinates": [
+      9547,
+      20851
+    ],
+    "level": "undercity",
+    "associatedFactions": [
+      "Thieves’ Guild"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/thieves-undercity",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "shrine-of-orcus",
+    "boxedSetMapId": "U2",
+    "name": "Secret Shrine of Orcus",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 93,
+        "pdfPage": 193
+      },
+      {
+        "source": "cog-1989",
+        "map": "undercity",
+        "pdfPage": 249,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A concealed shrine and the central chamber used by Agarat Esiassen.",
+    "coordinateEvidence": {
+      "map": "undercity",
+      "workingPixels": [
+        511,
+        1120
+      ],
+      "kind": "anchor read from the plan"
+    },
+    "normalizedCoordinates": [
+      0.51254858073237,
+      0.7259648762598282
+    ],
+    "sceneCoordinates": [
+      8871,
+      19169
+    ],
+    "level": "undercity",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Agarat Esiassen"
+    ],
+    "journalKey": "location/shrine-of-orcus",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "assassins-undercity",
+    "boxedSetMapId": "U3",
+    "name": "Assassins’ Guild passages",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 93,
+        "pdfPage": 193
+      },
+      {
+        "source": "cog-1989",
+        "map": "undercity",
+        "pdfPage": 249,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A network of guild spaces and connections including Garraldson’s Locksmithy.",
+    "coordinateEvidence": {
+      "map": "undercity",
+      "workingPixels": [
+        322,
+        1132
+      ],
+      "kind": "anchor read from the plan"
+    },
+    "normalizedCoordinates": [
+      0.3261370401598752,
+      0.7335573129793111
+    ],
+    "sceneCoordinates": [
+      5645,
+      19370
+    ],
+    "level": "undercity",
+    "associatedFactions": [
+      "Assassins’ Guild"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/assassins-undercity",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "darek-burrow",
+    "boxedSetMapId": "U4",
+    "name": "Burrow of Darek Halfplow",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 93,
+        "pdfPage": 193
+      },
+      {
+        "source": "cog-1989",
+        "map": "undercity",
+        "pdfPage": 249,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "An underground home near Burrow Heights with access to the sewers.",
+    "coordinateEvidence": {
+      "map": "undercity",
+      "workingPixels": [
+        426,
+        785
+      ],
+      "kind": "anchor read from the plan"
+    },
+    "normalizedCoordinates": [
+      0.42677733690044056,
+      0.5082599338789153
+    ],
+    "sceneCoordinates": [
+      7387,
+      13421
+    ],
+    "level": "undercity",
+    "associatedFactions": [],
+    "associatedNpcs": [
+      "Darek Halfplow"
+    ],
+    "journalKey": "location/darek-burrow",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "shriven-sickle",
+    "boxedSetMapId": "U5",
+    "name": "Cult of the Shriven Sickle headquarters",
+    "quarter": null,
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 93,
+        "pdfPage": 193
+      },
+      {
+        "source": "cog-1989",
+        "map": "undercity",
+        "pdfPage": 249,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "Concealed underground headquarters for the Cult of the Shriven Sickle.",
+    "coordinateEvidence": {
+      "map": "undercity",
+      "workingPixels": [
+        629,
+        784
+      ],
+      "kind": "anchor read from the plan"
+    },
+    "normalizedCoordinates": [
+      0.6270647354000367,
+      0.5078280381658561
+    ],
+    "sceneCoordinates": [
+      10853,
+      13409
+    ],
+    "level": "undercity",
+    "associatedFactions": [
+      "Cult of the Shriven Sickle"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/shriven-sickle",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  },
+  {
+    "id": "citadel-cellar",
+    "boxedSetMapId": "U6",
+    "name": "Citadel Cellar",
+    "quarter": "high-quarter",
+    "sourceReferences": [
+      {
+        "source": "cog-1989",
+        "book": "Gem of the Flanaess",
+        "printedPage": 93,
+        "pdfPage": 193
+      },
+      {
+        "source": "cog-1989",
+        "map": "undercity",
+        "pdfPage": 249,
+        "printedPage": null
+      }
+    ],
+    "canonicalDescriptionSummary": "A stocked refuge beneath the Redoubt, intended to shelter the city’s leaders in an emergency.",
+    "coordinateEvidence": {
+      "map": "undercity",
+      "workingPixels": [
+        760,
+        283
+      ],
+      "kind": "anchor read from the plan"
+    },
+    "normalizedCoordinates": [
+      0.7534694140571573,
+      0.18252223070775164
+    ],
+    "sceneCoordinates": [
+      13041,
+      4819
+    ],
+    "level": "undercity",
+    "associatedFactions": [
+      "City Watch"
+    ],
+    "associatedNpcs": [],
+    "journalKey": "location/citadel-cellar",
+    "discoveryStatus": "gm-only",
+    "campaignAdditions": [],
+    "verification": "primary-marker-verified",
+    "unresolved": null
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "id": "greyhawk-shadows",
+  "title": "Greyhawk: Shadows of the Free City",
+  "description": "Private campaign cartographic foundation with a registered Citadel study, GM calibration scene and reference journals.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14.369",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.0.0",
+          "maximum": "6"
+        }
+      }
+    ]
+  },
+  "packs": [
+    {
+      "name": "adventures",
+      "label": "Greyhawk Adventures",
+      "path": "packs/adventures",
+      "type": "Adventure",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "scenes",
+      "label": "Greyhawk Cartography",
+      "path": "packs/scenes",
+      "type": "Scene",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "journals",
+      "label": "Greyhawk Sources and Locations",
+      "path": "packs/journals",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ]
+}
