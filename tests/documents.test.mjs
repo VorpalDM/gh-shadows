@@ -54,6 +54,28 @@ test("draft content remains GM-only in both source pack and Adventure", () => {
   assert.match(result.adventures[0].journal[0].pages[1].text.content, /@UUID\[JournalEntry\./);
 });
 
+test("both Adventure scenes carry native level backgrounds, vision and level-specific lights", () => {
+  const { adventures, scenes } = assemble(source);
+  assert.deepEqual(adventures[0].scenes.map(({ _id, tokenVision, levels, lights }) =>
+    ({ _id, tokenVision, levels, lights })), scenes.map(({ _id, tokenVision, levels, lights }) =>
+    ({ _id, tokenVision, levels, lights })));
+  assert.deepEqual(scenes.map(scene => scene.levels.length), [2, 3]);
+  assert.deepEqual(scenes.map(scene => scene.lights.length), [12, 10]);
+  for (const scene of scenes) {
+    assert.equal(scene.tokenVision, true);
+    for (const level of scene.levels) {
+      assert.match(level.background.src, /-night\.webp$/);
+      const lights = scene.lights.filter(light => light.levels.includes(level._id));
+      assert(lights.length > 0);
+      for (const light of lights) {
+        assert.deepEqual(light.levels, [level._id]);
+        assert(light.elevation >= level.elevation.bottom && light.elevation <= level.elevation.top);
+        assert(light.x >= 0 && light.x < scene.width && light.y >= 0 && light.y < scene.height);
+      }
+    }
+  }
+});
+
 test("regeneration makes the same IDs and content", () => {
   const first = assemble(source);
   assert.deepEqual(first, assemble(structuredClone(source)));

@@ -1,5 +1,13 @@
 # Release 0.1 build status
 
+## 0.1.2 scene and artwork correction
+
+The campaign host reported that v0.1.1 activates and its Adventure imports both scenes with working journal links. The scenes appeared blank on that host. The v0.1.1 levels and asset paths were present in an offline readback. Its generator disabled Token Vision and provided no ambient lights.
+
+- Both scene exports and the Adventure now carry five native level backgrounds, enabled Token Vision and 22 ambient lights across the two scenes. The night art is registered to selected landmarks in the original production geometry. Scenic detail between those landmarks is interpreted.
+- The scene repair script handles a missing level or the stock blank default level. It retains GM-authored backgrounds and existing lights and leaves map notes untouched.
+- Twelve Node tests and three Python tests passed. The official Foundry CLI read back the release ZIP, and the Foundry 14.371 data models accepted the documents offline. Live canvas, player vision and in-place repair on 14.369 are still to be checked on the campaign host.
+
 ## 0.1.1 activation hotfix
 
 The 0.1.0 manifest set the dnd5e relationship maximum to `6`. Foundry’s shared package-level system check uses the full dotted version, so `6.0.0` is greater than `6`. The core maximum `14` uses generation comparison and was valid. Version 0.1.1 uses `6.0.0` through `6.999.999` for dnd5e and retains the Foundry minimum `14.369` and core maximum `14`. The manifest omits `verified` pending a live smoke test. [Foundry package compatibility API](https://foundryvtt.com/api/v14/classes/foundry.packages.BasePackage.html#testdependencycompatibility) · [Official 14.371 demo](https://demo.foundryvtt.com/join)
@@ -7,7 +15,7 @@ The 0.1.0 manifest set the dnd5e relationship maximum to `6`. Foundry’s shared
 - The Foundry 14.371 core classes served by the official demo validated the old and new manifests in an offline harness. The old system relation rejected dnd5e 6.0.0, 6.0.6 and 6.1.2. The corrected relation accepted all three and rejected 7.0.0. The core comparison accepted version inputs 14.369 and 14.371 and rejected 14.368 and 15.1.
 - The same harness validated one Adventure, two Scenes and 36 Journal Entries against the core document models. Official Foundry CLI read back those same counts directly from both release ZIPs. All documents, embedded IDs and references were identical. The five WebPs matched byte for byte.
 - Eight Node tests and three Python tests passed. The packaging check validated exact, case-sensitive paths, the active LevelDB manifest files, ZIP integrity, and all image dimensions. There are no additional module dependencies.
-- Live activation and installation on the user’s Linux host have not been tested. The release is private. Use a signed-in GitHub download and SFTP or a private HTTPS distribution endpoint that the Foundry server can access.
+- The campaign host subsequently confirmed GitHub installation, live activation and access to the three compendia.
 
 ## 0.1.0 cartographic foundation
 

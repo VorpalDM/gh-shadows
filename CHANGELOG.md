@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Repainted the five level backgrounds using the approved night concept and attached them to the native Scene Levels in both scene packs and the Adventure.
+- Enabled Scene Token Vision, set the initial darkness and added 22 level-specific ambient lights.
+- Added in-place recovery for the two Adventure scenes if Foundry imports them with missing or blank levels. Preserved the seven linked Citadel notes and the journal records.
+
 ## 0.1.1
 
 - Fixed the dnd5e compatibility bound that blocked module use in 6.x worlds. Kept Foundry 14.369 as the minimum and generation 14 as the core maximum.

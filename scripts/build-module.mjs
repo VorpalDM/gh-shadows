@@ -18,13 +18,19 @@ const writeJson = (file, value) => writeFile(file, JSON.stringify(value, null, 2
 
 await mkdir(staged, { recursive: true });
 await cp(path.join(source, "module.json"), path.join(staged, "module.json"));
+await mkdir(path.join(staged, "scripts"), { recursive: true });
+await cp(path.join(source, "scripts", "scene-repair.mjs"), path.join(staged, "scripts", "scene-repair.mjs"));
+await writeJson(path.join(staged, "scripts", "scene-repair.json"), content.scenes.map(scene => ({
+  _id: scene._id, name: scene.name, levels: scene.levels, initialLevel: scene.initialLevel,
+  lights: scene.lights, flags: scene.flags, tokenVision: scene.tokenVision, environment: scene.environment
+})));
 
 const textureFiles = new Set();
 for (const scene of content.scenes) {
   for (const level of scene.levels) textureFiles.add(level.background.src);
 }
 for (const src of textureFiles) {
-  assert.match(src, /^modules\/greyhawk-shadows\/assets\/(citadel|calibration)\/[a-z]+\.webp$/);
+  assert.match(src, /^modules\/greyhawk-shadows\/assets\/(citadel|calibration)\/[a-z]+-night\.webp$/);
   const local = src.split("/").slice(2);
   const target = path.join(staged, ...local);
   await mkdir(path.dirname(target), { recursive: true });
@@ -39,6 +45,8 @@ function snapshot(docs) {
     pages: doc.pages?.map(page => [page._id, page.ownership.default, page.text.content]),
     levels: doc.levels?.map(level => [level._id, level.background.src, level.elevation]),
     grid: doc.grid, initialLevel: doc.initialLevel, width: doc.width, height: doc.height,
+    tokenVision: doc.tokenVision, environment: doc.environment,
+    lights: doc.lights?.map(light => [light._id, light.x, light.y, light.elevation, light.levels, light.config]),
     notes: doc.notes?.map(note => [note._id, note.entryId, note.pageId, note.x, note.y, note.elevation])
   })).sort((a, b) => a.id.localeCompare(b.id));
 }
@@ -46,7 +54,7 @@ function snapshot(docs) {
 function cliSource(document, collectionName) {
   const result = structuredClone(document);
   result._key = `!${collectionName}!${document._id}`;
-  const embeddedCollections = { scenes: ["levels", "notes"], journal: ["pages"] };
+  const embeddedCollections = { scenes: ["levels", "notes", "lights"], journal: ["pages"] };
   for (const name of embeddedCollections[collectionName] ?? []) {
     for (const child of result[name] ?? []) {
       child._key = `!${collectionName}.${name}!${document._id}.${child._id}`;
