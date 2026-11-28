@@ -2,6 +2,7 @@ const MODULE = "greyhawk-shadows";
 const TAB = "greyhawkFactions";
 const CITY_WATCH = "city-watch";
 const STANDINGS = Object.freeze({ "-1": "Hostile", 0: "Indifferent", 1: "Friendly" });
+const openFactionSheets = new Set();
 
 function validFactionKey(key) {
   return typeof key === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(key);
@@ -17,41 +18,55 @@ function townBackground(actor) {
   return actor.items.find(item => item.type === "background" && item.getFlag(MODULE, "campaignBackground"));
 }
 
-function partyRows(party) {
-  const tracked = party.getFlag(MODULE, "factions") ?? {};
-  const active = { [CITY_WATCH]: { name: "City Watch" }, ...tracked };
-  const pcs = [...new Map(party.system.playerCharacters.map(actor => [actor.id, actor])).values()];
-  return Object.entries(active).filter(([key]) => validFactionKey(key)).map(([key, faction]) => {
+const trackedBy = actor => actor.getFlag(MODULE, "factions") ?? {};
+const membersOf = party => [...new Map(party.system.playerCharacters.map(actor => [actor.id, actor])).values()];
+
+export function factionRows(actor, worldActors = []) {
+  const isParty = actor.type === "group";
+  const pcs = isParty ? membersOf(actor) : [actor];
+  const parties = isParty ? [actor] : Array.from(worldActors)
+    .filter(party => party.type === "group" && membersOf(party).some(member => member.id === actor.id))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const active = new Map([[CITY_WATCH, "City Watch"]]);
+  for (const owner of [...parties, ...pcs]) {
+    for (const [key, faction] of Object.entries(trackedBy(owner))) {
+      if (validFactionKey(key) && faction?.name) active.set(key, faction.name);
+    }
+  }
+  return [...active.entries()].map(([key, name]) => {
     const members = pcs.map(actor => {
       const inherited = townBackground(actor)?.getFlag(MODULE, "campaignBackground")?.standings?.[key];
-      const individual = faction.standings?.[actor.id] ?? inherited ?? 0;
+      const saved = trackedBy(actor)[key]?.standing;
+      const legacy = parties.map(party => trackedBy(party)[key]?.standings?.[actor.id])
+        .find(score => [-1, 0, 1].includes(score));
+      const individual = saved ?? legacy ?? inherited ?? 0;
       const score = [-1, 0, 1].includes(individual) ? individual : 0;
       return { actor: actor.id, name: actor.name, score, label: STANDINGS[score] };
     });
     const collective = resultant(members.map(member => member.score));
-    return { key, name: faction.name, members, label: collective.label,
+    return { key, name, members, label: collective.label,
       average: collective.average?.toFixed(2), count: members.length };
   });
 }
 
-async function addFaction(party, item) {
+async function addFaction(actor, item) {
   const key = item?.getFlag(MODULE, "factionKey");
   if (item?.documentName !== "Item" || !validFactionKey(key)) {
     ui.notifications.warn("Drop a Greyhawk faction card.");
     return false;
   }
-  if (party.getFlag(MODULE, "factions")?.[key]) return false;
-  await party.update({ [`flags.${MODULE}.factions.${key}.name`]: item.name });
+  if (trackedBy(actor)[key]) return false;
+  await actor.update({ [`flags.${MODULE}.factions.${key}.name`]: item.name });
   return true;
 }
 
 function bindFactionTab(sheet, html) {
-  if (!game.user.isGM || !sheet.actor.isOwner) return;
   const pane = html.querySelector(`[data-tab="${TAB}"][data-group="primary"]`);
+  if (pane) openFactionSheets.add(sheet);
+  if (!game.user.isGM || !sheet.actor.isOwner) return;
   if (!pane || pane.dataset.greyhawkBound) return;
   pane.dataset.greyhawkBound = "true";
-  const run = operation => operation.then(changed => changed && sheet.render({ parts: [TAB] }))
-    .catch(error => {
+  const run = operation => operation.catch(error => {
       console.error("Greyhawk faction tracker", error);
       ui.notifications.error("Could not save the faction change.");
     });
@@ -59,13 +74,13 @@ function bindFactionTab(sheet, html) {
   pane.addEventListener("change", event => {
     const input = event.target;
     const { faction, actor } = input.dataset;
-    if (!validFactionKey(faction) || !sheet.actor.system.playerCharacters.some(pc => pc.id === actor)
-        || !Object.hasOwn(STANDINGS, input.value)) return;
-    const party = sheet.actor;
-    const row = partyRows(party).find(entry => entry.key === faction);
-    if (!row) return;
+    if (!validFactionKey(faction) || !Object.hasOwn(STANDINGS, input.value)) return;
+    const sheetActor = sheet.actor;
+    const character = (sheetActor.type === "group" ? membersOf(sheetActor) : [sheetActor]).find(pc => pc.id === actor);
+    const row = factionRows(sheetActor, game.actors).find(entry => entry.key === faction);
+    if (!row || !character?.isOwner) return;
     const field = `flags.${MODULE}.factions.${faction}`;
-    run(party.update({ [`${field}.name`]: row.name, [`${field}.standings.${actor}`]: Number(input.value) }));
+    run(character.update({ [`${field}.name`]: row.name, [`${field}.standing`]: Number(input.value) }));
   });
   pane.addEventListener("dragover", event => {
     event.preventDefault();
@@ -89,7 +104,7 @@ function bindFactionTab(sheet, html) {
     if (!name) return input.reportValidity();
     run(Item.create({
       name, type: "loot", img: "icons/svg/shield.svg",
-      system: { description: { value: "<p>Faction card for the Greyhawk Party tracker.</p>" } },
+      system: { description: { value: "<p>Drag this card into the Factions tab of a Party or PC sheet.</p>" } },
       flags: { [MODULE]: { factionKey: `faction-${foundry.utils.randomID(16).toLowerCase()}` } }
     }, { renderSheet: false }).then(item => addFaction(sheet.actor, item)));
   });
@@ -111,22 +126,67 @@ function rejectInvalidBackgrounds(items) {
   return false;
 }
 
+async function organizeUnfiledJournals() {
+  const response = await fetch(new URL("./journal-folders.json", import.meta.url), { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Journal folders returned HTTP ${response.status}`);
+  const { folders, placement } = await response.json();
+  const unfiled = placement.filter(([id]) => {
+    const journal = game.journal.get(id);
+    return journal && !journal.folder;
+  });
+  if (!unfiled.length) return;
+
+  const folderIds = new Map();
+  for (const template of folders) {
+    const parent = folderIds.get(template.folder) ?? null;
+    let target = game.folders.get(template._id) ?? game.folders.find(folder =>
+      folder.type === "JournalEntry" && folder.name === template.name && (folder.folder?.id ?? null) === parent);
+    if (!target) target = await Folder.create({ ...template, folder: parent }, { keepId: true });
+    folderIds.set(template._id, target.id);
+  }
+  await JournalEntry.updateDocuments(unfiled.map(([_id, folder]) => ({ _id, folder: folderIds.get(folder) })));
+}
+
 if (typeof Hooks !== "undefined") {
+  Hooks.once("ready", () => {
+    if (!game.user.isGM || (game.users.activeGM && game.users.activeGM.id !== game.user.id)) return;
+    organizeUnfiledJournals().catch(error => console.error("Greyhawk journal filing", error));
+  });
   Hooks.once("setup", () => {
-    const Sheet = game.dnd5e?.applications?.actor?.GroupActorSheet;
-    if (!Sheet || Sheet.TABS.some(tab => tab.tab === TAB)) return;
-    Sheet.TABS = [...Sheet.TABS, { tab: TAB, label: "Factions" }];
-    Sheet.PARTS = { ...Sheet.PARTS, [TAB]: {
-      container: { classes: ["tab-body"], id: "tabs" },
-      template: `modules/${MODULE}/templates/factions.hbs`,
-      scrollable: [""]
-    } };
+    const sheets = game.dnd5e?.applications?.actor;
+    for (const name of ["GroupActorSheet", "CharacterActorSheet"]) {
+      const Sheet = sheets?.[name];
+      if (!Sheet || Sheet.TABS.some(tab => tab.tab === TAB)) continue;
+      Sheet.TABS = [...Sheet.TABS, { tab: TAB, label: "Factions", icon: "fa-solid fa-flag" }];
+      Sheet.PARTS = { ...Sheet.PARTS, [TAB]: {
+        container: { classes: ["tab-body"], id: "tabs" },
+        template: `modules/${MODULE}/templates/factions.hbs`,
+        scrollable: [""]
+      } };
+      Hooks.on(`render${name}`, bindFactionTab);
+      Hooks.on(`close${name}`, sheet => openFactionSheets.delete(sheet));
+    }
     Hooks.on("dnd5e.prepareSheetContext", (sheet, partId, context) => {
-      if (partId !== TAB || sheet.actor?.type !== "group") return;
-      context.factions = partyRows(sheet.actor);
+      if (partId !== TAB || !["group","character"].includes(sheet.actor?.type)) return;
+      context.factions = factionRows(sheet.actor, game.actors);
       context.factionEditor = game.user.isGM && sheet.actor.isOwner;
+      context.factionParty = sheet.actor.type === "group";
     });
-    Hooks.on("renderGroupActorSheet", bindFactionTab);
+    Hooks.on("updateActor", (actor, changes) => {
+      const changedFactions = changes.flags?.[MODULE]?.factions || Object.keys(changes).some(key =>
+        key.startsWith(`flags.${MODULE}.factions`));
+      const changedMembers = actor.type === "group" && (Object.hasOwn(changes.system ?? {}, "members")
+        || Object.keys(changes).some(key => key === "system.members" || key.startsWith("system.members.")));
+      if (!changedFactions && !changedMembers) return;
+      for (const sheet of openFactionSheets) {
+        if (!sheet.rendered || sheet.tabGroups?.primary !== TAB) continue;
+        if (sheet.actor.id === actor.id || (sheet.actor.type === "group" && actor.type === "character"
+            && membersOf(sheet.actor).some(pc => pc.id === actor.id)) || (sheet.actor.type === "character"
+            && actor.type === "group" && (changedMembers || membersOf(actor).some(pc => pc.id === sheet.actor.id)))) {
+          sheet.render({ parts: [TAB] });
+        }
+      }
+    });
   });
 
   Hooks.on("preCreateActor", (actor, data) => {

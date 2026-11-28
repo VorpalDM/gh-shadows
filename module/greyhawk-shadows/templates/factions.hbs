@@ -6,11 +6,15 @@
       <button type="button" data-greyhawk-create><i class="fa-solid fa-plus" inert></i> Create card</button>
     </div>
   {{/if}}
-  <p>The resultant averages all character members of this Party. The sign determines the attitude.</p>
+  {{#if factionParty}}
+    <p>The resultant averages the current PCs’ standings.</p>
+  {{/if}}
   {{#each factions as |faction|}}
     <fieldset>
       <legend>{{faction.name}}</legend>
-      <p><strong>Resultant</strong> {{faction.label}}{{#if faction.count}} ({{faction.average}}){{/if}}</p>
+      {{#if @root.factionParty}}
+        <p><strong>Resultant</strong> {{faction.label}}{{#if faction.count}} ({{faction.average}}){{/if}}</p>
+      {{/if}}
       {{#each faction.members as |member|}}
         <label class="greyhawk-factions-row">
           <span>{{member.name}}</span>

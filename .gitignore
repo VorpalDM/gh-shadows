@@ -15,6 +15,7 @@
 /module/greyhawk-shadows/packs/*
 !/module/greyhawk-shadows/packs/README.md
 /module/greyhawk-shadows/scripts/scene-repair.json
+/module/greyhawk-shadows/scripts/journal-folders.json
 *.pdf
 *.pyc
 __pycache__/

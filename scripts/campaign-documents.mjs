@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { district, encounters } from "../source-data/artisans.mjs";
 import { heist } from "../source-data/gentlemans-misfortune.mjs";
 import { districtLights, districtOrigins, estateLights, estateWalls, roomOrigins } from "../source-data/artisans-scenes.mjs";
+import { estateTransitions, newFloors } from "../source-data/vale-upper-lower.mjs";
 import { abilities, skills, feats, gear, factions, backgrounds } from "../source-data/campaign-backgrounds.mjs";
+import { artisanActors } from "./artisans-actors.mjs";
 
 const MODULE = "greyhawk-shadows";
 const ASSET = `modules/${MODULE}/assets`;
@@ -10,6 +12,8 @@ const WATCH = "city-watch";
 const label = { "-1": "Hostile", 0: "Indifferent", 1: "Friendly" };
 const districtKey = "journal/artisans-district";
 const heistKey = "journal/gentlemans-misfortune";
+const mapKey = "journal/vale-scouting-map";
+const rosterKey = "journal/artisans-people";
 const equipment = id => `Compendium.dnd5e.equipment24.Item.${id}`;
 
 function equipmentList(stableId, key, kit) {
@@ -53,7 +57,7 @@ function backgroundsPack(stableId, html) {
       origin("Initial standings", `${standings.join(", ")}. Other tracked factions start Indifferent. Contacts and attitudes grant narrative access through play.`)
     ];
     return {
-      _id: stableId(`background/${key}`), name, type: "background", img: "icons/svg/book.svg",
+      _id: stableId(`background/${key}`), name, type: "background", img: `${ASSET}/cards/backgrounds/${key}.webp`,
       system: {
         description: { value: prose.join("") }, identifier: key, source: { rules: "2024", custom: "Greyhawk-Shadows" },
         wealth: "50", startingEquipment,
@@ -165,37 +169,65 @@ function campaignMaps(stableId) {
     ...district.sites.map(([key, name]) => note(stableId, `artisans/${key}`, street, districtPoint(districtOrigins[key]), name, districtKey, key))
   ] };
 
-  const estate = campaignScene(stableId, "vale-estate", "Vale House · A Gentleman’s Misfortune", [3000, 2000], [100, 5], [
-    ["streets", "Estate ground floor", 0, 20, "vale/estate-night.webp"]
-  ]);
-  const floor = estate.levels[0];
+  const levelSpecs = [
+    ["basement", "Basement", -15, 0, "vale/basement-night.webp"],
+    ["streets", "First Floor", 0, 20, "vale/estate-night.webp"],
+    ["second", "Second Floor", 20, 40, "vale/upper-night.webp"]
+  ];
+  const estate = campaignScene(stableId, "vale-estate", "Vale House · A Gentleman’s Misfortune", [3000, 2000], [100, 5], levelSpecs);
+  estate.flags[MODULE].sceneRevision = 4;
+  const levels = new Map(levelSpecs.map(([key], index) => [key, estate.levels[index]]));
   const estatePoint = at => mapPosition(at, [1536, 1024], estate);
-  estate.walls = estateWalls.flatMap(([key, points, door]) => points.slice(1).map((end, index) => ({
-    _id: stableId(`wall/vale/${key}/${index}`), levels: [floor._id], c: [...estatePoint(points[index]), ...estatePoint(end)],
-    light: 20, move: 20, sight: 20, sound: 20, ...(door && { door: 1, ds: door === "open" ? 1 : 0 })
-  })));
-  estate.lights = estateLights.map(([x,y,preset], index) =>
-    light(stableId, `vale/${index}`, floor, estatePoint([x,y]), preset, false));
-  const estateWorld = { ...estate, journal: stableId(heistKey), notes: heist.rooms.map(([key, title], index) =>
-    note(stableId, `vale/${key}`, floor, estatePoint(roomOrigins[index]), title, heistKey, key)) };
+  const details = { streets: { lights: estateLights, walls: estateWalls,
+    notes: roomOrigins.map((at, index) => [heist.rooms[index][0], at]) }, ...newFloors };
+  const notes = [];
+  for (const [levelName, level] of levels) {
+    const { lights, walls, notes: keys } = details[levelName];
+    const prefix = levelName === "streets" ? "vale" : `vale/${levelName}`;
+    estate.walls.push(...walls.flatMap(([key, points, door]) => points.slice(1).map((end, index) => ({
+      _id: stableId(`wall/${prefix}/${key}/${index}`), levels: [level._id],
+      c: [...estatePoint(points[index]), ...estatePoint(end)], light: 20, move: 20, sight: 20, sound: 20,
+      ...(door && { door: 1, ds: door === "open" ? 1 : door === "locked" ? 2 : 0 })
+    }))));
+    estate.lights.push(...lights.map(([x,y,preset], index) =>
+      light(stableId, `${prefix}/${index}`, level, estatePoint([x,y]), preset, false)));
+    for (const [key, at] of keys) {
+      const [, title] = heist.rooms.find(([room]) => key === room);
+      notes.push(note(stableId, `vale/${key}`, level, estatePoint(at), title, heistKey, key));
+    }
+  }
+  for (const {key,name,at,box,levels: floorKeys} of estateTransitions) {
+    const [x,y] = estatePoint(at);
+    const [width,height] = estatePoint(box);
+    const floors = floorKeys.map(key => levels.get(key));
+    estate.regions.push({
+      _id: stableId(`region/vale/${key}`), name, levels: floors.map(level => level._id), color: "#deb485",
+      shapes: [{ type: "rectangle", x: x - width/2, y: y - height/2, width, height }],
+      behaviors: [{ _id: stableId(`region-behavior/vale/${key}`), name, type: "changeLevel", system: { movementActions: [] } }]
+    });
+    for (const floor of floors) estate.notes.push(note(stableId, `vale/${key}/${floor._id}`, floor, [x,y], `${name} · move here to change level`));
+  }
+  const estateWorld = { ...estate, journal: stableId(heistKey), notes: [...notes, ...estate.notes] };
   return { packed: [city, estate], imported: [cityWorld, estateWorld] };
 }
 
 export function campaignDocuments({ stableId, html, page, journal }) {
   const tables = encountersPack(stableId, html);
+  const { folders: actorFolders, actors } = artisanActors(stableId, html);
   const section = rows => rows.map(([title, description]) => `<h2>${html(title)}</h2><p>${html(description)}</p>`).join("");
   const journalPackReference = (key, title, world) =>
     `@UUID[${world ? "JournalEntry" : `Compendium.${MODULE}.journals.JournalEntry`}.${stableId(key)}]{${title}}`;
   const tableReferences = world => tables.map(table =>
     `<li>@UUID[${world ? "RollTable" : `Compendium.${MODULE}.encounters.RollTable`}.${table._id}]{${table.name}}</li>`).join("");
+  const shareablePage = (...args) => ({ ...page(...args), ownership: { default: -1 } });
   const makeJournals = world => [
     journal(districtKey, "Artisans’ District · GM Gazetteer", [
-      page(districtKey, "overview", "The quarter at work", section(district.overview) + `<ul>${tableReferences(world)}</ul>`),
+      page(districtKey, "overview", "The quarter at work", section(district.overview) + `<ul>${tableReferences(world)}</ul><p>${journalPackReference(rosterKey, "Artisans’ District NPC directory", world)}</p>`),
       ...district.sites.map(([key, title, , description, play], index) =>
         page(districtKey, key, title, `<p>${html(description)}</p><p>${html(play)}</p>`, (index + 1) * 100000))
     ]),
     journal(heistKey, heist.title, [
-      page(heistKey, "overview", "The offer", `<p>${html(heist.overview)}</p><h2>Read or paraphrase</h2><p>${html(heist.briefing)}</p><h2>What is happening</h2><p>${html(heist.background)}</p><p>${journalPackReference(districtKey, "Artisans’ District GM Gazetteer", world)}</p>`),
+      page(heistKey, "overview", "The offer", `<p>${html(heist.overview)}</p><h2>Read or paraphrase</h2><p>${html(heist.briefing)}</p><p>${journalPackReference(mapKey, "Vale House player scouting map", world)}</p><h2>What is happening</h2><p>${html(heist.background)}</p><p>${journalPackReference(districtKey, "Artisans’ District GM Gazetteer", world)}</p>`),
       ...[
         ["setup", "GM preparation", heist.prep], ["cast", "People and motives", heist.cast],
         ["legwork", "Legwork", heist.legwork], ["plans", "Entrances and cover", heist.plans],
@@ -206,23 +238,37 @@ export function campaignDocuments({ stableId, html, page, journal }) {
         page(heistKey, key, title, `<p>${html(body)}</p>`, (index + 10) * 100000))
     ]),
     journal("journal/vale-ledger-handout", "Vale House · Ledger excerpt", [
-      page("journal/vale-ledger-handout", "text", "Copy for the players", `<p>${html(heist.handout)}</p>`)
+      shareablePage("journal/vale-ledger-handout", "text", "Copy for the players", `<p>${html(heist.handout)}</p>`)
+    ]),
+    journal(mapKey, "Vale House · Player scouting map", [
+      { _id: stableId(`${mapKey}/drawing`), name: "Vale House survey", type: "image",
+        src: `${ASSET}/vale/scouting-map.webp`, image: { caption: "The estate as a careful scout knows it." },
+        title: { show: false, level: 1 }, ownership: { default: -1 } },
+      shareablePage(mapKey, "notes", "From the surveyor", "<p>The main gate is south, with deliveries arriving from the west. The service stair descends to the basement. The main stair rises to the second floor. Dotted lines mark features reported secondhand. North stays at the top.</p>", 100000)
+    ]),
+    journal(rosterKey, "Artisans’ District · NPC directory", [
+      page(rosterKey, "people", "Residents, associated figures and district roles",
+        `<p>Named people, a historical figure, and reusable unnamed roles are separated in the Actors directory. The historical record and the current campaign cast have separate folders.</p><ul>${actors.map(actor => {
+          const { site, archetype, classification } = actor.flags[MODULE];
+          const uuid = world ? `Actor.${actor._id}` : `Compendium.${MODULE}.actors.Actor.${actor._id}`;
+          return `<li>@UUID[${uuid}]{${actor.name}} · ${html(site)} · ${html(archetype)} (${html(classification)})</li>`;
+        }).join("")}</ul>`)
     ])
   ];
   const maps = campaignMaps(stableId);
   const cards = Object.entries(factions).map(([key, [name, prose]]) => ({
-    _id: stableId(`faction/${key}`), name, type: "loot", img: "icons/svg/shield.svg",
-    system: { description: { value: `<p>${html(prose)}</p><p>Drag this card into the Factions tab of a dnd5e Party.</p>` }, identifier: key },
+    _id: stableId(`faction/${key}`), name, type: "loot", img: `${ASSET}/cards/factions/${key}.webp`,
+    system: { description: { value: `<p>${html(prose)}</p><p>Drag this card into the Factions tab of a Party or PC sheet.</p>` }, identifier: key },
     flags: { [MODULE]: { factionKey: key } }, ownership: { default: 0 }
   }));
   return {
     adventures: [{
       _id: stableId("adventure/gentlemans-misfortune"), name: heist.title,
-      caption: "Opening heist · Level 1", img: maps.packed[1].levels[0].background.src,
-      description: `<p>${html(heist.overview)}</p><p>Import both scenes, the GM gazetteer and heist journal, an evidence handout and two encounter tables.</p>`,
-      scenes: maps.imported, journal: makeJournals(true), tables
+      caption: "Opening heist · Level 1", img: maps.packed[1].levels[1].background.src,
+      description: `<p>${html(heist.overview)}</p><p>Import the district, three-level estate, Artisans’ District actors, GM journals, two handouts and two encounter tables.</p>`,
+      scenes: maps.imported, journal: makeJournals(true), tables, actors, folders: actorFolders
     }],
-    scenes: maps.packed, journals: makeJournals(false), encounters: tables, backgrounds: backgroundsPack(stableId, html),
+    scenes: maps.packed, journals: makeJournals(false), actors, actorFolders, encounters: tables, backgrounds: backgroundsPack(stableId, html),
     factions: cards.map(card => card.flags[MODULE].factionKey === WATCH ? { ...card, sort: -100000 } : card)
   };
 }

@@ -34,7 +34,23 @@ export const factions = {
   "thieves-guild": ["Thieves’ Guild", "The guild cares about reputation, discretion, and territory. A good standing earns a hearing. It does not authorize every job in the city."],
   "nightwatchmen": ["Guild of Nightwatchmen", "Private watchers and escorts know who pays for security, when shifts end, and which clients are unlikely to ask for help twice."],
   "iron-synod": ["Iron Synod", "Inventors and technicians sell dependable civic machinery and new fittings. Their public workshops can be cordial even when an internal patron is dangerous."],
-  "cuthbertines": ["Cuthbertines", "The Church of St. Cuthbert includes patient protectors, zealous investigators and practitioners with very different ideas of service. Track a particular order separately if it matters."]
+  "cuthbertines": ["Cuthbertines", "The Church of St. Cuthbert includes patient protectors, zealous investigators and practitioners with very different ideas of service. Track a particular order separately if it matters."],
+  "keepers-of-the-veil": ["Keepers of the Veil", "An old society of diviners, historians and glyph scholars watches changes beneath the city. A contact may be willing to verify a mark or arrange a private reading."],
+  "children-of-the-root": ["Children of the Root", "An urban offshoot of the Old Faith defends roots, waters and places disturbed by civic construction. Its members follow local allies and grievances."],
+  "assassins-guild": ["Assassins’ Guild", "The guild treats contracts and reputation as tightly guarded business. A good standing buys a discreet hearing and a clear statement of terms."],
+  "guild-of-wizardry": ["Guild of Wizardry", "The city’s professional magical guild provides introductions, expert appraisal and access to some magical services. Senior members pay attention to reputation."],
+  "merchant-guilds": ["Merchant Guilds", "Track a collective standing among traders and contractors. Use a distinct card for a particular guild or house when an individual interest diverges."],
+  "directing-oligarchy": ["Directing Oligarchy", "Greyhawk’s governing directors control warrants, municipal arrangements and official patronage. Individual directors pursue different interests."],
+  "gilded-circle": ["Gilded Circle", "Track whether this circle’s social and patronage network recognizes, supports or freezes out a particular character."],
+  "circle-of-eight": ["Circle of Eight", "A group of senior mages with interests in balance and affairs beyond the city. A member’s personal favor may remain separate from the Circle’s standing."],
+  "peoples-constables": ["People’s Constables", "Local constables take lesser complaints and enforce street order. The City Watch has its own jurisdiction and faction card."],
+  "architects-and-stonemasons": ["Guild of Architects and Stonemasons", "A1’s artisans hold plans, surveys and advice on stone construction. Track access to their professional trust here."],
+  "carpenters-guild": ["Guild of the Carpenters", "A4’s masters and apprentices control joining work, scaffolds, timber access and introductions to trusted crews."],
+  "performing-artistes": ["Guild of the Performing Artistes", "The guild maintains the former Ren keep at A5 and looks after performers, rehearsals and patron relationships."],
+  "leatherworkers-weavers-tailors": ["Guild of Leatherworkers, Weavers, and Tailors", "The clothing trades gather at A6. Their masters can identify uniforms, job marks and the people who make them."],
+  "cuthbertine-chapeaux": ["Cuthbertines · Chapeaux", "Use this card for the Chapeaux’s own relationship with the characters when it matters independently of the church."],
+  "cuthbertine-billets": ["Cuthbertines · Billets", "Use this card for the Billets’ own relationship with the characters when local church service or patronage matters."],
+  "cuthbertine-stars": ["Cuthbertines · Stars", "The Stars’ relationship with a PC can carry its own history, particularly around the events that produced the Iron Synod."]
 };
 
 export const backgrounds = [

@@ -1,5 +1,11 @@
 # Release 0.1 build status
 
+## 0.1.5 Vale House and campaign cards
+
+Vale House has three registered levels, 20 keyed locations, 64 lights, 169 wall and door segments, and two native stair regions. The two shareable handouts inherit access from their individual, GM-only-by-default Journal Entries. The seven packs hold two Adventures, four Scenes, 41 Journal Entries, two Roll Tables, twelve backgrounds, 22 factions and 24 NPC Actors. The packaged ZIP includes 21 Journal folders, eight NPC folders, and the individual art files those documents link to.
+
+Automated checks cover Foundry version acceptance for 14.369–14.371, core document schemas from 14.371, LevelDB round-trip extraction, player handout permissions, faction standing synchronization and archive assets. The standard dnd5e sheet extension points were reviewed in the 6.0.6 and 6.1.2 source. A live game test is pending for imports, canvas vision and lighting, player stair movement, and the Factions tabs, so the manifest's Verified field remains unset.
+
 ## 0.1.4 Artisans’ District and opening heist
 
 The install package contains four Scenes, two Adventures, 39 Journal Entries, two 12-entry Roll Tables, twelve background Items and six faction cards. The old pilot Adventures, their maps, and linked journal documents remain available. The new district is a complete area-scale overview with two art layers, two level routes, and keyed locations. The district frame is recorded against the primary map. The painted blocks are interpreted and the neighboring districts are pending. Vale House is a separate, walled tactical inset.

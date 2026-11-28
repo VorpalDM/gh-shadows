@@ -13,11 +13,13 @@ const staged = path.join(work, MODULE);
 const data = await loadSources();
 validateReleaseManifest(data.manifest);
 const content = assemble(data);
-const collection = { Adventure: "adventures", Scene: "scenes", JournalEntry: "journal", Item: "items", RollTable: "tables" };
+const collection = { Adventure: "adventures", Scene: "scenes", JournalEntry: "journal", Item: "items", RollTable: "tables",
+  Actor: "actors", Folder: "folders" };
 const writeJson = (file, value) => writeFile(file, JSON.stringify(value, null, 2) + "\n");
 
 await mkdir(staged, { recursive: true });
 await cp(path.join(source, "module.json"), path.join(staged, "module.json"));
+await cp(path.join(root, "ATTRIBUTION.md"), path.join(staged, "ATTRIBUTION.md"));
 for (const asset of [...data.manifest.esmodules, ...data.manifest.styles, "templates/factions.hbs"]) {
   const dest = path.join(staged, asset);
   await mkdir(path.dirname(dest), { recursive: true });
@@ -29,6 +31,10 @@ await writeJson(path.join(staged, "scripts", "scene-repair.json"), content.scene
   regions: scene.regions, notes: scene.notes, flags: scene.flags, tokenVision: scene.tokenVision,
   environment: scene.environment
 })));
+await writeJson(path.join(staged, "scripts", "journal-folders.json"), {
+  folders: content.journalFolders,
+  placement: content.journals.map(({ _id, folder }) => [_id, folder])
+});
 
 const textureFiles = new Set();
 for (const scene of content.scenes) {
@@ -36,6 +42,18 @@ for (const scene of content.scenes) {
 }
 for (const src of textureFiles) {
   assert.match(src, /^modules\/greyhawk-shadows\/assets\/(citadel|calibration|artisans|vale)\/[a-z]+(?:-clear)?-night\.webp$/);
+}
+const extraTextures = [
+  ...content.backgrounds.map(item => [item.img, [256,256]]),
+  ...content.factions.map(item => [item.img, [256,256]]),
+  ...content.actors.flatMap(actor => [[actor.img, [512,512]], [actor.prototypeToken.texture.src, [256,256]]]),
+  ...content.journals.flatMap(entry => entry.pages.filter(page => page.type === "image").map(page => [page.src, [1800,1200]]))
+];
+for (const [src] of extraTextures) {
+  assert.match(src, /^modules\/greyhawk-shadows\/assets\/(?:cards\/(?:backgrounds|factions)\/[a-z0-9-]+|people\/[a-z0-9-]+-(?:portrait|token)|vale\/scouting-map)\.webp$/);
+  textureFiles.add(src);
+}
+for (const src of textureFiles) {
   const local = src.split("/").slice(2);
   const target = path.join(staged, ...local);
   await mkdir(path.dirname(target), { recursive: true });
@@ -44,11 +62,17 @@ for (const src of textureFiles) {
 
 function snapshot(docs) {
   return docs.map(doc => ({
-    id: doc._id, name: doc.name, type: doc.type, formula: doc.formula, results: doc.results?.map(({ _key, ...result }) => result),
+    id: doc._id, name: doc.name, type: doc.type, img: doc.img, folder: doc.folder,
+    formula: doc.formula, results: doc.results?.map(({ _key, ...result }) => result),
+    actors: doc.actors?.length ? snapshot(doc.actors) : undefined,
+    folders: doc.folders?.length ? snapshot(doc.folders) : undefined,
+    items: doc.items?.length ? snapshot(doc.items) : undefined,
+    effects: doc.effects?.length ? doc.effects.map(({_key,...effect}) => effect) : undefined,
+    token: doc.prototypeToken?.texture?.src,
     tables: doc.tables?.length ? snapshot(doc.tables) : undefined, system: typeof doc.system === "object" ? doc.system : undefined,
     scenes: Array.isArray(doc.scenes) ? snapshot(doc.scenes) : undefined,
     journal: Array.isArray(doc.journal) ? snapshot(doc.journal) : doc.journal,
-    pages: doc.pages?.map(page => [page._id, page.ownership.default, page.text.content]),
+    pages: doc.pages?.map(page => [page._id, page.ownership.default, page.text?.content, page.src]),
     levels: doc.levels?.map(level => [level._id, level.background.src, level.elevation]),
     grid: doc.grid, initialLevel: doc.initialLevel, width: doc.width, height: doc.height,
     tokenVision: doc.tokenVision, environment: doc.environment,
@@ -62,44 +86,45 @@ function snapshot(docs) {
 
 function cliSource(document, collectionName) {
   const result = structuredClone(document);
-  result._key = `!${collectionName}!${document._id}`;
-  const embeddedCollections = { scenes: ["levels", "notes", "lights", "walls", "regions"], journal: ["pages"], tables: ["results"] };
-  for (const name of embeddedCollections[collectionName] ?? []) {
-    for (const child of result[name] ?? []) {
-      child._key = `!${collectionName}.${name}!${document._id}.${child._id}`;
-      if (name === "regions") {
-        for (const behavior of child.behaviors ?? []) {
-          behavior._key = `!scenes.regions.behaviors!${document._id}.${child._id}.${behavior._id}`;
-        }
-      }
+  const embeddedCollections = { scenes: ["levels", "notes", "lights", "walls", "regions"], journal: ["pages"], tables: ["results"],
+    actors: ["items", "effects"], items: ["effects"], regions: ["behaviors"] };
+  function addKeys(doc, name, sublevel, ids) {
+    const key = `${ids}${doc._id}`;
+    doc._key = `!${sublevel}!${key}`;
+    for (const type of embeddedCollections[name] ?? []) {
+      for (const child of doc[type] ?? []) addKeys(child, type, `${sublevel}.${type}`, `${key}.`);
     }
   }
+  addKeys(result, collectionName, collectionName, "");
   return result;
 }
 
 for (const pack of data.manifest.packs) {
   assert.match(pack.path, /^packs\/[a-z]+$/);
   const documents = content[pack.name];
+  const folders = (pack.name === "journals" ? content.journalFolders : pack.name === "actors" ? content.actorFolders : []);
   assert(documents.length > 0, `Empty source pack: ${pack.name}`);
   const input = path.join(work, "documents", pack.name);
   const output = path.join(staged, pack.path);
   const readback = path.join(work, "readback", pack.name);
   await mkdir(input, { recursive: true });
   await mkdir(path.dirname(output), { recursive: true });
-  await Promise.all(documents.map(doc => writeJson(path.join(input, `${doc._id}.json`),
-    cliSource(doc, collection[pack.type]))));
+  const sourceDocuments = [...documents.map(doc => cliSource(doc, collection[pack.type])),
+    ...folders.map(doc => cliSource(doc, collection.Folder))];
+  await Promise.all(sourceDocuments.map(doc => writeJson(path.join(input, `${doc._id}.json`), doc)));
   await compilePack(input, output);
   await extractPack(output, readback, { documentType: pack.type });
   const files = await readdir(readback);
   const extracted = await Promise.all(files.map(file => readJson(path.join(readback, file))));
-  assert.deepEqual(snapshot(extracted), snapshot(documents), `${pack.name} round trip`);
-  assert.deepEqual(extracted.map(doc => doc._key).sort(), documents.map(doc =>
-    `!${collection[pack.type]}!${doc._id}`).sort(), `${pack.name} document types and keys`);
+  assert.deepEqual(snapshot(extracted), snapshot([...documents, ...folders]), `${pack.name} round trip`);
+  assert.deepEqual(extracted.map(doc => doc._key).sort(), sourceDocuments.map(doc => doc._key).sort(),
+    `${pack.name} document types and keys`);
   console.log(`${pack.name}: ${documents.length} documents compiled and verified`);
 }
 const notes = content.adventures.flatMap(adventure => adventure.scenes.flatMap(scene => scene.notes)).length;
 await writeJson(path.join(root, "build", "latest-module.json"), {
   module: path.relative(root, staged).split(path.sep).join("/"),
-  journals: content.journals.length, scenes: content.scenes.length, adventures: content.adventures.length, notes
+  journals: content.journals.length, scenes: content.scenes.length, adventures: content.adventures.length, notes,
+  extraTextures: Object.fromEntries(extraTextures.map(([src, size]) => [src.split("/").slice(2).join("/"), size]))
 });
 console.log(`Module staged at ${staged} with ${notes} Adventure map notes.`);

@@ -24,6 +24,9 @@ export async function repairScene(scene, template) {
   if (scene.id !== template._id || (installed?.sourceKey !== expected.sourceKey && existing.name !== template.name)) {
     return false;
   }
+  // Vale's original journals and ground floor need the same Adventure import as the new floors.
+  if (expected.sourceKey === "vale-estate" && (installed?.sceneRevision ?? 0) < 4
+      && existing.levels?.some(level => level.background?.src)) return false;
   const upgrading = (installed?.sceneRevision ?? 0) < expected.sceneRevision;
   const mapped = new Map();
   const creates = [];

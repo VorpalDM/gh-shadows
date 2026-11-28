@@ -1,4 +1,4 @@
-"""Build and verify the private Foundry release ZIP and matching download manifest."""
+"""Build and verify the Foundry release ZIP and matching download manifest."""
 
 import io
 import json
@@ -18,10 +18,10 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def package_files(staged, manifest, scenes):
+def package_files(staged, manifest, scenes, extra_textures):
     files = {
-        "module.json", "scripts/scene-repair.mjs", "scripts/scene-repair.json",
-        "scripts/campaign.mjs", "templates/factions.hbs", "styles/campaign.css",
+        "module.json", "ATTRIBUTION.md", "scripts/scene-repair.mjs", "scripts/scene-repair.json",
+        "scripts/campaign.mjs", "scripts/journal-folders.json", "templates/factions.hbs", "styles/campaign.css",
     }
     for pack in manifest["packs"]:
         pack_path = pack["path"]
@@ -51,6 +51,10 @@ def package_files(staged, manifest, scenes):
             require(name not in textures or textures[name] == size,
                     f"Conflicting scene dimensions for {name}")
             textures[name] = size
+    for name, size in extra_textures.items():
+        require(re.fullmatch(r"assets/(cards/(backgrounds|factions)/[a-z0-9-]+|people/[a-z0-9-]+-(portrait|token)|vale/scouting-map)\.webp", name),
+                f"Invalid auxiliary texture path: {name}")
+        textures[name] = tuple(size)
     files.update(textures)
     return files, textures
 
@@ -83,7 +87,7 @@ def main():
     scenes = [json.loads(file.read_text(encoding="utf-8"))
               for file in (staged.parent / "readback" / "scenes").glob("*.json")]
     require(len(scenes) == build_record["scenes"] > 0, "Pack readback lacks the expected scenes.")
-    files, textures = package_files(staged, manifest, scenes)
+    files, textures = package_files(staged, manifest, scenes, build_record["extraTextures"])
     dist = root / "dist"
     dist.mkdir(exist_ok=True)
     target = dist / f'{module_id}-{manifest["version"]}.zip'

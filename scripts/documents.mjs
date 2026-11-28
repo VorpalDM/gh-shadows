@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { sceneLights, sceneNavigation } from "./scene-details.mjs";
 import { campaignDocuments } from "./campaign-documents.mjs";
+import { journalOrganization } from "./journal-folders.mjs";
 
 export const MODULE = "greyhawk-shadows";
 export const SOURCE_ROOT = new URL("../source-data/", import.meta.url);
@@ -187,8 +188,13 @@ export function assemble(data) {
     flags: { [MODULE]: { release: "0.1" } }
   };
   const campaign = campaignDocuments({ stableId, html, page, journal });
+  const { folders: journalFolders, distribute } = journalOrganization(stableId, locations);
   return { ...campaign,
-    adventures: [adventure, ...campaign.adventures], scenes: [packedStudy, control, ...campaign.scenes],
-    journals: [guide(locations, false), ...entries, ...campaign.journals],
+    adventures: [adventure, ...campaign.adventures].map(entry => ({
+      ...entry, folders: [...journalFolders, ...(entry.folders ?? [])], journal: entry.journal.map(distribute)
+    })),
+    scenes: [packedStudy, control, ...campaign.scenes],
+    journals: [guide(locations, false), ...entries, ...campaign.journals].map(distribute),
+    journalFolders,
     legacyLights: { [packedStudy._id]: studyLegacy, [control._id]: controlLegacy } };
 }

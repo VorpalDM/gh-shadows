@@ -45,14 +45,15 @@ test("Adventure notes link to included location pages on their correct level", (
 test("draft content remains GM-only in both source pack and Adventure", () => {
   const result = assemble(source);
   const expectedCount = source.locations.length + 1;
-  assert.equal(result.journals.length, expectedCount + 3);
+  assert.equal(result.journals.length, expectedCount + 5);
   assert.equal(result.adventures[0].journal.length, expectedCount);
   for (const pack of source.manifest.packs) {
     assert.equal(pack.ownership.PLAYER, pack.name === "backgrounds" ? "OBSERVER" : "NONE");
   }
   for (const item of [...result.journals, ...result.adventures[0].journal]) {
     assert.equal(item.ownership.default, 0);
-    for (const page of item.pages) assert.equal(page.ownership.default, 0);
+    const handout = ["journal/vale-scouting-map", "journal/vale-ledger-handout"].includes(item.flags[MODULE].sourceKey);
+    for (const page of item.pages) assert.equal(page.ownership.default, handout ? -1 : 0);
   }
   assert.match(result.journals[0].pages[1].text.content, new RegExp(`Compendium\\.${MODULE}\\.journals`));
   assert.match(result.adventures[0].journal[0].pages[1].text.content, /@UUID\[JournalEntry\./);
@@ -63,8 +64,8 @@ test("both Adventure scenes carry native level backgrounds, vision and level-spe
   assert.deepEqual(adventures.flatMap(adventure => adventure.scenes).map(({ _id, tokenVision, levels, lights }) =>
     ({ _id, tokenVision, levels, lights })), scenes.map(({ _id, tokenVision, levels, lights }) =>
     ({ _id, tokenVision, levels, lights })));
-  assert.deepEqual(scenes.map(scene => scene.levels.length), [2, 3, 2, 1]);
-  assert.deepEqual(scenes.map(scene => scene.lights.length), [24, 28, 28, 26]);
+  assert.deepEqual(scenes.map(scene => scene.levels.length), [2, 3, 2, 3]);
+  assert.deepEqual(scenes.map(scene => scene.lights.length), [24, 28, 28, 64]);
   for (const scene of scenes) {
     assert.equal(scene.tokenVision, true);
     for (const level of scene.levels) {

@@ -22,6 +22,16 @@ The estate prompt called for a landscape, strictly overhead cutaway. It placed a
 
 To reproject the original selected renderings, name them `citadel-streets.png`, `citadel-undercity.png`, `calibration-streets.png`, `calibration-rooftops.png`, and `calibration-undercity.png`. Use Node and the `sharp` package in the local environment. An absolute path to a bundled package can be configured with `GREYHAWK_SHARP`. Run `node scripts/register-night-art.mjs INPUT_DIRECTORY module/greyhawk-shadows/assets`.
 
+## Three-floor Vale House and campaign cards
+
+The v0.1.5 basement and second-floor renders use the estate first floor and simplified floor diagrams for registration. They use a strictly overhead, 3:2 cutaway with slate-blue stone, coppery lamplight and unobstructed door and stair landings. The basement has a cask cellar, a furnace, dry stores, a lower archive and a sump. Upstairs has a guest room, drawing room, trophy cabinet, lodging and balcony. Their 3,000 × 2,000 WebPs share the first floor’s canvas and stair coordinates.
+
+The player map uses an ImageGen sheet of warm worn parchment with no markings. The render script inks the three approximate plans, the two stairs, the directional arrow and Nell’s scouting notes over the paper. Room use and route information are limited to what the scout might reasonably know.
+
+ImageGen used restrained nighttime oil painting, lifelike faces and working clothes for four six-portrait sheets. The first sheet contains the named and campaign figures. The other sheets cover the trade households, the performers and Watch, and the night market. Two 12-card sheets use individual painted occupation motifs for backgrounds and stamped or painted insignia for factions. The renderer crops the sheets, resamples the portraits and cards, and produces matching bronze-rimmed tokens with transparent corners. The selected assets are under `module/greyhawk-shadows/assets/`; the raw inputs stay local.
+
+Regenerate the v0.1.5 assets with `node scripts/render-015-art.mjs INPUT_DIRECTORY` and the input filenames defined in that script. [Art renderer](scripts/render-015-art.mjs)
+
 ## ImageGen prompts
 
 ### citadel-streets

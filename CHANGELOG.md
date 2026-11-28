@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5
+
+- Expanded Vale House into a three-floor heist with 20 room keys, two native stair transitions, fixture-aligned lighting, locked doors, and a parchment scouting handout.
+- Organized campaign Journals under **Greyhawk City** and **GC: Adventures** with quarter, mission, GM and player handout folders.
+- Added 24 Artisans’ District NPC Actors with 5.5e archetypes, source notes, portraits and matching tokens.
+- Added illustrated cards for all 22 factions and all twelve campaign backgrounds. Extended the Factions tab to standard PC sheets and synchronized each PC’s standing with the Party sheet.
+
 ## 0.1.4
 
 - Added the full Artisans’ District overview, street and roof routes, night activity, twelve keyed gazetteer pages, and two 1d12 encounter tables for day and night.

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { assemble, loadSources } from "../scripts/documents.mjs";
 import { gear } from "../source-data/campaign-backgrounds.mjs";
-import { checkBackgrounds, resultant } from "../module/greyhawk-shadows/scripts/campaign.mjs";
+import { checkBackgrounds, factionRows, resultant } from "../module/greyhawk-shadows/scripts/campaign.mjs";
 
 const moduleKey = "greyhawk-shadows";
 const data = assemble(await loadSources());
@@ -15,7 +15,18 @@ test("opening heist includes an estate, district, both encounter tables and reso
   const [city, estate] = adventure.scenes;
   assert.equal(city.regions.length, 2);
   assert.equal(estate.grid.distance, 5);
-  assert(estate.walls.some(wall => wall.door));
+  assert.deepEqual(estate.levels.map(level => level.name), ["Basement", "First Floor", "Second Floor"]);
+  assert.equal(estate.initialLevel, estate.levels[1]._id);
+  for (const level of estate.levels) {
+    assert(estate.walls.some(wall => wall.levels.includes(level._id) && wall.door));
+    assert(estate.notes.some(note => note.levels.includes(level._id) && note.entryId));
+  }
+  assert.deepEqual(estate.regions.map(region => region.levels),
+    [[estate.levels[1]._id, estate.levels[0]._id], [estate.levels[1]._id, estate.levels[2]._id]]);
+  for (const region of estate.regions) {
+    assert.equal(region.behaviors[0].type, "changeLevel");
+    assert.deepEqual(estate.notes.filter(note => note.text.startsWith(region.name)).flatMap(note => note.levels), region.levels);
+  }
   for (const scene of [city, estate]) {
     const pins = scene.notes.filter(pin => pin.entryId);
     assert(pins.length >= 8);
@@ -26,12 +37,35 @@ test("opening heist includes an estate, district, both encounter tables and reso
   }
 });
 
+test("world and compendium filing preserve resident art, player handouts and GM ownership", () => {
+  const adventure = data.adventures.find(entry => entry.name === "A Gentleman’s Misfortune");
+  const folders = new Map(adventure.folders.map(folder => [folder._id, folder]));
+  const folderPath = folder => folder ? [...folderPath(folders.get(folder.folder)), folder.name] : [];
+  const handout = adventure.journal.find(entry => entry.name === "Vale House · Player scouting map");
+  assert.deepEqual(folderPath(folders.get(handout.folder)),
+    ["GC: Adventures", "01 · A Gentleman’s Misfortune", "Player Handouts"]);
+  assert.match(handout.pages.find(page => page.type === "image").src, /\/scouting-map\.webp$/);
+  assert.equal(handout.ownership.default, 0);
+  for (const entry of data.journals) assert(folders.has(entry.folder));
+  assert.equal(data.actors.length, 24);
+  assert.equal(adventure.actors.length, data.actors.length);
+  assert.equal(new Set(data.actors.map(actor => actor.img)).size, data.actors.length);
+  for (const actor of data.actors) {
+    assert.equal(actor.type, "npc");
+    assert.equal(folders.get(actor.folder).type, "Actor");
+    assert.match(actor.img, /-portrait\.webp$/);
+    assert.equal(actor.prototypeToken.texture.src, actor.img.replace("-portrait", "-token"));
+  }
+});
+
 test("all twelve backgrounds have native 2024 advancements and a 50 gp starting choice", () => {
   assert.equal(data.backgrounds.length, 12);
+  assert.equal(new Set(data.backgrounds.map(item => item.img)).size, 12);
   const price = new Map(Object.values(gear).map(([, id, cost]) => [id, cost]));
   for (const background of data.backgrounds) {
     const { advancement, startingEquipment, wealth, source } = background.system;
     assert.equal(background.type, "background");
+    assert.match(background.img, /\/cards\/backgrounds\/.+\.webp$/);
     assert.equal(source.rules, "2024");
     assert.equal(wealth, "50");
     const [abilities, feat, traits, languages] = advancement;
@@ -58,27 +92,46 @@ test("resultant uses the signed mathematical average and excludes an empty party
   assert.deepEqual(resultant([1, 0, 0]), { label: "Friendly", average: 1 / 3 });
   assert.deepEqual(resultant([-1, -1, 1, 0]), { label: "Hostile", average: -1 / 4 });
   assert(data.factions.some(item => item.flags[moduleKey].factionKey === "city-watch"));
+  assert.equal(data.factions.length, 22);
+  assert.equal(new Set(data.factions.map(item => item.img)).size, 22);
 });
 
-test("the Party extension adds a tab, seeds City Watch and persists a GM change", async () => {
+test("Party and PC faction tabs share edits and preserve existing Party standings", async () => {
   const callbacks = {};
   const save = (event, callback) => { callbacks[event] = callback; };
   class PartySheet {
     static TABS = [{ tab: "members" }];
     static PARTS = { members: {} };
   }
+  class CharacterSheet {
+    static TABS = [{ tab: "details" }];
+    static PARTS = { details: {} };
+  }
+  const flags = {};
   globalThis.Hooks = { once: save, on: save };
-  globalThis.game = { user: { isGM: true }, dnd5e: { applications: { actor: { GroupActorSheet: PartySheet } } } };
+  globalThis.game = { user: { isGM: true },
+    dnd5e: { applications: { actor: { GroupActorSheet: PartySheet, CharacterActorSheet: CharacterSheet } } } };
   const background = data.backgrounds.find(item => item.name === "Cat Burglar");
-  const pc = { id: "pc-one", name: "Cat", items: [{ type: "background", getFlag: (module, key) => background.flags[module][key] }] };
-  const party = {
-    type: "group", isOwner: true, system: { playerCharacters: [pc, { id: "pc-two", name: "Ledger", items: [] }] },
-    getFlag: () => ({}), update: async change => { party.change = change; }
+  const pc = { id: "pc-one", name: "Cat", type: "character", isOwner: true,
+    items: [{ type: "background", getFlag: (module, key) => background.flags[module][key] }],
+    getFlag: () => flags, update: async change => {
+      pc.change = change;
+      const prefix = "flags.greyhawk-shadows.factions.city-watch.";
+      flags["city-watch"] = { name: change[prefix + "name"], standing: change[prefix + "standing"] };
+    }
   };
+  const other = { id: "pc-two", name: "Ledger", type: "character", items: [], getFlag: () => ({}) };
+  const party = {
+    id: "party", type: "group", isOwner: true, system: { playerCharacters: [pc, other] },
+    getFlag: () => ({ "city-watch": { name: "City Watch", standings: { "pc-two": 0 } },
+      "old-guild": { name: "Old Guild", standings: { "pc-one": -1 } } })
+  };
+  game.actors = [pc, other, party];
   try {
     await import("../module/greyhawk-shadows/scripts/campaign.mjs?foundry-hooks");
     callbacks.setup();
     assert.deepEqual(PartySheet.TABS.map(tab => tab.tab), ["members", "greyhawkFactions"]);
+    assert.deepEqual(CharacterSheet.TABS.map(tab => tab.tab), ["details", "greyhawkFactions"]);
     assert(PartySheet.PARTS.greyhawkFactions.template.endsWith("/factions.hbs"));
     const sheet = { actor: party, render: async () => true };
     const context = {};
@@ -86,6 +139,7 @@ test("the Party extension adds a tab, seeds City Watch and persists a GM change"
     assert.equal(context.factions[0].name, "City Watch");
     assert.equal(context.factions[0].average, "-0.50");
     assert.equal(context.factions[0].label, "Hostile");
+    assert.equal(factionRows(pc, game.actors)[1].members[0].label, "Hostile");
     const listeners = {};
     const tab = {
       dataset: {},
@@ -94,7 +148,13 @@ test("the Party extension adds a tab, seeds City Watch and persists a GM change"
     };
     callbacks.renderGroupActorSheet(sheet, { querySelector: () => tab });
     listeners.change({ target: { dataset: { faction: "city-watch", actor: "pc-one" }, value: "1" } });
-    assert.equal(party.change["flags.greyhawk-shadows.factions.city-watch.standings.pc-one"], 1);
+    assert.equal(pc.change["flags.greyhawk-shadows.factions.city-watch.standing"], 1);
+    callbacks["dnd5e.prepareSheetContext"]({ actor: pc }, "greyhawkFactions", context);
+    assert.equal(context.factions[0].members[0].label, "Friendly");
+    assert.equal(context.factionParty, false);
+    callbacks.renderCharacterActorSheet({ actor: pc }, { querySelector: () => ({ ...tab, dataset: {} }) });
+    listeners.change({ target: { dataset: { faction: "city-watch", actor: "pc-one" }, value: "0" } });
+    assert.equal(factionRows(party, game.actors)[0].average, "0.00");
     game.user.isGM = false;
     callbacks["dnd5e.prepareSheetContext"](sheet, "greyhawkFactions", context);
     assert.equal(context.factionEditor, false);
