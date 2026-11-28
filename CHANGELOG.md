@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6
+
+- Declared Foundry 14.371 as the Verified build, covering 14.369–14.371 in Foundry’s native badge.
+- Snapped Vale House walls and doors to the 5-foot grid, redrew the stairs, and wired three full-square stair transitions.
+- Added the unlit basement drain and secret panel from the cask cellar, concealed servants’ passage upstairs, and the first-floor dining hall. Moved the receiving docket to the west loading yard and updated the GM notes and player scouting map.
+- Expanded the existing **Children of the Root** faction card and added the **Root-Tender** and **Culvert Listener** background Items.
+
 ## 0.1.5
 
 - Expanded Vale House into a three-floor heist with 20 room keys, two native stair transitions, fixture-aligned lighting, locked doors, and a parchment scouting handout.

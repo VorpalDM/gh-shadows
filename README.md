@@ -1,12 +1,12 @@
 # Greyhawk · Shadows of the Free City
 
-D&D campaign module for Foundry VTT v14 and dnd5e 6.x. The Artisans’ District includes a keyed gazetteer, a 24-actor roster, day and night encounter tables, and the three-floor opening heist **A Gentleman’s Misfortune**. The campaign also includes 22 faction cards and twelve 2024 background cards.
+D&D campaign module for Foundry VTT v14 and dnd5e 6.x. The Artisans’ District includes a keyed gazetteer, a 24-actor roster, day and night encounter tables, and the three-floor opening heist **A Gentleman’s Misfortune**. The campaign also includes 22 faction cards and fourteen 2024 background cards.
 
 ## Install or upgrade
 
 1. From Foundry Setup, use **Add-on Modules** to update **Greyhawk: Shadows of the Free City**. For a first install, use **Install Module** and paste the GitHub manifest URL below.
 2. Open a dnd5e 6.x world on Foundry 14.369–14.371 and enable **Greyhawk: Shadows of the Free City** in **Manage Modules**. A GM can see all seven compendia. Players can browse **Greyhawk Campaign Backgrounds**.
-3. Open **Greyhawk Adventures** and import **A Gentleman’s Misfortune**. If you imported v0.1.4, back up any edits to imported documents you want to preserve, then re-import this Adventure and approve Foundry’s replacement prompt. The Adventure brings in the updated Vale House scene, district overview, encounter tables, journals and NPCs.
+3. Open **Greyhawk Adventures** and import **A Gentleman’s Misfortune**. If you imported an earlier release, back up any edits to imported documents you want to preserve, then re-import this Adventure and approve Foundry’s replacement prompt. The Adventure brings in the updated Vale House scene, district overview, encounter tables, journals and NPCs.
 4. The separate **Cartographic Foundation** Adventure imports the North Citadel Approach and Service Court test scenes. If they already exist in your world, leave them in place and use the new Adventure for the campaign content.
 
 The GitHub manifest URL is `https://github.com/VorpalDM/gh-shadows/releases/latest/download/module.json`. For a manual install, download the release ZIP and transfer it to the host. Stop Foundry, move the previous `greyhawk-shadows` folder out of the active modules directory, and extract the new folder there. Keep `modules/greyhawk-shadows/module.json` directly below the active data directory and use your other modules’ ownership and permissions. Then restart Foundry. [Greyhawk-Shadows releases](https://github.com/VorpalDM/gh-shadows/releases) · [Foundry module management](https://foundryvtt.com/article/modules/)
@@ -19,7 +19,7 @@ Start at the Low Marketplace or at a character’s trade contact. Open **Journal
 
 Draw from **Artisans’ District · Day Encounters** before dusk and **Artisans’ District · Night Encounters** after dusk. The district overview has Streets and Rooftops. The guildhall visitor stair and carpenters’ joining gallery use Foundry level prompts.
 
-Open **Journal → GC: Adventures → 01 · A Gentleman’s Misfortune → GM Notes** for the briefing, patrols, alert procedures and room keys. The Vale House tactical scene contains **Basement**, **First Floor**, and **Second Floor** on a 5-foot grid. Move a token onto the marked west service stair or east main stair to prompt a level change.
+Open **Journal → GC: Adventures → 01 · A Gentleman’s Misfortune → GM Notes** for the briefing, patrols, alert procedures and room keys. The Vale House tactical scene contains **Basement**, **First Floor**, and **Second Floor** on a 5-foot grid, with wall and door endpoints at grid intersections. At the west service stair, use the marked landing for the basement or second floor. The east main stair runs from the first to the second floor.
 
 The **Player Handouts** folder holds **Vale House · Player scouting map** and the separate evidence handout. Give the party Observer access to the scouting map entry at briefing. Share the evidence when they find it.
 
@@ -31,9 +31,11 @@ The Party result averages all current PC members using Hostile (−1), Indiffere
 
 Choose one illustrated Item from **Greyhawk Campaign Backgrounds** when making each PC. Drag it onto a character sheet and complete the 2024 dnd5e Advancement prompts. The module rejects other background items and second backgrounds through normal PC creation and item-add workflows. The rules and starting kits use the 2024 framework. Contacts and standing are campaign roleplay hooks. [D&D Free Rules · Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins)
 
+**Root-Tender** and **Culvert Listener** start Friendly with **Children of the Root** and add that faction to the tracker when assigned to a PC.
+
 ## Compatibility verification
 
-The manifest accepts Foundry 14.369, 14.370, and 14.371. The compiled package and its documents have offline checks using the Foundry 14.371 client data models. The standard dnd5e Party and Character sheet extension points and the 2024 compendium APIs were checked against 6.0.6 and 6.1.2 source. The manifest’s Verified badge remains pending the live three-build test. [Verification record](BUILD_STATUS.md)
+The manifest sets Foundry **14.371** as its Verified version, and Foundry’s native badge logic reports Verified on 14.369–14.371. The compiled package and its documents passed offline checks with the Foundry 14.371 client data models. The standard dnd5e Party and Character sheet extension points and the 2024 compendium APIs were checked against 6.0.6 and 6.1.2 source. Live Foundry gameplay testing is pending. [Verification record](BUILD_STATUS.md)
 
 ## Build from source
 

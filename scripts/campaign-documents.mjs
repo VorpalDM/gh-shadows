@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { district, encounters } from "../source-data/artisans.mjs";
 import { heist } from "../source-data/gentlemans-misfortune.mjs";
-import { districtLights, districtOrigins, estateLights, estateWalls, roomOrigins } from "../source-data/artisans-scenes.mjs";
-import { estateTransitions, newFloors } from "../source-data/vale-upper-lower.mjs";
+import { districtLights, districtOrigins } from "../source-data/artisans-scenes.mjs";
+import { estateTransitions, valeFloors } from "../source-data/vale-floors.mjs";
 import { abilities, skills, feats, gear, factions, backgrounds } from "../source-data/campaign-backgrounds.mjs";
 import { artisanActors } from "./artisans-actors.mjs";
 
@@ -36,6 +36,7 @@ function backgroundsPack(stableId, html) {
     assert(new Set(record.skills).size === 2 && record.skills.every(skill => skills[skill]), name);
     assert(gear[record.tool][3] && feats[record.feat], name);
     assert(Object.entries(record.standings).every(([faction, score]) => factions[faction] && [-1, 0, 1].includes(score)));
+    const affiliation = record.affiliation ? { key: record.affiliation, name: factions[record.affiliation][0] } : null;
     const [feat, featId] = feats[record.feat];
     const featUuid = `Compendium.dnd5e.feats24.Item.${featId}`;
     const increases = record.abilities.map(ability => abilities[ability]).join(", ");
@@ -80,7 +81,7 @@ function backgroundsPack(stableId, html) {
         ]
       },
       ownership: { default: 2 },
-      flags: { [MODULE]: { campaignBackground: { key, standings: record.standings } } }
+      flags: { [MODULE]: { campaignBackground: { key, standings: record.standings, ...(affiliation && { affiliation }) } } }
     };
   });
 }
@@ -170,24 +171,23 @@ function campaignMaps(stableId) {
   ] };
 
   const levelSpecs = [
-    ["basement", "Basement", -15, 0, "vale/basement-night.webp"],
-    ["streets", "First Floor", 0, 20, "vale/estate-night.webp"],
-    ["second", "Second Floor", 20, 40, "vale/upper-night.webp"]
+    ["basement", "Basement", -15, 0, "vale/basement-revised-night.webp"],
+    ["streets", "First Floor", 0, 20, "vale/estate-revised-night.webp"],
+    ["second", "Second Floor", 20, 40, "vale/upper-revised-night.webp"]
   ];
   const estate = campaignScene(stableId, "vale-estate", "Vale House · A Gentleman’s Misfortune", [3000, 2000], [100, 5], levelSpecs);
-  estate.flags[MODULE].sceneRevision = 4;
+  estate.flags[MODULE].sceneRevision = 5;
   const levels = new Map(levelSpecs.map(([key], index) => [key, estate.levels[index]]));
   const estatePoint = at => mapPosition(at, [1536, 1024], estate);
-  const details = { streets: { lights: estateLights, walls: estateWalls,
-    notes: roomOrigins.map((at, index) => [heist.rooms[index][0], at]) }, ...newFloors };
+  const gridPoint = ([column, row]) => [column * estate.grid.size, row * estate.grid.size];
   const notes = [];
   for (const [levelName, level] of levels) {
-    const { lights, walls, notes: keys } = details[levelName];
+    const { lights, walls, notes: keys } = valeFloors[levelName];
     const prefix = levelName === "streets" ? "vale" : `vale/${levelName}`;
     estate.walls.push(...walls.flatMap(([key, points, door]) => points.slice(1).map((end, index) => ({
       _id: stableId(`wall/${prefix}/${key}/${index}`), levels: [level._id],
-      c: [...estatePoint(points[index]), ...estatePoint(end)], light: 20, move: 20, sight: 20, sound: 20,
-      ...(door && { door: 1, ds: door === "open" ? 1 : door === "locked" ? 2 : 0 })
+      c: [...gridPoint(points[index]), ...gridPoint(end)], light: 20, move: 20, sight: 20, sound: 20,
+      ...(door && { door: door === "secret" ? 2 : 1, ds: door === "open" ? 1 : door === "locked" ? 2 : 0 })
     }))));
     estate.lights.push(...lights.map(([x,y,preset], index) =>
       light(stableId, `${prefix}/${index}`, level, estatePoint([x,y]), preset, false)));
@@ -196,16 +196,17 @@ function campaignMaps(stableId) {
       notes.push(note(stableId, `vale/${key}`, level, estatePoint(at), title, heistKey, key));
     }
   }
-  for (const {key,name,at,box,levels: floorKeys} of estateTransitions) {
-    const [x,y] = estatePoint(at);
-    const [width,height] = estatePoint(box);
+  for (const {key,name,square,levels: floorKeys} of estateTransitions) {
+    const [x,y] = gridPoint(square);
+    const size = estate.grid.size;
     const floors = floorKeys.map(key => levels.get(key));
     estate.regions.push({
       _id: stableId(`region/vale/${key}`), name, levels: floors.map(level => level._id), color: "#deb485",
-      shapes: [{ type: "rectangle", x: x - width/2, y: y - height/2, width, height }],
+      shapes: [{ type: "rectangle", x, y, width: size, height: size }],
       behaviors: [{ _id: stableId(`region-behavior/vale/${key}`), name, type: "changeLevel", system: { movementActions: [] } }]
     });
-    for (const floor of floors) estate.notes.push(note(stableId, `vale/${key}/${floor._id}`, floor, [x,y], `${name} · move here to change level`));
+    for (const floor of floors) estate.notes.push(note(stableId, `vale/${key}/${floor._id}`, floor,
+      [x + size / 2, y + size / 2], `${name} · move here to change level`));
   }
   const estateWorld = { ...estate, journal: stableId(heistKey), notes: [...notes, ...estate.notes] };
   return { packed: [city, estate], imported: [cityWorld, estateWorld] };
@@ -244,7 +245,7 @@ export function campaignDocuments({ stableId, html, page, journal }) {
       { _id: stableId(`${mapKey}/drawing`), name: "Vale House survey", type: "image",
         src: `${ASSET}/vale/scouting-map.webp`, image: { caption: "The estate as a careful scout knows it." },
         title: { show: false, level: 1 }, ownership: { default: -1 } },
-      shareablePage(mapKey, "notes", "From the surveyor", "<p>The main gate is south, with deliveries arriving from the west. The service stair descends to the basement. The main stair rises to the second floor. Dotted lines mark features reported secondhand. North stays at the top.</p>", 100000)
+      shareablePage(mapKey, "notes", "From the surveyor", "<p>The main gate is south, with deliveries arriving from the west. The west service stair has basement and upper flights. The east main stair rises to the second floor. Dotted lines mark features reported secondhand. North stays at the top.</p>", 100000)
     ]),
     journal(rosterKey, "Artisans’ District · NPC directory", [
       page(rosterKey, "people", "Residents, associated figures and district roles",

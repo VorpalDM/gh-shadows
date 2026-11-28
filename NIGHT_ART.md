@@ -32,6 +32,12 @@ ImageGen used restrained nighttime oil painting, lifelike faces and working clot
 
 Regenerate the v0.1.5 assets with `node scripts/render-015-art.mjs INPUT_DIRECTORY` and the input filenames defined in that script. [Art renderer](scripts/render-015-art.mjs)
 
+## Vale House revision and Children of the Root backgrounds
+
+For v0.1.6, built-in ImageGen edited the three v0.1.5 estate maps in place visually, preserving their overhead composition and night palette. The basement prompt reversed the staircase in its existing bay, with the low approach north and a warm raised landing south. It kept the southwest grate and removed all local flame and glow. The first-floor prompt added a carved dining table and seating in the old receiving room, a compact stair in the east hall and a split service stair in the west bay. The second-floor prompt turned the ornate north corridor into a plain concealed staff passage behind the guest and drawing rooms. Map art registers to the same 3,000 × 2,000 canvas as the original levels. The scene places walls on the five-foot grid.
+
+The two background icons were painted as a 2:1 diptych. The Root-Tender has seedlings, cloth and an herbalist satchel on slate. The Culvert Listener has a damp vellum survey, iron grate and brass plumb bob. Render the three revised textures and the two icons with `node scripts/render-016-art.mjs INPUT_DIRECTORY`, using `basement.png`, `estate.png`, `upper.png` and `origins.png`. Regenerate the updated scouting handout with `node scripts/render-015-art.mjs INPUT_DIRECTORY --parchment-only` using the original `vale-parchment.png`. [Map and card renderer](scripts/render-016-art.mjs)
+
 ## ImageGen prompts
 
 ### citadel-streets

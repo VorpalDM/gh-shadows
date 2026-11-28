@@ -46,6 +46,19 @@ function mockScene(source) {
   };
 }
 
+test("a populated Vale House keeps its matching art and geometry until the updated Adventure is imported", async () => {
+  const { scenes } = assemble(await loadSources());
+  const current = scenes.find(scene => scene.flags[MODULE].sourceKey === "vale-estate");
+  const previous = structuredClone(current);
+  previous.flags[MODULE].sceneRevision = 4;
+  previous.levels[0].background.src = previous.levels[0].background.src.replace("-revised", "");
+  previous.walls[0].c[0] += 20;
+  const live = mockScene(previous);
+
+  assert.equal(await repairScene(live, current), false);
+  assert.deepEqual(live.toObject(), previous);
+});
+
 test("blank Foundry level is reused once and its lights point to the reused ID", async () => {
   const scene = mockScene({
     ...template,

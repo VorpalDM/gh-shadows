@@ -66,14 +66,14 @@ const plans = [
     room(941,169,237,176),room(941,352,237,218),
     stairs(441,432,"A"), stairs(863,430,"B"),
     letter(270,268,"Kitchen"), letter(242,560,"Loading"), letter(694,346,"Gallery"),
-    letter(1055,472,"Office"), letter(1294,400,"Garden"), letter(695,738,"Court"),
+    letter(1055,267,"Dining"), letter(1055,472,"Office"), letter(1294,400,"Garden"), letter(695,738,"Court"),
     letter(705,990,"South gate")
   ],
   [
     "Second floor", "Go up the main stair. I could see a front balcony.",
     pathInk("M174 466V181H399V166H1191V599H949V616H758V653H573V596H413V467Z"),
     room(182,187,214,271), room(502,250,312,341), room(949,176,231,200),room(949,385,231,210),
-    stairs(855,432,"B"), letter(288,313,"Guest"), letter(288,365,"room"),
+    stairs(429,436,"A"), stairs(855,432,"B"), letter(288,313,"Guest"), letter(288,365,"room"),
     letter(658,404,"Drawing"), letter(658,455,"room"), letter(1058,288,"Private"), letter(1061,504,"Lodging"),
     letter(665,734,"Balcony")
   ]
@@ -99,7 +99,7 @@ async function parchment() {
           <text x="1" y="408" font-size="24">${first}</text><text x="1" y="443" font-size="24">${second}</text></g>`;
       }).join("")}
       <path d="M108 816Q824 801 1692 819" stroke="#633c25" stroke-width="2.3" fill="none"/>
-      <text x="119" y="892" font-size="35">A · Service stair down</text><text x="638" y="892" font-size="35">B · Main stair up</text>
+      <text x="119" y="892" font-size="35">A · West service stair</text><text x="638" y="892" font-size="35">B · East main stair</text>
       <path d="M1170 881H1240" stroke="#553721" stroke-width="3.2" stroke-dasharray="10 8"/>
       <text x="1261" y="892" font-size="31">Reported only</text>
       <text x="121" y="990" font-size="36">Ask where the cooks leave. Trust that before the old survey.</text>
@@ -109,13 +109,17 @@ async function parchment() {
     .toFile(makePath("vale", "scouting-map.webp"));
 }
 
-for (const dir of ["vale","people","cards/backgrounds","cards/factions"]) await mkdir(makePath(dir), { recursive: true });
-const sheets = ["npc-named","npc-trades","npc-watchstage","npc-market"];
-await Promise.all([
-  sharp(photo("vale-basement")).resize(3000,2000).webp({ quality: 88 }).toFile(makePath("vale","basement-night.webp")),
-  sharp(photo("vale-second")).resize(3000,2000).webp({ quality: 88 }).toFile(makePath("vale","upper-night.webp")),
-  cards("background",4,3,backgrounds.map(entry => entry.key)),
-  cards("faction",6,4,Object.keys(factions)),
-  parchment(),
-  ...sheets.map((name, index) => portraits(name, portraitSheets[index]))
-]);
+if (process.argv.includes("--parchment-only")) {
+  await parchment();
+} else {
+  for (const dir of ["vale","people","cards/backgrounds","cards/factions"]) await mkdir(makePath(dir), { recursive: true });
+  const sheets = ["npc-named","npc-trades","npc-watchstage","npc-market"];
+  await Promise.all([
+    sharp(photo("vale-basement")).resize(3000,2000).webp({ quality: 88 }).toFile(makePath("vale","basement-night.webp")),
+    sharp(photo("vale-second")).resize(3000,2000).webp({ quality: 88 }).toFile(makePath("vale","upper-night.webp")),
+    cards("background",4,3,backgrounds.slice(0, 12).map(entry => entry.key)),
+    cards("faction",6,4,Object.keys(factions)),
+    parchment(),
+    ...sheets.map((name, index) => portraits(name, portraitSheets[index]))
+  ]);
+}

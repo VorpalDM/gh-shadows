@@ -22,7 +22,8 @@ test("opening heist includes an estate, district, both encounter tables and reso
     assert(estate.notes.some(note => note.levels.includes(level._id) && note.entryId));
   }
   assert.deepEqual(estate.regions.map(region => region.levels),
-    [[estate.levels[1]._id, estate.levels[0]._id], [estate.levels[1]._id, estate.levels[2]._id]]);
+    [[estate.levels[1]._id, estate.levels[0]._id], [estate.levels[1]._id, estate.levels[2]._id],
+      [estate.levels[1]._id, estate.levels[2]._id]]);
   for (const region of estate.regions) {
     assert.equal(region.behaviors[0].type, "changeLevel");
     assert.deepEqual(estate.notes.filter(note => note.text.startsWith(region.name)).flatMap(note => note.levels), region.levels);
@@ -35,6 +36,31 @@ test("opening heist includes an estate, district, both encounter tables and reso
       assert(pin.x >= 0 && pin.x < scene.width && pin.y >= 0 && pin.y < scene.height);
     }
   }
+});
+
+test("the 5-foot estate walls and stairs use whole squares, with closed secret panels", () => {
+  const estate = data.adventures.flatMap(adventure => adventure.scenes).find(scene => scene.name.startsWith("Vale House"));
+  const size = estate.grid.size;
+  assert.equal(estate.grid.distance, 5);
+  for (const wall of estate.walls) {
+    assert(wall.c.every(coordinate => coordinate % size === 0));
+    assert.notDeepEqual(wall.c.slice(0, 2), wall.c.slice(2));
+  }
+  for (const region of estate.regions) {
+    const { x, y, width, height } = region.shapes[0];
+    assert.equal(x % size, 0);
+    assert.equal(y % size, 0);
+    assert.deepEqual([width, height], [size, size]);
+  }
+  const [basement, first, second] = estate.levels;
+  const secrets = estate.walls.filter(wall => wall.door === 2);
+  assert.deepEqual(secrets.map(wall => wall.levels[0]), [basement._id, second._id, second._id, second._id]);
+  assert(secrets.every(wall => wall.ds === 0 && wall.move === 20 && wall.light === 20));
+  assert.deepEqual(secrets[0].c, [300, 1400, 400, 1400]);
+  assert(!estate.lights.some(light => light.levels.includes(basement._id)
+    && light.x >= 200 && light.x <= 400 && light.y >= 1400 && light.y <= 1600));
+  assert(estate.notes.some(note => note.levels.includes(first._id) && note.text.includes("Dining hall")));
+  assert(estate.notes.some(note => note.levels.includes(second._id) && note.text.includes("servants’ gallery")));
 });
 
 test("world and compendium filing preserve resident art, player handouts and GM ownership", () => {
@@ -58,9 +84,9 @@ test("world and compendium filing preserve resident art, player handouts and GM 
   }
 });
 
-test("all twelve backgrounds have native 2024 advancements and a 50 gp starting choice", () => {
-  assert.equal(data.backgrounds.length, 12);
-  assert.equal(new Set(data.backgrounds.map(item => item.img)).size, 12);
+test("all fourteen backgrounds have native 2024 advancements and a 50 gp starting choice", () => {
+  assert.equal(data.backgrounds.length, 14);
+  assert.equal(new Set(data.backgrounds.map(item => item.img)).size, 14);
   const price = new Map(Object.values(gear).map(([, id, cost]) => [id, cost]));
   for (const background of data.backgrounds) {
     const { advancement, startingEquipment, wealth, source } = background.system;
@@ -84,6 +110,20 @@ test("all twelve backgrounds have native 2024 advancements and a 50 gp starting 
   }
   assert.match(checkBackgrounds([{ type: "background" }]), /Greyhawk Campaign Backgrounds/);
   assert.match(checkBackgrounds(data.backgrounds.slice(0, 2)), /exactly one/);
+});
+
+test("both Children of the Root backgrounds seed their faction in the PC and Party views", () => {
+  const key = "children-of-the-root";
+  const origins = data.backgrounds.filter(item => item.flags[moduleKey].campaignBackground.affiliation?.key === key);
+  assert.deepEqual(origins.map(item => item.name), ["Root-Tender", "Culvert Listener"]);
+  for (const background of origins) {
+    const pc = { id: "member", type: "character", items: [{
+      type: "background", getFlag: (module, flag) => background.flags[module][flag]
+    }], getFlag: () => ({}) };
+    const party = { type: "group", system: { playerCharacters: [pc] }, getFlag: () => ({}) };
+    assert.equal(factionRows(pc).find(row => row.key === key).members[0].score, 1);
+    assert.equal(factionRows(party).find(row => row.key === key).average, "1.00");
+  }
 });
 
 test("resultant uses the signed mathematical average and excludes an empty party", () => {

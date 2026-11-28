@@ -65,7 +65,7 @@ test("both Adventure scenes carry native level backgrounds, vision and level-spe
     ({ _id, tokenVision, levels, lights })), scenes.map(({ _id, tokenVision, levels, lights }) =>
     ({ _id, tokenVision, levels, lights })));
   assert.deepEqual(scenes.map(scene => scene.levels.length), [2, 3, 2, 3]);
-  assert.deepEqual(scenes.map(scene => scene.lights.length), [24, 28, 28, 64]);
+  assert.deepEqual(scenes.map(scene => scene.lights.length), [24, 28, 28, 63]);
   for (const scene of scenes) {
     assert.equal(scene.tokenVision, true);
     for (const level of scene.levels) {

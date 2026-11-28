@@ -1,5 +1,11 @@
 # Release 0.1 build status
 
+## 0.1.6 Vale House grid and Children of the Root
+
+The manifest declares 14.371 Verified. The official 14.371 core availability and badge logic returns the native success badge for 14.369, 14.370 and 14.371, with the English localization “Package is verified for this version of Foundry.” Core schemas and compiled paths were checked offline. Live Foundry install, gameplay and multiplayer checks are pending.
+
+Vale House walls and doors use the five-foot intersections. The estate uses three full-square stair transitions and 21 keyed journal locations. The Artisans’ District and pilot scenes carry forward. The release contains fourteen standard background Items, including two for Children of the Root, and retains all 22 faction card IDs.
+
 ## 0.1.5 Vale House and campaign cards
 
 Vale House has three registered levels, 20 keyed locations, 64 lights, 169 wall and door segments, and two native stair regions. The two shareable handouts inherit access from their individual, GM-only-by-default Journal Entries. The seven packs hold two Adventures, four Scenes, 41 Journal Entries, two Roll Tables, twelve backgrounds, 22 factions and 24 NPC Actors. The packaged ZIP includes 21 Journal folders, eight NPC folders, and the individual art files those documents link to.

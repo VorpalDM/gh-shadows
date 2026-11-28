@@ -41,16 +41,17 @@ for (const scene of content.scenes) {
   for (const level of scene.levels) textureFiles.add(level.background.src);
 }
 for (const src of textureFiles) {
-  assert.match(src, /^modules\/greyhawk-shadows\/assets\/(citadel|calibration|artisans|vale)\/[a-z]+(?:-clear)?-night\.webp$/);
+  assert.match(src, /^modules\/greyhawk-shadows\/assets\/(citadel|calibration|artisans|vale)\/[a-z]+(?:-clear|-revised)?-night\.webp$/);
 }
 const extraTextures = [
   ...content.backgrounds.map(item => [item.img, [256,256]]),
   ...content.factions.map(item => [item.img, [256,256]]),
   ...content.actors.flatMap(actor => [[actor.img, [512,512]], [actor.prototypeToken.texture.src, [256,256]]]),
-  ...content.journals.flatMap(entry => entry.pages.filter(page => page.type === "image").map(page => [page.src, [1800,1200]]))
+  ...content.journals.flatMap(entry => entry.pages.filter(page => page.type === "image").map(page => [page.src, [1800,1200]])),
+  ...["basement", "estate", "upper"].map(name => [`modules/${MODULE}/assets/vale/${name}-night.webp`, [3000,2000]])
 ];
 for (const [src] of extraTextures) {
-  assert.match(src, /^modules\/greyhawk-shadows\/assets\/(?:cards\/(?:backgrounds|factions)\/[a-z0-9-]+|people\/[a-z0-9-]+-(?:portrait|token)|vale\/scouting-map)\.webp$/);
+  assert.match(src, /^modules\/greyhawk-shadows\/assets\/(?:cards\/(?:backgrounds|factions)\/[a-z0-9-]+|people\/[a-z0-9-]+-(?:portrait|token)|vale\/(?:scouting-map|(?:basement|estate|upper)-night))\.webp$/);
   textureFiles.add(src);
 }
 for (const src of textureFiles) {
@@ -77,7 +78,7 @@ function snapshot(docs) {
     grid: doc.grid, initialLevel: doc.initialLevel, width: doc.width, height: doc.height,
     tokenVision: doc.tokenVision, environment: doc.environment,
     lights: doc.lights?.map(light => [light._id, light.x, light.y, light.elevation, light.levels, light.config]),
-    walls: doc.walls?.map(wall => [wall._id, wall.c, wall.levels, wall.sight, wall.move, wall.light, wall.sound]),
+    walls: doc.walls?.map(wall => [wall._id, wall.c, wall.levels, wall.sight, wall.move, wall.light, wall.sound, wall.door, wall.ds]),
     regions: doc.regions?.map(region => [region._id, region.levels, region.shapes, region.behaviors?.map(behavior =>
       [behavior._id, behavior.type, behavior.system])]),
     notes: doc.notes?.map(note => [note._id, note.entryId, note.pageId, note.x, note.y, note.elevation, note.levels])

@@ -23,6 +23,7 @@ export const gear = {
   disg: ["Disguise Kit", "phbtulDisguiseKi", 250, "tool:disg"],
   carpenter: ["Carpenter’s Tools", "phbtulCarpenters", 80, "tool:art:carpenter"],
   calligrapher: ["Calligrapher’s Supplies", "phbtulCalligraph", 100, "tool:art:calligrapher"],
+  herbalism: ["Herbalism Kit", "phbtulHerbalismK", 50, "tool:herb"],
   clothes: ["Traveler’s Clothes", "phbagClothesTrav", 20],
   rope: ["Rope", "phbagRope0000000", 10],
   crowbar: ["Crowbar", "phbagCrowbar0000", 20]
@@ -36,7 +37,7 @@ export const factions = {
   "iron-synod": ["Iron Synod", "Inventors and technicians sell dependable civic machinery and new fittings. Their public workshops can be cordial even when an internal patron is dangerous."],
   "cuthbertines": ["Cuthbertines", "The Church of St. Cuthbert includes patient protectors, zealous investigators and practitioners with very different ideas of service. Track a particular order separately if it matters."],
   "keepers-of-the-veil": ["Keepers of the Veil", "An old society of diviners, historians and glyph scholars watches changes beneath the city. A contact may be willing to verify a mark or arrange a private reading."],
-  "children-of-the-root": ["Children of the Root", "An urban offshoot of the Old Faith defends roots, waters and places disturbed by civic construction. Its members follow local allies and grievances."],
+  "children-of-the-root": ["Children of the Root", "The Children are a radical urban offshoot of the Old Faith devoted to Beory, Obad-Hai, and the living ground under Greyhawk. Root-tenders keep seed and aid stores. Culvert listeners watch runoff, roots and the laborers who maintain the old drains. They defend shared wells, groves and springheads through mutual aid, testimony, and direct intervention when threatened. Friendly PCs can ask for an introduction or compare reports at a seed exchange. Indifferent PCs need a trusted witness or a concrete offer of help. Hostile PCs find contacts protective of names and meeting places."],
   "assassins-guild": ["Assassins’ Guild", "The guild treats contracts and reputation as tightly guarded business. A good standing buys a discreet hearing and a clear statement of terms."],
   "guild-of-wizardry": ["Guild of Wizardry", "The city’s professional magical guild provides introductions, expert appraisal and access to some magical services. Senior members pay attention to reputation."],
   "merchant-guilds": ["Merchant Guilds", "Track a collective standing among traders and contractors. Use a distinct card for a particular guild or house when an individual interest diverges."],
@@ -161,5 +162,25 @@ export const backgrounds = [
     tie: "Choose the promise you still keep from your old life. Anwen asks for the truth in writing if your claims will affect people without power.",
     play: "Read formal documents for consequences and weak language. Choose the Origin feat's legal spell list to reflect the training you kept.",
     standings: { "city-watch": 0, "cuthbertines": -1 }
+  },
+  {
+    key: "root-tender", name: "Root-Tender", abilities: ["con","wis","cha"], skills: ["med","nat"],
+    tool: "herbalism", feat: "magic", kit: ["herbalism","clothes"],
+    affiliation: "children-of-the-root",
+    origin: "You tended the Children of the Root’s planters, seed stores and neighborhood aid tables. You learned which plants take in a soot-black yard and which households can spare clean linen after a bad shift. A teacher of the Old Faith showed you how to ask the living city for help.",
+    contact: "Letha Fen trades seedlings under the eaves of the Low Marketplace on clear mornings. She can tell you who tends a public well or ask a nearby gardener to pass a message.",
+    tie: "Name a courtyard garden someone trusted you to keep alive. Letha asks you to choose who will look after it while you are away.",
+    play: "Read the health of wells and gardens, set up aid after a disturbance and ask who relies on an apparently empty lot. Druid is the suggested list when you select your Magic Initiate spells.",
+    standings: { "children-of-the-root": 1, "city-watch": 0 }
+  },
+  {
+    key: "culvert-listener", name: "Culvert Listener", abilities: ["dex","int","wis"], skills: ["inv","sur"],
+    tool: "cartographer", feat: "alert", kit: ["cartographer","clothes","rope","crowbar"],
+    affiliation: "children-of-the-root",
+    origin: "You surveyed the city’s old drains and the roots breaking their mortar. The Children used your sketches to mark blocked runoff, risky repairs and diversions that left residents without clean water. Much of the work meant keeping attention on a single quiet junction.",
+    contact: "Brann Sedge, a maintenance worker at Cistern Court, can compare recent watermarks with your sketches. He asks that people’s names stay off any copy you hand to the Watch.",
+    tie: "Choose a wrong mark on a public survey you have never managed to correct. Name the person who acted on your warning anyway.",
+    play: "Mark the route and its nearest dry exits before going underground. Ask who controls the water level, and record observations that a second person can check.",
+    standings: { "children-of-the-root": 1, "city-watch": 0 }
   }
 ];

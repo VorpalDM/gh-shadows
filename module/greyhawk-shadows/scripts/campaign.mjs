@@ -15,7 +15,8 @@ export function resultant(scores) {
 }
 
 function townBackground(actor) {
-  return actor.items.find(item => item.type === "background" && item.getFlag(MODULE, "campaignBackground"));
+  return actor.items.find(item => item.type === "background" && item.getFlag(MODULE, "campaignBackground"))
+    ?.getFlag(MODULE, "campaignBackground");
 }
 
 const trackedBy = actor => actor.getFlag(MODULE, "factions") ?? {};
@@ -28,6 +29,11 @@ export function factionRows(actor, worldActors = []) {
     .filter(party => party.type === "group" && membersOf(party).some(member => member.id === actor.id))
     .sort((a, b) => a.id.localeCompare(b.id));
   const active = new Map([[CITY_WATCH, "City Watch"]]);
+  const backgrounds = new Map(pcs.map(pc => [pc.id, townBackground(pc)]));
+  for (const origin of backgrounds.values()) {
+    const affiliation = origin?.affiliation;
+    if (validFactionKey(affiliation?.key) && affiliation.name) active.set(affiliation.key, affiliation.name);
+  }
   for (const owner of [...parties, ...pcs]) {
     for (const [key, faction] of Object.entries(trackedBy(owner))) {
       if (validFactionKey(key) && faction?.name) active.set(key, faction.name);
@@ -35,7 +41,7 @@ export function factionRows(actor, worldActors = []) {
   }
   return [...active.entries()].map(([key, name]) => {
     const members = pcs.map(actor => {
-      const inherited = townBackground(actor)?.getFlag(MODULE, "campaignBackground")?.standings?.[key];
+      const inherited = backgrounds.get(actor.id)?.standings?.[key];
       const saved = trackedBy(actor)[key]?.standing;
       const legacy = parties.map(party => trackedBy(party)[key]?.standings?.[actor.id])
         .find(score => [-1, 0, 1].includes(score));

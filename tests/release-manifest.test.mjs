@@ -7,6 +7,7 @@ const { manifest } = await loadSources();
 
 test("release manifest admits all three target Foundry builds and dotted dnd5e 6.x versions", () => {
   validateReleaseManifest(manifest);
+  assert.equal(manifest.compatibility.verified, "14.371");
 });
 
 test("a bare dnd5e maximum excludes dotted versions even with a valid core cap", () => {

@@ -45,14 +45,14 @@ def package_files(staged, manifest, scenes, extra_textures):
             source = level["background"]["src"]
             require(source.startswith(prefix), f"Invalid module texture path: {source}")
             name = source.removeprefix(prefix)
-            require(re.fullmatch(r"assets/(citadel|calibration|artisans|vale)/[a-z]+(?:-clear)?-night\.webp", name),
+            require(re.fullmatch(r"assets/(citadel|calibration|artisans|vale)/[a-z]+(?:-clear|-revised)?-night\.webp", name),
                     f"Invalid texture path: {name}")
             size = (scene["width"], scene["height"])
             require(name not in textures or textures[name] == size,
                     f"Conflicting scene dimensions for {name}")
             textures[name] = size
     for name, size in extra_textures.items():
-        require(re.fullmatch(r"assets/(cards/(backgrounds|factions)/[a-z0-9-]+|people/[a-z0-9-]+-(portrait|token)|vale/scouting-map)\.webp", name),
+        require(re.fullmatch(r"assets/(cards/(backgrounds|factions)/[a-z0-9-]+|people/[a-z0-9-]+-(portrait|token)|vale/(scouting-map|(basement|estate|upper)-night))\.webp", name),
                 f"Invalid auxiliary texture path: {name}")
         textures[name] = tuple(size)
     files.update(textures)
