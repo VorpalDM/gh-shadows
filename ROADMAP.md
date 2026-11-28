@@ -13,6 +13,8 @@
 
 Start 0.2 with a disposable-world import and a two-user level and note check. Use the North Citadel Approach and Service Court pilots to verify wall occlusion, route prompts, and fixture lighting. Use the primary map and book to establish boundaries and entrances for the full High Quarter and Citadel maps before expanding production.
 
+Release 0.1.4 brings the Artisans’ District, the first campaign heist, day and night encounters, campaign background choices, and initial faction tracking forward. Detailed citywide NPC conversion, further adventures, the disguise and perceived-identity workflow, and the remaining district maps continue in later releases.
+
 ## City map coverage
 
 Each release-ready city scene covers at least one complete named area. North Citadel Approach and Service Court are proof-of-concept scenes. The fourteen names below are the campaign's scene list. Confirm their geographic extents against the source maps before painting boundaries.

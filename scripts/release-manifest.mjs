@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-const CORE_FOR_RELEASE = ["14.369", "14.371"];
+const CORE_FOR_RELEASE = ["14.369", "14.370", "14.371"];
 const DND5E_FOR_RELEASE = ["6.0.0", "6.0.6", "6.1.2", "6.99.0"];
 const REPOSITORY = "https://github.com/VorpalDM/gh-shadows";
 
@@ -46,12 +46,13 @@ export function validateReleaseManifest(manifest) {
   validateBounds("dnd5e", system.compatibility, DND5E_FOR_RELEASE, ["5.3.3", "7.0.0"]);
   assert.equal(relationships.requires?.length ?? 0, 0, "The module has no additional dependencies.");
   assert.deepEqual(Object.fromEntries(packs.map(pack => [pack.name, pack.type])), {
-    adventures: "Adventure", scenes: "Scene", journals: "JournalEntry"
+    adventures: "Adventure", scenes: "Scene", journals: "JournalEntry", encounters: "RollTable",
+    backgrounds: "Item", factions: "Item"
   });
-  assert.equal(packs.length, 3);
+  assert.equal(packs.length, 6);
   for (const pack of packs) {
     assert.equal(pack.path, `packs/${pack.name}`);
-    assert.equal(pack.ownership.PLAYER, "NONE");
+    assert.equal(pack.ownership.PLAYER, pack.name === "backgrounds" ? "OBSERVER" : "NONE");
     if (pack.type === "Adventure") assert.equal(pack.system, system.id);
   }
   assert.equal(manifest.url, REPOSITORY);

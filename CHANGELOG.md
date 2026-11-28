@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4
+
+- Added the full Artisans’ District overview, street and roof routes, night activity, twelve keyed gazetteer pages, and two 1d12 encounter tables for day and night.
+- Added **A Gentleman’s Misfortune**, the first-level Vale House heist with eight keyed tactical locations, distinct approaches, patrols and alert, consequences, and a ledger handout.
+- Added the Party sheet Factions tab with City Watch, six draggable faction cards, per-PC standings, and a live mean across current PC members.
+- Added twelve campaign-only background Items with native 2024 advancement and starting-equipment data.
+- Recorded Foundry 14.369–14.371 compatibility and offline test results. Live verification remains pending.
+
 ## 0.1.3
 
 - Cleared baked mist from all five pilot backgrounds so scene weather can be applied separately.

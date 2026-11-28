@@ -12,6 +12,14 @@ For v0.1.3, built-in ImageGen cleared baked haze from the five raw pilot renderi
 
 The four companion edits explicitly referenced the existing tunnels, rooms, shaft rings, masonry boundaries, lamps and reflections underground, and the lamps, hatches, bridges, roof outlines, blue windows, curbs and waterfront above ground. The Service Court street edit also removed chimney plumes while retaining the chimneys.
 
+## Artisans’ District and Vale House
+
+The three v0.1.4 backgrounds are in `module/greyhawk-shadows/assets/artisans/` and `module/greyhawk-shadows/assets/vale/`. Built-in ImageGen used the night concept as the style reference. A geometry sketch drawn from the keyed plan guided the district’s street junctions, market apron, moat, cistern, and Druid’s Gate. The district scene records its 1989 working-plan bounds separately from the note positions in the stylized art. Future maps can use those bounds as seam references. The houses between landmarks and the estate are campaign art.
+
+The district prompts called for a full overhead quarter with crowded shops, three-story façades, occupied work yards, closing market stalls, warm window light, and blue municipal fittings. The selected street edit converted the terrain beyond the walls to pasture. The selected rooftop edit used the same image and canvas positions, adding short walks and stairs. Both retained the market apron, moat, guildhall crossing, cistern and gate in their existing positions and used weather-free artwork.
+
+The estate prompt called for a landscape, strictly overhead cutaway. It placed a south arrival court and gate, central gallery and display case, west kitchen and delivery yard, and east office, goods room, garden and side door. Use quiet amber fixtures, dark slate, clear doors and legible paths. The final estate has a 3,000 × 2,000 canvas. The two district layers share a 4,040 × 3,650 canvas.
+
 To reproject the original selected renderings, name them `citadel-streets.png`, `citadel-undercity.png`, `calibration-streets.png`, `calibration-rooftops.png`, and `calibration-undercity.png`. Use Node and the `sharp` package in the local environment. An absolute path to a bundled package can be configured with `GREYHAWK_SHARP`. Run `node scripts/register-night-art.mjs INPUT_DIRECTORY module/greyhawk-shadows/assets`.
 
 ## ImageGen prompts

@@ -1,5 +1,17 @@
 # Release 0.1 build status
 
+## 0.1.4 Artisans’ District and opening heist
+
+The install package contains four Scenes, two Adventures, 39 Journal Entries, two 12-entry Roll Tables, twelve background Items and six faction cards. The old pilot Adventures, their maps, and linked journal documents remain available. The new district is a complete area-scale overview with two art layers, two level routes, and keyed locations. The district frame is recorded against the primary map. The painted blocks are interpreted and the neighboring districts are pending. Vale House is a separate, walled tactical inset.
+
+| Foundry build | Automation result | Live disposable world |
+| --- | --- | --- |
+| 14.369 | Accepted by manifest and core compatibility comparison | Pending |
+| 14.370 | Accepted by manifest and core compatibility comparison | Pending |
+| 14.371 | Accepted by compatibility comparison, with the official client data models checked offline | Pending |
+
+The official dnd5e 6.0.6 and 6.1.2 sources contain the Party sheet extension points, the equipment UUIDs and prices, and the Origin feat UUIDs used here. The manifest leaves the Foundry Verified badge pending. In a disposable world, import the heist, open a marked journal from each scene, draw from both tables, and test the rooftop prompts and estate doors. Add two PCs to a Party, check City Watch, drag in another card, change one status and reopen the Party. As a player, select an allowed background, finish native advancements, then verify that an unrelated or second background is rejected.
+
 ## 0.1.3 walls, routes and lighting
 
 The campaign host confirmed that v0.1.2 displayed its images. Version 0.1.3 clears the baked haze from both pilot scenes and supplies 126 solid Undercity wall segments, 52 fixture-aligned lights, three native level-change Regions and six ladder map notes. The layout remains two proof-of-concept scenes. The seven linked Citadel notes and the journals retain their original IDs and links.

@@ -1,0 +1,20 @@
+.greyhawk-factions {
+  padding: 0.75rem;
+}
+
+.greyhawk-factions fieldset {
+  margin: 0.75rem 0;
+}
+
+.greyhawk-factions-row,
+.greyhawk-factions-create {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 10rem);
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.35rem;
+}
+
+.greyhawk-factions-row span {
+  overflow-wrap: anywhere;
+}

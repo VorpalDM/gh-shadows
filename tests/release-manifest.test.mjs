@@ -5,7 +5,7 @@ import { validateReleaseManifest } from "../scripts/release-manifest.mjs";
 
 const { manifest } = await loadSources();
 
-test("release manifest admits both target Foundry builds and dotted dnd5e 6.x versions", () => {
+test("release manifest admits all three target Foundry builds and dotted dnd5e 6.x versions", () => {
   validateReleaseManifest(manifest);
 });
 

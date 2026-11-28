@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { sceneLights, sceneNavigation } from "./scene-details.mjs";
+import { campaignDocuments } from "./campaign-documents.mjs";
 
 export const MODULE = "greyhawk-shadows";
 export const SOURCE_ROOT = new URL("../source-data/", import.meta.url);
@@ -185,7 +186,9 @@ export function assemble(data) {
     scenes: [linkedStudy, control], journal: [guide(locations, true), ...entries],
     flags: { [MODULE]: { release: "0.1" } }
   };
-  return { adventures: [adventure], scenes: [packedStudy, control],
-    journals: [guide(locations, false), ...entries],
+  const campaign = campaignDocuments({ stableId, html, page, journal });
+  return { ...campaign,
+    adventures: [adventure, ...campaign.adventures], scenes: [packedStudy, control, ...campaign.scenes],
+    journals: [guide(locations, false), ...entries, ...campaign.journals],
     legacyLights: { [packedStudy._id]: studyLegacy, [control._id]: controlLegacy } };
 }

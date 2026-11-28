@@ -1,0 +1,80 @@
+export const district = {
+  bounds: [420, 790, 824, 1155],
+  width: 4040,
+  height: 3650,
+  sites: [
+    ["a1-architects", "A1 · Guildhall of Architects and Stonemasons", [646, 940],
+      "The guildhall bridges Smith Road. Its afternoon model gallery and overstreet ballroom make it a public landmark with a very private upper route.",
+      "A model-room assistant can identify the old service easement on Vale's estate plans. After dark, rehearsals and measuring crews occupy the upper hall. Approach from Smith Road or ask for the visitor stair. A proper introduction or a DC 12 Persuasion check earns an ordinary street elevation. The actual service stair is found in the old survey book, available through a trade favor."],
+    ["a2-fat-of-the-hog", "A2 · The Fat of the Hog", [650, 982],
+      "Waldo Parstiche serves generous portions. Regulars fit couriers, apprentices, and visitors around the same tables. The kitchen runs until midnight.",
+      "Waldo's niece keeps a kitchen slate with delivery times and makes room for characters who help unload a barrel. The slate puts Vale's guest supper and the last gate delivery in the same hour. A disorderly party is put outside and talked about before dawn."],
+    ["a3-watch-station", "A3 · City Watch Station", [623, 1004],
+      "The local outpost handles lost apprentices, traffic, theft complaints, and shopkeepers' petitions. The Watch is familiar and predictable here.",
+      "Sergeant Mara Venn files sworn complaints at the shift change. Neutral visitors may ask for the public street route. Friendly PCs can get a quiet explanation of the patrol pattern. Hostile PCs are asked to state names and business. A credible call for help starts the response clock in the heist."],
+    ["a4-carpenters", "A4 · Guildhall of the Carpenters", [650, 1051],
+      "A carved wooden guildhall houses an exhibit, workrooms, and apprentice quarters. Late classes keep one stair well lit after the shutters close.",
+      "Jori Ashdown can identify Vale's eastern scaffolding from its contractor's splice. A small favor earns a work token and access to the upstairs joining gallery. It functions as a street-to-roof access point in this campaign."],
+    ["a5-performing-artistes", "A5 · Guildhall of the Performing Artistes", [704, 921],
+      "The performing guild uses the former stronghold in the moat for galleries, rehearsals, and lodging. Visitors enter from the bridge and do business at the gate.",
+      "Preview nights send performers and porters through the district carrying awkward painted flats. A character who helps transport one earns a believable escort to Vale's service gate. An uninvited attempt against the keep attracts serious attention and offers no shortcut to Vale's property."],
+    ["a6-clothing-trades", "A6 · Guildhall of Leatherworkers, Weavers, and Tailors", [714, 1031],
+      "A small hall represents the city's clothing trades. Cloth teeth, colored thread, and familiar stitching identify masters and crews in the street.",
+      "Countermistress Bera Flint keeps an overnight repair bench. For 2 sp she can identify a contractor's weave or lend pins and a work apron as a routine courtesy. Borrowed clothes do not confer a mechanical bonus or make a forgery automatically credible."],
+    ["a7-fruit-of-the-mill", "A7 · Fruit of the Mill", [661, 1124],
+      "Karin Keoffel sells portable pastries near the southern approach. The shop opens early and closes shortly after dark. Regulars defend the shop's peace.",
+      "A late order can be left in a wrapped box on the side shelf. Nell uses the shelf for messages until the last oven is swept. The apron outside is a public route to the gate. Discreet meetings should take place around the corner."],
+    ["low-market", "Low Marketplace · East edge", [475, 993],
+      "The market draws the district westward. Official stalls shut at dusk. Goods still move afterward as crews pack, settle invoices, and load carts.",
+      "During the day a buyer can obtain mundane goods or hear a peddler's route in one turn. At night ask a porter who is still on shift. Starday is the busiest market day. The more crowded scene edge overlaps the next quarter's future map."],
+    ["cistern-court", "Cistern Court", [592, 1098],
+      "A square public cistern and pump serve the workshops near the southern wall. This campaign adds a supervised access hatch beneath the pump apron.",
+      "Water carts queue in the early morning. At night the pump crew looks for missing closures. A missing seal is proof of access, not proof of who used it. The runoff points toward the neighboring quarter for future expansion."],
+    ["vale-estate", "Vale House · Merchant's estate", [754, 995],
+      "Tomas Vale's city residence is a new campaign site near the eastern perimeter. A reception court fronts the street. The service wing faces the lane.",
+      "A dim blue fixture outside the office marks the recent civic-lighting contract. The estate has a dedicated heist scene. Its lane uses the same east-wall approach as the city map. See A Gentleman's Misfortune for access, guards, and loot."],
+    ["druids-gate", "Druid’s Gate · South seam", [679,1141],
+      "The gate fixes the quarter's southern exit and the meeting of the wall and approaches. Use it as a clear travel landmark.",
+      "The wall and road continue through this exact city-frame coordinate when the next district is added. Gate inspection is social pressure and a delay unless a specific alert names a suspect."]
+  ],
+  overview: [
+    ["Orientation", "Enter from the Low Marketplace to the west, Clerkburg-side lanes to the north, or Druid’s Gate to the south. Smith Road and the guildhall crossing orient the middle of the map. The eastern wall bends around the old moat and Vale's lane. The bazaar apron and north approach intentionally overlap adjoining map areas."],
+    ["Day", "Dawn to midmorning brings fuel and raw stock. Midday is the easiest time to shop, look at guild displays, and read painted trade signs. Late afternoon belongs to delivery carts, classes and rehearsal calls. The workshops and nearby market are busy, with the pressure concentrated at the main routes instead of every residential lane."],
+    ["Night", "At dusk official market stalls come down, but teams keep working nearby. Smith Road keeps its working lamps, the carpenters hold lessons, wardrobe crews cross from the theatre, and Waldo feeds porters until midnight. After midnight the active lanes narrow to gate deliveries, late ovens, and the Watch circuit. Domestic alleys get quiet. Sight from lit streets into a deep passage is poor and a shouted argument draws a real audience."],
+    ["Vertical travel", "A1's visiting stair and A4's joining gallery give access to the roof level. Overstreet guild structures make façades navigable. Mark closed shop roofs as private property. Loose slates, load-bearing balconies, and canvas awnings have different consequences. Use DC 10 Athletics for a routine climb without steps or a ladder, and DC 13 when rushed or carrying something bulky. Announce the drop and the safer alternative before a roll."],
+    ["Work and supplies", "Trade services are available by request. For routine appraisal, a replacement clasp, costume repairs, or bench access, quote ordinary equipment prices and charge labor separately only when it matters. A guild favor can replace payment or grant a meeting, never advantage on every relevant check. Common prices for play: a meal 2 sp, overnight bench time 5 sp, a rush repair 1 gp, and letters with authentic trade seals available only from their issuing guild."],
+    ["Street procedure", "One exploration turn is about ten minutes. Roll a district table on the first arrival in a new time band and after a loud, risky, or prolonged leg of travel. Roll at most once per uneventful hour. Present the incident as a choice, route change, contact, or clue. An ordinary Watch encounter gives a chance to state business before it escalates."],
+    ["Provenance", "Map keys A1–A7 and the market originate in The City of Greyhawk, Gem of the Flanaess, printed pp. 73–76, and the keyed city sheet. The A1–A7 descriptions are paraphrased. The contractors, placement and name of Vale House, local jobs, social consequences, Cistern Court hatch, and rooftop access are campaign additions. The district artwork interprets the registered road and landmark layout."]
+  ]
+};
+
+export const encounters = {
+  day: [
+    ["Lumber across the lane", "A4 apprentices rest a heavy beam across a turn. Help call the lift or make DC 10 Athletics to reopen the route. Jori offers use of the roof stair in return. Refusing costs one exploration turn on a safe detour."],
+    ["Work-order mix-up", "A courier offers the party an invoice meant for Vale House. It lists the west service gate and an evening delivery. Return it to gain the courier's name, or keep it and face a second courier asking about it by dusk."],
+    ["Bridge gallery tour", "A1 opens its model room. DC 12 Investigation spots a service entrance in an old elevation sketch. Anyone who asks the assistant directly learns the door exists and needs a contractor to place it precisely."],
+    ["Watch collecting statements", "Mara Venn asks who saw a false delivery stamp. A useful answer introduces her. On poor standing she asks for names first. DC 12 Insight reveals that she is chasing a forged seal, not burglaries."],
+    ["Market crowd at the turn", "A handcart drops bolts of cloth. Take a detour or help clear the junction. A volunteer gets Bera's attention and learns which apron colors distinguish wardrobe crews from merchants' staff."],
+    ["Clockmaker's return", "An apprentice brings back a broken timer and offers 2 sp for a hand carrying it. Tinker’s Tools DC 12 identifies the end-of-shift reset shared by Vale's night lamps."],
+    ["Runner on the eaves", "A child loses a packet on a low roof. Help from a safe stair or make DC 10 Acrobatics on the short traverse. The packet is harmless. The runner offers a rooftop route between A1 and the market."],
+    ["Painted flat for the rehearsal", "Masked stagehands need someone to steady a wagon. Help to get a temporary place on their evening loading crew. The work token gets the group to Vale's receiving yard with a believable purpose."],
+    ["Missing punch mark", "A locksmith checks the metal collars of a new delivery. Two have a municipal inspection mark others lack. A proficient PC can explain how the mark was stamped. The locksmith will affirm the observation tomorrow."],
+    ["A buyer at two prices", "A trader raises the price for shoppers they don't recognize. DC 12 Insight spots the difference. A local contact can restore the listed price. The trader can also identify an honest buyer for nonquest goods."],
+    ["Cistern queue", "A broken wheel blocks the pump apron. Repair or organize the queue to gain the crew's trust. The pump lead points out where black silt keeps coming up from the old runoff."],
+    ["An honest delivery", "A porter has one street address and three guild buildings that look similar. Escort them to the correct sign to learn the fastest legal ground route between the market and Druid’s Gate."]
+  ],
+  night: [
+    ["Late ovens", "Karin's last trays come out. The aprons around the door make a well-lit place to wait. Buying a pastry or helping sweep buys a quiet word about the most recent east-bound cart."],
+    ["Closing crews", "The official market is shut, but teams stack trestles under warm lamps. Cross through safely with the haulers' permission. An unannounced sprint causes a dropped load and calls for names."],
+    ["Watchlamp at the junction", "Two Watch officers change a lamp wick near their circuit. State business. Friendly standing earns practical directions; hostile standing draws a second question or a request to wait. They act on specific evidence, not the background alone."],
+    ["Unsteady blue gas fitting", "A blue fixture flickers while a Synod fitter adjusts it. A PC with Tinker’s Tools can help safely at DC 12. Success earns the fitter's name and reveals that the new fittings are paid through a civic account."],
+    ["A costume in the dark", "A performer must get a garment across Smith Road without ruining its fresh dye. Help to earn entry into the busy rehearsal passage or trade disguises openly using Bera's name."],
+    ["Room over the road", "A1's upper hall is lit for rehearsal. A guild member locks the lower gate in ten minutes. Ask to use the visitor stair before then, or use the longer A4 route."],
+    ["Cistern seal out of place", "A pump keeper spots a municipal seal hanging by its cord. Helping the keeper inventory their tools prevents a false accusation. Investigation DC 12 distinguishes a lifted seal from a forced lock."],
+    ["Nightwatch handoff", "A Nightwatchman is waiting for their replacement. A polite word yields the route most shutters are watched from. If the party is already being sought, the Nightwatchman records a description without immediately pursuing."],
+    ["The Fat of the Hog is full", "Workers are eating after shift. Ask for a shared table. The only empty chair is next to a carpenter arguing about a locked receiving yard. Buy their next small ale for a specific description of the yard."],
+    ["Rooftop message", "Two runners pass a packet along a low catwalk. They sell directions, not the contents. A character who names a mutual contact is offered a harmless delivery worth 5 sp instead of a confrontation."],
+    ["Dark delivery to the estate", "A barrel cart stops at Vale's west gate. Observe a routine password and delivery roster from a public spot. Trying to stow away requires DC 13 Stealth and makes the driver's livelihood part of the risk."],
+    ["Quiet hour breaks", "A domestic lane is briefly silent, then one window calls out a lost apprentice's name. Help find the apprentice near a guild stair. The grateful family can identify one face seen on the lane earlier tonight."]
+  ]
+};

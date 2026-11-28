@@ -19,7 +19,10 @@ def require(condition, message):
 
 
 def package_files(staged, manifest, scenes):
-    files = {"module.json", "scripts/scene-repair.mjs", "scripts/scene-repair.json"}
+    files = {
+        "module.json", "scripts/scene-repair.mjs", "scripts/scene-repair.json",
+        "scripts/campaign.mjs", "templates/factions.hbs", "styles/campaign.css",
+    }
     for pack in manifest["packs"]:
         pack_path = pack["path"]
         names = set()
@@ -42,7 +45,7 @@ def package_files(staged, manifest, scenes):
             source = level["background"]["src"]
             require(source.startswith(prefix), f"Invalid module texture path: {source}")
             name = source.removeprefix(prefix)
-            require(re.fullmatch(r"assets/(citadel|calibration)/[a-z]+(?:-clear)?-night\.webp", name),
+            require(re.fullmatch(r"assets/(citadel|calibration|artisans|vale)/[a-z]+(?:-clear)?-night\.webp", name),
                     f"Invalid texture path: {name}")
             size = (scene["width"], scene["height"])
             require(name not in textures or textures[name] == size,

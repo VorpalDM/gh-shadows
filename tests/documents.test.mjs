@@ -45,9 +45,11 @@ test("Adventure notes link to included location pages on their correct level", (
 test("draft content remains GM-only in both source pack and Adventure", () => {
   const result = assemble(source);
   const expectedCount = source.locations.length + 1;
-  assert.equal(result.journals.length, expectedCount);
+  assert.equal(result.journals.length, expectedCount + 3);
   assert.equal(result.adventures[0].journal.length, expectedCount);
-  for (const pack of source.manifest.packs) assert.equal(pack.ownership.PLAYER, "NONE");
+  for (const pack of source.manifest.packs) {
+    assert.equal(pack.ownership.PLAYER, pack.name === "backgrounds" ? "OBSERVER" : "NONE");
+  }
   for (const item of [...result.journals, ...result.adventures[0].journal]) {
     assert.equal(item.ownership.default, 0);
     for (const page of item.pages) assert.equal(page.ownership.default, 0);
@@ -58,11 +60,11 @@ test("draft content remains GM-only in both source pack and Adventure", () => {
 
 test("both Adventure scenes carry native level backgrounds, vision and level-specific lights", () => {
   const { adventures, scenes } = assemble(source);
-  assert.deepEqual(adventures[0].scenes.map(({ _id, tokenVision, levels, lights }) =>
+  assert.deepEqual(adventures.flatMap(adventure => adventure.scenes).map(({ _id, tokenVision, levels, lights }) =>
     ({ _id, tokenVision, levels, lights })), scenes.map(({ _id, tokenVision, levels, lights }) =>
     ({ _id, tokenVision, levels, lights })));
-  assert.deepEqual(scenes.map(scene => scene.levels.length), [2, 3]);
-  assert.deepEqual(scenes.map(scene => scene.lights.length), [24, 28]);
+  assert.deepEqual(scenes.map(scene => scene.levels.length), [2, 3, 2, 1]);
+  assert.deepEqual(scenes.map(scene => scene.lights.length), [24, 28, 28, 26]);
   for (const scene of scenes) {
     assert.equal(scene.tokenVision, true);
     for (const level of scene.levels) {
@@ -79,7 +81,7 @@ test("both Adventure scenes carry native level backgrounds, vision and level-spe
 });
 
 test("solid Undercity walls and route markers are confined to their intended levels", () => {
-  const { scenes } = assemble(source);
+  const scenes = assemble(source).scenes.slice(0, 2);
   const routeTypes = scenes.map(scene => scene.regions.map(region => region.behaviors[0].type));
   assert.deepEqual(routeTypes, [["changeLevel"], ["changeLevel", "changeLevel"]]);
   for (const scene of scenes) {
