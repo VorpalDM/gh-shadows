@@ -3,8 +3,10 @@ import test from "node:test";
 import { MODULE, assemble, loadSources } from "../scripts/documents.mjs";
 import { repairScene } from "../module/greyhawk-shadows/scripts/scene-repair.mjs";
 
-const { scenes: [template] } = assemble(await loadSources());
+const { scenes: [source], legacyLights } = assemble(await loadSources());
+const template = { ...source, legacyLights: legacyLights[source._id] };
 const defaultLevelId = "defaultLevel0000";
+const fields = { Level: "levels", AmbientLight: "lights", Wall: "walls", Region: "regions", Note: "notes" };
 
 function mockScene(source) {
   const data = structuredClone(source);
@@ -13,22 +15,24 @@ function mockScene(source) {
     name: data.name,
     toObject: () => structuredClone(data),
     get levels() { return new Map(data.levels.map(level => [level._id, level])); },
-    get lights() { return new Map(data.lights.map(light => [light._id, light])); },
+    get lights() { return this.getEmbeddedCollection("AmbientLight"); },
+    getEmbeddedCollection(type) {
+      return new Map(data[fields[type]].map(item => [item._id, { toObject: () => structuredClone(item) }]));
+    },
     async createEmbeddedDocuments(type, documents, options) {
       assert.equal(options.keepId, true);
-      const collection = type === "Level" ? "levels" : "lights";
+      const collection = fields[type];
       for (const document of documents) {
         assert(!data[collection].some(entry => entry._id === document._id));
         data[collection].push(structuredClone(document));
       }
     },
     async updateEmbeddedDocuments(type, updates) {
-      assert.equal(type, "Level");
-      for (const { _id, background, ...fields } of updates) {
-        const level = this.levels.get(_id);
-        assert(level);
-        Object.assign(level, structuredClone(fields));
-        Object.assign(level.background, background);
+      for (const { _id, background, ...changes } of updates) {
+        const item = data[fields[type]].find(record => record._id === _id);
+        assert(item);
+        Object.assign(item, structuredClone(changes));
+        if (background) Object.assign(item.background, background);
       }
     },
     async update(changes) {
@@ -50,7 +54,7 @@ test("blank Foundry level is reused once and its lights point to the reused ID",
     initialLevel: defaultLevelId,
     tokenVision: false,
     environment: { darknessLevel: 0 },
-    lights: []
+    lights: [], walls: [], regions: [], notes: []
   });
 
   assert.equal(await repairScene(scene, template), true);
@@ -58,13 +62,17 @@ test("blank Foundry level is reused once and its lights point to the reused ID",
   assert.equal(repaired.levels.length, 2);
   assert.equal(repaired.initialLevel, defaultLevelId);
   assert.equal(scene.levels.get(defaultLevelId).name, template.levels[1].name);
-  assert.match(scene.levels.get(defaultLevelId).background.src, /streets-night\.webp$/);
+  assert.match(scene.levels.get(defaultLevelId).background.src, /streets-clear-night\.webp$/);
   assert.equal(repaired.tokenVision, true);
   assert.equal(repaired.environment.darknessLevel, template.environment.darknessLevel);
   assert.equal(repaired.lights.length, template.lights.length);
   assert(repaired.lights.some(light => light.levels.includes(defaultLevelId)));
   assert(repaired.lights.every(light => light.levels.every(id => scene.levels.has(id))));
-  assert.deepEqual(repaired.notes, template.notes);
+  assert.equal(repaired.walls.length, template.walls.length);
+  assert.equal(repaired.regions.length, template.regions.length);
+  assert(repaired.regions[0].levels.includes(defaultLevelId));
+  assert.equal(repaired.notes.length, template.notes.length);
+  assert(repaired.notes.some(note => note.levels.includes(defaultLevelId)));
 
   assert.equal(await repairScene(scene, template), false);
   assert.deepEqual(scene.toObject(), repaired);
@@ -74,7 +82,7 @@ test("older shipped textures update while GM-authored textures and lights are re
   const existing = structuredClone(template);
   existing.flags[MODULE].sceneRevision = 1;
   existing.levels[0].background.src = "worlds/example/gm-custom.webp";
-  existing.levels[1].background.src = existing.levels[1].background.src.replace("-night", "");
+  existing.levels[1].background.src = existing.levels[1].background.src.replace("-clear-night", "");
   existing.lights[0].x += 20;
   const scene = mockScene(existing);
 
@@ -84,6 +92,34 @@ test("older shipped textures update while GM-authored textures and lights are re
   assert.equal(repaired.levels[1].background.src, template.levels[1].background.src);
   assert.deepEqual(repaired.lights, existing.lights);
   assert.deepEqual(repaired.notes, existing.notes);
+  assert.equal(await repairScene(scene, template), false);
+});
+
+test("v0.1.2 upgrades the original fixtures, leaves GM edits alone, and adds routes without duplicating notes", async () => {
+  const existing = structuredClone(source);
+  existing.flags[MODULE].sceneRevision = 2;
+  existing.levels[1].background.src = existing.levels[1].background.src.replace("-clear", "");
+  existing.tokenVision = false;
+  existing.lights = structuredClone(template.legacyLights);
+  existing.lights[1].x += 20;
+  existing.lights[2].config.bright += 5;
+  existing.regions = [];
+  existing.walls = [];
+  existing.notes = [{ _id: "ownMapNote000001", text: "GM note" }];
+  const scene = mockScene(existing);
+
+  assert.equal(await repairScene(scene, template), true);
+  const repaired = scene.toObject();
+  assert.equal(repaired.lights.length, template.lights.length);
+  assert.equal(repaired.lights[0].x, template.lights[0].x);
+  assert.equal(repaired.lights[0].config.animation.type, "torch");
+  assert.deepEqual(repaired.lights[1], existing.lights[1]);
+  assert.deepEqual(repaired.lights[2], existing.lights[2]);
+  assert.equal(repaired.levels[1].background.src, template.levels[1].background.src);
+  assert.equal(repaired.tokenVision, false);
+  assert.deepEqual(repaired.regions, template.regions);
+  assert.deepEqual(repaired.walls, template.walls);
+  assert.deepEqual(repaired.notes, [...existing.notes, ...template.notes]);
   assert.equal(await repairScene(scene, template), false);
 });
 

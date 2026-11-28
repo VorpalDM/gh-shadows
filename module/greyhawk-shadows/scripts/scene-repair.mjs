@@ -1,6 +1,21 @@
 const MODULE = "greyhawk-shadows";
 const DEFAULT_LEVEL = "defaultLevel0000";
 
+function matchesSettings(current, preset) {
+  return Object.entries(preset).every(([key, value]) =>
+    value && typeof value === "object" ? matchesSettings(current?.[key], value) : current?.[key] === value);
+}
+
+async function restoreEmbedded(scene, type, documents, mapped) {
+  const collection = scene.getEmbeddedCollection(type);
+  const missing = documents.filter(document => !collection.has(document._id)).map(document => ({
+    ...document, levels: document.levels.map(id => mapped.get(id))
+  }));
+  if (!missing.length) return false;
+  await scene.createEmbeddedDocuments(type, missing, { keepId: true, keepEmbeddedIds: true });
+  return true;
+}
+
 export async function repairScene(scene, template) {
   const existing = scene.toObject();
   const installed = existing.flags?.[MODULE];
@@ -33,8 +48,10 @@ export async function repairScene(scene, template) {
       continue;
     }
     const newImage = level.background.src;
-    const oldImage = newImage.replace(/-night\.webp$/, ".webp");
-    if (!current.background?.src || current.background.src === oldImage) {
+    const previous = newImage.replace(/-clear-night\.webp$/, "-night.webp");
+    const originals = new Set([previous.replace(/-night\.webp$/, ".webp"), previous]);
+    originals.delete(newImage);
+    if (!current.background?.src || originals.has(current.background.src)) {
       updates.push({ _id: targetId, background: { src: newImage } });
     }
   }
@@ -45,33 +62,53 @@ export async function repairScene(scene, template) {
     if (!scene.levels.has(id)) throw new Error(`${scene.name} could not restore level ${id}`);
   }
 
-  // Repair missing preset lights without replacing lights the GM has already configured.
-  const missingLights = template.lights.filter(light => !scene.lights.has(light._id)).map(light => ({
-    ...light, levels: light.levels.map(id => mapped.get(id))
-  }));
-  if (missingLights.length) await scene.createEmbeddedDocuments("AmbientLight", missingLights, { keepId: true });
+  const priorLights = new Map((template.legacyLights ?? []).map(light => [light._id, light]));
+  const lightUpdates = [];
+  if (upgrading) {
+    for (const light of template.lights) {
+      const prior = priorLights.get(light._id);
+      const current = scene.lights.get(light._id)?.toObject();
+      if (!prior || !current || current.x !== prior.x || current.y !== prior.y || current.elevation !== prior.elevation
+          || current.hidden || !matchesSettings(current.config, prior.config)
+          || (current.config.animation?.type ?? null) !== (prior.config.animation?.type ?? null)
+          || (current.config.attenuation ?? 0.5) !== 0.5
+          || (!prior.config.darkness && ((current.config.darkness?.min ?? 0) !== 0
+            || (current.config.darkness?.max ?? 1) !== 1))) continue;
+      if (current.levels.length !== 1 || current.levels[0] !== mapped.get(prior.levels[0])) continue;
+      const config = { darkness: { min: 0, max: 1 }, animation: { type: null }, ...light.config };
+      lightUpdates.push({ ...light, config, levels: light.levels.map(id => mapped.get(id)) });
+    }
+  }
+  if (lightUpdates.length) await scene.updateEmbeddedDocuments("AmbientLight", lightUpdates);
+
+  let added = false;
+  for (const [type, documents] of [
+    ["AmbientLight", template.lights], ["Wall", template.walls], ["Region", template.regions], ["Note", template.notes]
+  ]) {
+    if (documents?.length && await restoreEmbedded(scene, type, documents, mapped)) added = true;
+  }
 
   const changes = {};
   const initial = mapped.get(template.initialLevel);
   if (!scene.levels.has(existing.initialLevel) || (upgrading && existing.initialLevel === DEFAULT_LEVEL)) {
     changes.initialLevel = initial;
   }
-  if (upgrading) {
+  if ((installed?.sceneRevision ?? 0) < 2) {
     changes.tokenVision = template.tokenVision;
     if (!(existing.environment?.darknessLevel > 0)) {
       changes["environment.darknessLevel"] = template.environment.darknessLevel;
     }
-    changes[`flags.${MODULE}.sceneRevision`] = expected.sceneRevision;
   }
+  if (upgrading) changes[`flags.${MODULE}.sceneRevision`] = expected.sceneRevision;
   if (Object.keys(changes).length) await scene.update(changes);
-  return Boolean(creates.length || updates.length || missingLights.length || Object.keys(changes).length);
+  return Boolean(creates.length || updates.length || lightUpdates.length || added || Object.keys(changes).length);
 }
 
 let repairInProgress;
 async function repairWorldScenes() {
   if (repairInProgress) return repairInProgress;
   repairInProgress = (async () => {
-    const response = await fetch(new URL("./scene-repair.json", import.meta.url));
+    const response = await fetch(new URL("./scene-repair.json", import.meta.url), { cache: "no-cache" });
     if (!response.ok) throw new Error(`Scene data returned HTTP ${response.status}`);
     const templates = await response.json();
     let count = 0;
@@ -79,7 +116,7 @@ async function repairWorldScenes() {
       const scene = game.scenes.get(template._id);
       if (scene && await repairScene(scene, template)) count++;
     }
-    if (count) ui.notifications.info(`Greyhawk restored level artwork and lighting in ${count} scene(s).`);
+    if (count) ui.notifications.info(`Greyhawk updated artwork, lighting or level features in ${count} scene(s).`);
     return count;
   })();
   try {

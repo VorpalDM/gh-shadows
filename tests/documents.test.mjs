@@ -33,7 +33,9 @@ test("Adventure notes link to included location pages on their correct level", (
   assert(study.width <= 4096 && study.height <= 4096);
   assert(study.notes.some(note => note.elevation < 0));
   assert(study.notes.some(note => note.elevation === 0));
-  for (const note of study.notes) {
+  const journalNotes = study.notes.filter(note => note.entryId);
+  assert.equal(journalNotes.length, 7);
+  for (const note of journalNotes) {
     const entry = entryById.get(note.entryId);
     assert(entry?.pages.some(page => page._id === note.pageId));
     assert(note.x >= 0 && note.x < study.width && note.y >= 0 && note.y < study.height);
@@ -60,7 +62,7 @@ test("both Adventure scenes carry native level backgrounds, vision and level-spe
     ({ _id, tokenVision, levels, lights })), scenes.map(({ _id, tokenVision, levels, lights }) =>
     ({ _id, tokenVision, levels, lights })));
   assert.deepEqual(scenes.map(scene => scene.levels.length), [2, 3]);
-  assert.deepEqual(scenes.map(scene => scene.lights.length), [12, 10]);
+  assert.deepEqual(scenes.map(scene => scene.lights.length), [24, 28]);
   for (const scene of scenes) {
     assert.equal(scene.tokenVision, true);
     for (const level of scene.levels) {
@@ -71,6 +73,31 @@ test("both Adventure scenes carry native level backgrounds, vision and level-spe
         assert.deepEqual(light.levels, [level._id]);
         assert(light.elevation >= level.elevation.bottom && light.elevation <= level.elevation.top);
         assert(light.x >= 0 && light.x < scene.width && light.y >= 0 && light.y < scene.height);
+      }
+    }
+  }
+});
+
+test("solid Undercity walls and route markers are confined to their intended levels", () => {
+  const { scenes } = assemble(source);
+  const routeTypes = scenes.map(scene => scene.regions.map(region => region.behaviors[0].type));
+  assert.deepEqual(routeTypes, [["changeLevel"], ["changeLevel", "changeLevel"]]);
+  for (const scene of scenes) {
+    const underground = scene.levels.find(level => level.elevation.bottom < 0);
+    assert(scene.walls.length > 25);
+    for (const wall of scene.walls) {
+      assert.deepEqual(wall.levels, [underground._id]);
+      assert.deepEqual([wall.sight, wall.light, wall.move, wall.sound], [20, 20, 20, 20]);
+      assert.notDeepEqual(wall.c.slice(0, 2), wall.c.slice(2));
+    }
+    for (const region of scene.regions) {
+      assert.equal(new Set(region.levels).size, 2);
+      const markers = scene.notes.filter(note => note.text.startsWith(region.name));
+      assert.deepEqual(markers.flatMap(note => note.levels), region.levels);
+      for (const marker of markers) {
+        const box = region.shapes[0];
+        assert(marker.x > box.x && marker.x < box.x + box.width);
+        assert(marker.y > box.y && marker.y < box.y + box.height);
       }
     }
   }

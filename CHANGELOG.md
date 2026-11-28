@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+- Cleared baked mist from all five pilot backgrounds so scene weather can be applied separately.
+- Traced solid vision, light, sound and movement walls on both Undercity levels.
+- Added three native level-change Regions and six ladder map markers for the Citadel cellar, Service Court rooftop and Service Court sewer routes.
+- Aligned 52 lights with rendered fixtures. Torches and oil lanterns use Foundry animations. Blue gas lighting is mostly steady, with a faint flicker on one calibration fitting.
+- Recorded the fourteen required full-area maps and their shared boundaries, vertical design and weather direction.
+
 ## 0.1.2
 
 - Repainted the five level backgrounds using the approved night concept and attached them to the native Scene Levels in both scene packs and the Adventure.

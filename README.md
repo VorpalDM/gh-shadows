@@ -6,12 +6,14 @@ Private D&D campaign module for Foundry VTT v14 and dnd5e 6.x. This Release 0.1 
 
 1. From Foundry Setup, use **Add-on Modules** to update **Greyhawk: Shadows of the Free City**. For a first install, use **Install Module** and paste the GitHub manifest URL below.
 2. Open a dnd5e 6.x world on Foundry v14 build 369 or later and enable **Greyhawk: Shadows of the Free City** in **Manage Modules**. Check that its three compendia appear.
-3. For a first install, open **Greyhawk Adventures**, choose **Cartographic Foundation**, and import the Adventure. For an upgrade, enter the existing world as GM with the module active. The module checks the two imported scenes and repairs missing levels, backgrounds and lights in place, preserving existing notes and journals.
+3. For a first install, open **Greyhawk Adventures**, choose **Cartographic Foundation**, and import the Adventure. For an upgrade, enter the existing world as GM with the module active. The module upgrades the two imported scenes in place, preserving existing journal links and GM-edited lights.
 4. In the Scenes directory, open **High Quarter · North Citadel Approach** and inspect Streets and Undercity using Foundry’s native level controls. **Cartography Calibration · Service Court** has Streets, Rooftops and Undercity. Check a Citadel map note and use a vision-enabled character token to check player sight. The Scenes companion pack is available for direct art inspection. Import the Adventure to bring in linked notes.
 
 The GitHub manifest URL is `https://github.com/VorpalDM/gh-shadows/releases/latest/download/module.json`. For a manual install, download the release ZIP and transfer it to the host. Stop Foundry, move the previous `greyhawk-shadows` folder out of the active modules directory, and extract the new folder there. Keep `modules/greyhawk-shadows/module.json` directly below the active data directory and use your other modules’ ownership and permissions. Then restart Foundry. [Greyhawk-Shadows releases](https://github.com/VorpalDM/gh-shadows/releases) · [Foundry module management](https://foundryvtt.com/article/modules/)
 
-The ZIP uses native LevelDB packs from the official Foundry compiler. The campaign host confirmed activation, compendium access and map-note links on v0.1.1. The v0.1.2 backgrounds, levels, lights, and scene repair have offline validation and are awaiting a live smoke test.
+With a vision-enabled token, approach a ladder note to trigger the native level-change prompt. Try **Citadel cellar stairs** in the North Citadel Approach courtyard or **Rooftop access** and **Sewer access** in Service Court. The markers appear on both sides of each route. Test Undercity occlusion as a player looking around a corner or across a rock partition.
+
+The ZIP uses native LevelDB packs from the official Foundry compiler. The campaign host confirmed scene artwork on v0.1.2. The v0.1.3 walls, transit prompts and lighting changes still need a live Foundry check.
 
 ## Build from source
 

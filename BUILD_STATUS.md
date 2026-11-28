@@ -1,5 +1,11 @@
 # Release 0.1 build status
 
+## 0.1.3 walls, routes and lighting
+
+The campaign host confirmed that v0.1.2 displayed its images. Version 0.1.3 clears the baked haze from both pilot scenes and supplies 126 solid Undercity wall segments, 52 fixture-aligned lights, three native level-change Regions and six ladder map notes. The layout remains two proof-of-concept scenes. The seven linked Citadel notes and the journals retain their original IDs and links.
+
+The offline checks cover LevelDB readback, native Foundry 14.371 data models and the v0.1.2 in-place scene upgrade logic. A live GM and player pass on Foundry 14.369 still needs to verify visibility behind walls, both directions of each route, lighting falloff and animation, and weather behavior with Phil's module enabled.
+
 ## 0.1.2 scene and artwork correction
 
 The campaign host reported that v0.1.1 activates and its Adventure imports both scenes with working journal links. The scenes appeared blank on that host. The v0.1.1 levels and asset paths were present in an offline readback. Its generator disabled Token Vision and provided no ambient lights.

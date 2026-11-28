@@ -1,204 +1,58 @@
 {
   "citadel-cartography": [
-    [
-      "battle-gate",
-      "streets",
-      [
-        0.343,
-        0.363
-      ],
-      "torch"
-    ],
-    [
-      "processional-lower",
-      "streets",
-      [
-        0.192,
-        0.507
-      ],
-      "blue"
-    ],
-    [
-      "processional-upper",
-      "streets",
-      [
-        0.292,
-        0.446
-      ],
-      "blue"
-    ],
-    [
-      "north-bastion",
-      "streets",
-      [
-        0.323,
-        0.103
-      ],
-      "torch"
-    ],
-    [
-      "east-bastion",
-      "streets",
-      [
-        0.65,
-        0.323
-      ],
-      "torch"
-    ],
-    [
-      "citadel-court",
-      "streets",
-      [
-        0.444,
-        0.294
-      ],
-      "blue"
-    ],
-    [
-      "guild-approach",
-      "streets",
-      [
-        0.475,
-        0.921
-      ],
-      "blue"
-    ],
-    [
-      "barracks-lane",
-      "streets",
-      [
-        0.271,
-        0.892
-      ],
-      "oil"
-    ],
-    [
-      "upper-sewer",
-      "undercity",
-      [
-        0.308,
-        0.197
-      ],
-      "sewer"
-    ],
-    [
-      "cellar-lamp",
-      "undercity",
-      [
-        0.512,
-        0.239
-      ],
-      "oil-underground"
-    ],
-    [
-      "cellar-junction",
-      "undercity",
-      [
-        0.491,
-        0.391
-      ],
-      "oil-underground"
-    ],
-    [
-      "lower-pipe",
-      "undercity",
-      [
-        0.499,
-        0.675
-      ],
-      "sewer"
-    ]
+    ["battle-gate", "streets", [316, 373], "torch", "Gate west sconce"],
+    ["processional-lower", "streets", [357, 373], "torch", "Gate east sconce"],
+    ["processional-upper", "streets", [693, 402], "oil", "Upper ramp lantern"],
+    ["north-bastion", "streets", [322, 132], "oil", "North bastion window"],
+    ["east-bastion", "streets", [657, 351], "oil", "East bastion window"],
+    ["citadel-court", "streets", [386, 304], "oil", "Lower court entrance lamp"],
+    ["guild-approach", "streets", [548, 891], "oil", "Guildhall window"],
+    ["barracks-lane", "streets", [122, 779], "oil", "Barracks window"],
+    ["processional-wall", "streets", [722, 552], "oil", "Middle ramp lantern"],
+    ["ramp-curve", "streets", [827, 798], "oil", "Lower ramp curve lantern"],
+    ["ramp-foot", "streets", [875, 870], "oil", "Lower ramp foot lantern"],
+    ["tomb-lantern", "streets", [77, 525], "oil", "Lords’ Tomb window"],
+    ["upper-sewer", "undercity", [543, 54], "oil-underground", "Upper passage wall lantern"],
+    ["upper-passage-turn", "undercity", [493, 135], "oil-underground", "Upper passage turn lantern"],
+    ["cellar-lamp", "undercity", [518, 236], "oil-underground", "North vault wall lantern"],
+    ["cellar-junction", "undercity", [451, 405], "torch-underground", "Bend sconce"],
+    ["lower-pipe", "undercity", [560, 750], "oil-underground", "Lower passage wall lantern"],
+    ["vault-lamp", "undercity", [525, 315], "oil-underground", "Cellar stair lantern"],
+    ["lower-bend-lamp", "undercity", [518, 630], "oil-underground", "Lower bend sconce"],
+    ["near-vault-lamp", "undercity", [494, 286], "oil-underground", "North vault approach sconce"],
+    ["sealed-vault-lamp", "undercity", [559, 264], "oil-underground", "Sealed vault lantern"],
+    ["west-vault-passage", "undercity", [457, 360], "oil-underground", "West vault passage lantern"],
+    ["east-vault-passage", "undercity", [518, 362], "oil-underground", "East vault passage lantern"],
+    ["lower-vault-approach", "undercity", [481, 512], "oil-underground", "Lower vault approach lantern"]
   ],
   "material-court": [
-    [
-      "west-court",
-      "streets",
-      [
-        0.408,
-        0.515
-      ],
-      "oil"
-    ],
-    [
-      "crossing",
-      "streets",
-      [
-        0.608,
-        0.504
-      ],
-      "blue"
-    ],
-    [
-      "east-court",
-      "streets",
-      [
-        0.82,
-        0.542
-      ],
-      "torch"
-    ],
-    [
-      "canal-bridge",
-      "streets",
-      [
-        0.59,
-        0.842
-      ],
-      "torch"
-    ],
-    [
-      "walkway-west",
-      "rooftops",
-      [
-        0.509,
-        0.236
-      ],
-      "oil"
-    ],
-    [
-      "walkway-east",
-      "rooftops",
-      [
-        0.703,
-        0.297
-      ],
-      "blue"
-    ],
-    [
-      "sewer-junction",
-      "undercity",
-      [
-        0.574,
-        0.498
-      ],
-      "sewer"
-    ],
-    [
-      "sewer-west",
-      "undercity",
-      [
-        0.213,
-        0.587
-      ],
-      "oil-underground"
-    ],
-    [
-      "sewer-north",
-      "undercity",
-      [
-        0.552,
-        0.252
-      ],
-      "sewer"
-    ],
-    [
-      "reservoir",
-      "undercity",
-      [
-        0.847,
-        0.736
-      ],
-      "sewer"
-    ]
+    ["west-court", "streets", [312, 374], "oil", "West court oil lantern"],
+    ["crossing", "streets", [709, 292], "gas", "Blue gas fitting"],
+    ["east-court", "streets", [798, 293], "gas-flicker", "Unsteady blue gas fitting"],
+    ["canal-bridge", "streets", [546, 807], "torch", "Bridge west torch"],
+    ["canal-bridge-east", "streets", [619, 807], "torch", "Bridge east torch"],
+    ["riverside-blue", "streets", [840, 738], "gas", "Riverside blue gas fitting"],
+    ["west-lane", "streets", [164, 549], "oil", "West lane lantern"],
+    ["west-entry", "streets", [14, 578], "torch", "West lane entry torch"],
+    ["east-entry", "streets", [991, 515], "torch", "East lane entry torch"],
+    ["north-lane", "streets", [594, 240], "oil", "North lane lantern"],
+    ["north-lane-west-wall", "streets", [522, 355], "oil", "North lane west wall lantern"],
+    ["north-lane-east-wall", "streets", [664, 426], "oil", "North lane east wall lantern"],
+    ["quayside-gas", "streets", [368, 742], "gas", "Blue quayside gas fitting"],
+    ["walkway-west", "rooftops", [537, 239], "oil", "Catwalk west lantern"],
+    ["walkway-east", "rooftops", [581, 239], "oil", "Catwalk east lantern"],
+    ["walkway-south", "rooftops", [704, 309], "oil", "South catwalk lantern"],
+    ["sewer-junction", "undercity", [482, 485], "oil-underground", "Junction west lantern"],
+    ["sewer-west", "undercity", [106, 587], "oil-underground", "West tunnel lamp"],
+    ["sewer-north", "undercity", [548, 59], "oil-underground", "North tunnel lamp"],
+    ["reservoir", "undercity", [930, 550], "oil-underground", "East tunnel lamp"],
+    ["sewer-south", "undercity", [581, 702], "oil-underground", "South tunnel lamp"],
+    ["sewer-loop", "undercity", [404, 241], "oil-underground", "Loop turn lantern"],
+    ["sewer-crossing-east", "undercity", [676, 486], "oil-underground", "Junction east lantern"],
+    ["sewer-loop-west", "undercity", [205, 393], "oil-underground", "Loop west lantern"],
+    ["sewer-junction-north", "undercity", [548, 366], "oil-underground", "Junction north lantern"],
+    ["sewer-junction-west", "undercity", [305, 528], "oil-underground", "West bend lantern"],
+    ["sewer-branch-north", "undercity", [567, 207], "oil-underground", "North branch lantern"],
+    ["sewer-branch-south", "undercity", [598, 868], "oil-underground", "South branch lantern"]
   ]
 }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { sceneLights, sceneNavigation } from "./scene-details.mjs";
 
 export const MODULE = "greyhawk-shadows";
 export const SOURCE_ROOT = new URL("../source-data/", import.meta.url);
@@ -12,13 +13,14 @@ export const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 export const stableId = key => createHash("sha256").update(`${MODULE}/${key}`).digest("hex").slice(0, 16);
 
 export async function loadSources() {
-  const [manifest, locations, sources, districts, frame, study, calibration, lighting] = await Promise.all([
+  const [manifest, locations, sources, districts, frame, study, calibration, lighting, legacyLighting, navigation] = await Promise.all([
     readJson(manifestUrl),
-    ...["locations", "sources", "districts", "city-frame", "citadel-study", "calibration", "scene-lighting"].map(
+    ...["locations", "sources", "districts", "city-frame", "citadel-study", "calibration",
+      "scene-lighting", "scene-lighting-v012", "scene-navigation"].map(
       name => readJson(new URL(`${name}.json`, SOURCE_ROOT))
     )
   ]);
-  return { manifest, locations, sources, districts, frame, study, calibration, lighting };
+  return { manifest, locations, sources, districts, frame, study, calibration, lighting, legacyLighting, navigation };
 }
 
 const html = value => String(value).replace(/[&<>"']/g, char => ({
@@ -75,31 +77,17 @@ function guide(locations, world) {
   ]);
 }
 
-const lightPresets = {
-  blue: { color: "#82beff", alpha: 0.25, bright: 30, dim: 80, darkness: { min: 0.45, max: 1 } },
-  torch: { color: "#ff9d42", alpha: 0.32, bright: 25, dim: 65, darkness: { min: 0.55, max: 1 },
-    animation: { type: "torch", speed: 2, intensity: 2 } },
-  oil: { color: "#f5c079", alpha: 0.22, bright: 20, dim: 55, darkness: { min: 0.5, max: 1 } },
-  "oil-underground": { color: "#f5c079", alpha: 0.24, bright: 20, dim: 45 },
-  sewer: { color: "#66a7a3", alpha: 0.22, bright: 15, dim: 40 }
-};
-
-function makeScene(config, folder, size, lighting, notes = [], linkGuide = false) {
+function makeScene(config, folder, size, detail) {
   const levels = config.levels.map(({ id, image, label, bottom, top }, index) => ({
     _id: stableId(`scene/${config.id}/level/${id}`),
     name: label, sort: index * 100000, elevation: { bottom, top },
-    background: { src: `modules/${MODULE}/assets/${folder}/${image.replace(".webp", "-night.webp")}` }
+    background: { src: `modules/${MODULE}/assets/${folder}/${image.replace(".webp", "-clear-night.webp")}` }
   }));
   const levelByKey = new Map(config.levels.map(({id}, index) => [id, levels[index]]));
-  const lights = lighting.map(([id, levelKey, position, preset]) => {
-    const level = levelByKey.get(levelKey);
-    assert(level && Object.hasOwn(lightPresets, preset), `Invalid light: ${id}`);
-    assert(position.length === 2 && position.every(n => Number.isFinite(n) && n >= 0 && n < 1), id);
-    return { _id: stableId(`scene/${config.id}/light/${id}`), name: id.replaceAll("-", " "),
-      x: Math.round(position[0] * size[0]), y: Math.round(position[1] * size[1]),
-      elevation: level.elevation.bottom + 1, levels: [level._id],
-      config: structuredClone(lightPresets[preset]) };
-  });
+  const id = (kind, key) => stableId(`scene/${config.id}/${kind}/${key}`);
+  const lights = sceneLights(id, levelByKey, size, detail.lighting[config.id]);
+  const legacyLights = sceneLights(id, levelByKey, size, detail.legacyLighting[config.id], true);
+  const { walls, regions, notes: routeNotes } = sceneNavigation(id, levelByKey, size, detail.navigation[config.id]);
   return {
     _id: stableId(`scene/${config.id}`),
     name: config.name, width: size[0], height: size[1], padding: 0,
@@ -107,9 +95,9 @@ function makeScene(config, folder, size, lighting, notes = [], linkGuide = false
     environment: { darknessLevel: 0.68, globalLight: { enabled: false } },
     grid: { type: 1, size: config.pixelSize, distance: config.gridFeet, units: "ft", alpha: 0.12 },
     levels, initialLevel: levels[config.levels.findIndex(level => level.id === "streets")]._id,
-    notes, lights,
-    ...(linkGuide && { journal: stableId("journal/cartography") }),
-    flags: { [MODULE]: { purpose: config.purpose, sourceKey: config.id, sceneRevision: 2 } }
+    notes: routeNotes, lights, walls, regions,
+    flags: { [MODULE]: { purpose: config.purpose, sourceKey: config.id, sceneRevision: 3 } },
+    legacyLights
   };
 }
 
@@ -179,16 +167,16 @@ function studyNotes(locations, frame, config, size) {
 
 export function assemble(data) {
   validateSources(data);
-  const { locations, sources, frame, study, calibration, lighting } = data;
+  const { locations, sources, frame, study, calibration } = data;
   const factor = study.pixelSize / study.gridFeet * frame.scaleEvidence.feetPerKeyWorkingPixel;
   const [x1, y1, x2, y2] = study.keyedCrop;
   const studySize = [x2 - x1, y2 - y1].map(v => Math.round(v * factor));
   const calibrationSize = calibration.sizeFeet.map(v => Math.round(v * calibration.pixelSize / calibration.gridFeet));
   const entries = locations.map(location => locationJournal(location, sources));
   const notes = studyNotes(locations, frame, study, studySize);
-  const control = makeScene(calibration, "calibration", calibrationSize, lighting[calibration.id]);
-  const packedStudy = makeScene(study, "citadel", studySize, lighting[study.id]);
-  const linkedStudy = makeScene(study, "citadel", studySize, lighting[study.id], notes, true);
+  const { legacyLights: controlLegacy, ...control } = makeScene(calibration, "calibration", calibrationSize, data);
+  const { legacyLights: studyLegacy, ...packedStudy } = makeScene(study, "citadel", studySize, data);
+  const linkedStudy = { ...packedStudy, journal: stableId("journal/cartography"), notes: [...notes, ...packedStudy.notes] };
   const adventure = {
     _id: stableId("adventure/cartographic-foundation"),
     name: "Cartographic Foundation",
@@ -198,5 +186,6 @@ export function assemble(data) {
     flags: { [MODULE]: { release: "0.1" } }
   };
   return { adventures: [adventure], scenes: [packedStudy, control],
-    journals: [guide(locations, false), ...entries] };
+    journals: [guide(locations, false), ...entries],
+    legacyLights: { [packedStudy._id]: studyLegacy, [control._id]: controlLegacy } };
 }

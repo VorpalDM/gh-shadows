@@ -22,7 +22,9 @@ await mkdir(path.join(staged, "scripts"), { recursive: true });
 await cp(path.join(source, "scripts", "scene-repair.mjs"), path.join(staged, "scripts", "scene-repair.mjs"));
 await writeJson(path.join(staged, "scripts", "scene-repair.json"), content.scenes.map(scene => ({
   _id: scene._id, name: scene.name, levels: scene.levels, initialLevel: scene.initialLevel,
-  lights: scene.lights, flags: scene.flags, tokenVision: scene.tokenVision, environment: scene.environment
+  lights: scene.lights, legacyLights: content.legacyLights[scene._id], walls: scene.walls,
+  regions: scene.regions, notes: scene.notes, flags: scene.flags, tokenVision: scene.tokenVision,
+  environment: scene.environment
 })));
 
 const textureFiles = new Set();
@@ -30,7 +32,7 @@ for (const scene of content.scenes) {
   for (const level of scene.levels) textureFiles.add(level.background.src);
 }
 for (const src of textureFiles) {
-  assert.match(src, /^modules\/greyhawk-shadows\/assets\/(citadel|calibration)\/[a-z]+-night\.webp$/);
+  assert.match(src, /^modules\/greyhawk-shadows\/assets\/(citadel|calibration)\/[a-z]+(?:-clear)?-night\.webp$/);
   const local = src.split("/").slice(2);
   const target = path.join(staged, ...local);
   await mkdir(path.dirname(target), { recursive: true });
@@ -47,17 +49,25 @@ function snapshot(docs) {
     grid: doc.grid, initialLevel: doc.initialLevel, width: doc.width, height: doc.height,
     tokenVision: doc.tokenVision, environment: doc.environment,
     lights: doc.lights?.map(light => [light._id, light.x, light.y, light.elevation, light.levels, light.config]),
-    notes: doc.notes?.map(note => [note._id, note.entryId, note.pageId, note.x, note.y, note.elevation])
+    walls: doc.walls?.map(wall => [wall._id, wall.c, wall.levels, wall.sight, wall.move, wall.light, wall.sound]),
+    regions: doc.regions?.map(region => [region._id, region.levels, region.shapes, region.behaviors?.map(behavior =>
+      [behavior._id, behavior.type, behavior.system])]),
+    notes: doc.notes?.map(note => [note._id, note.entryId, note.pageId, note.x, note.y, note.elevation, note.levels])
   })).sort((a, b) => a.id.localeCompare(b.id));
 }
 
 function cliSource(document, collectionName) {
   const result = structuredClone(document);
   result._key = `!${collectionName}!${document._id}`;
-  const embeddedCollections = { scenes: ["levels", "notes", "lights"], journal: ["pages"] };
+  const embeddedCollections = { scenes: ["levels", "notes", "lights", "walls", "regions"], journal: ["pages"] };
   for (const name of embeddedCollections[collectionName] ?? []) {
     for (const child of result[name] ?? []) {
       child._key = `!${collectionName}.${name}!${document._id}.${child._id}`;
+      if (name === "regions") {
+        for (const behavior of child.behaviors ?? []) {
+          behavior._key = `!scenes.regions.behaviors!${document._id}.${child._id}.${behavior._id}`;
+        }
+      }
     }
   }
   return result;
@@ -83,7 +93,7 @@ for (const pack of data.manifest.packs) {
     `!${collection[pack.type]}!${doc._id}`).sort(), `${pack.name} document types and keys`);
   console.log(`${pack.name}: ${documents.length} documents compiled and verified`);
 }
-const notes = content.adventures[0].scenes[0].notes.length;
+const notes = content.adventures[0].scenes.flatMap(scene => scene.notes).length;
 await writeJson(path.join(root, "build", "latest-module.json"), {
   module: path.relative(root, staged).split(path.sep).join("/"),
   journals: content.journals.length, scenes: content.scenes.length, adventures: 1, notes
