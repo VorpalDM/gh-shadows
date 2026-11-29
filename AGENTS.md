@@ -8,4 +8,6 @@ For tactical maps at five feet per square, generally place wall and door endpoin
 
 Dungeon Alchemist is the map authoring workflow going forward. Preserve released scenes and focus new work on campaign content, source notes, and imports of supplied maps.
 
+Encounter maps at five feet per square are out of scope until requested again.
+
 Give new NPCs a public first impression and a separate GM account of attitude, affiliations, and relevant secrets. Give new locations shareable first impressions and separate GM source notes. Point to the original boxed-set page using the GM’s local PDF.

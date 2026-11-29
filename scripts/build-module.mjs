@@ -21,7 +21,7 @@ await mkdir(staged, { recursive: true });
 await cp(path.join(source, "module.json"), path.join(staged, "module.json"));
 await cp(path.join(root, "ATTRIBUTION.md"), path.join(staged, "ATTRIBUTION.md"));
 for (const asset of [...data.manifest.esmodules, ...data.manifest.styles,
-  "templates/factions.hbs", "templates/faction-rows.hbs", "templates/renown.hbs"]) {
+  "templates/faction-rows.hbs", "templates/renown.hbs"]) {
   const dest = path.join(staged, asset);
   await mkdir(path.dirname(dest), { recursive: true });
   await cp(path.join(source, asset), dest);
@@ -36,6 +36,10 @@ await writeJson(path.join(staged, "scripts", "journal-folders.json"), {
   folders: content.journalFolders,
   placement: content.journals.map(({ _id, folder }) => [_id, folder])
 });
+await writeJson(path.join(staged, "scripts", "faction-cards.json"), Object.fromEntries(content.factions.map(card => [
+  card.flags[MODULE].factionKey, { img: card.img, description: card.system.description.value,
+    uuid: `Compendium.${MODULE}.factions.Item.${card._id}` }
+])));
 
 const textureFiles = new Set();
 for (const scene of content.scenes) {
@@ -47,7 +51,8 @@ for (const src of textureFiles) {
 const extraTextures = [
   ...content.backgrounds.map(item => [item.img, [256,256]]),
   ...content.factions.map(item => [item.img, [256,256]]),
-  ...content.actors.flatMap(actor => [[actor.img, [512,512]], [actor.prototypeToken.texture.src, [256,256]]]),
+  ...content.actors.filter(actor => actor.img.startsWith(`modules/${MODULE}/`))
+    .flatMap(actor => [[actor.img, [512,512]], [actor.prototypeToken.texture.src, [256,256]]]),
   ...content.journals.flatMap(entry => entry.pages.filter(page => page.type === "image").map(page => [page.src, [1800,1200]])),
   ...["basement", "estate", "upper"].map(name => [`modules/${MODULE}/assets/vale/${name}-night.webp`, [3000,2000]])
 ];
@@ -104,7 +109,8 @@ function cliSource(document, collectionName) {
 for (const pack of data.manifest.packs) {
   assert.match(pack.path, /^packs\/[a-z]+$/);
   const documents = content[pack.name];
-  const folders = (pack.name === "journals" ? content.journalFolders : pack.name === "actors" ? content.actorFolders : []);
+  const folders = { journals: content.journalFolders, actors: content.actorFolders,
+    encounters: content.encounterFolders, tools: content.toolFolders }[pack.name] ?? [];
   assert(documents.length > 0, `Empty source pack: ${pack.name}`);
   const input = path.join(work, "documents", pack.name);
   const output = path.join(staged, pack.path);

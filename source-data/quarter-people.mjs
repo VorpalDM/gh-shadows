@@ -1,0 +1,58 @@
+import { campaignBiographies } from "./people-biographies.mjs";
+
+const catalog = new Map(campaignBiographies.map(([name, player, gm]) => [name, [player, gm]]));
+const existing = [
+  ["Gratius Saghast","clerkburg","archmage",167],["Miklos Dare","clerkburg","commoner",168],
+  ["Reichart Petrides","high-quarter","noble",158],["Lord Henway","high-quarter","noble",158],
+  ["Aaron Strachan","high-quarter","noble",159],["Ralston Tour","high-quarter","warrior-veteran",159],
+  ["Lord Silverfox","high-quarter","noble",159],["Fioranna Aielestriel","high-quarter","noble",160],
+  ["Jallarzi Sallavarian","high-quarter","archmage",161],["Glodreddi Bakkanin","high-quarter","spy",15],
+  ["Org Nenshen","thieves-quarter","spy",161],["Darek Halfplow","thieves-quarter","warrior-veteran",193],
+  ["Agarat Esiassen","thieves-quarter","archmage",193],["Heironymous Spune","foreign-quarter","spy",0],
+  ["Eritai Kaan-Ipzirel","garden-quarter","noble",163],["Sir Garvin Ambus","garden-quarter","guard-captain",17],
+  ["Nerof Gasgal","palace","noble",160],["Sental Nurev","citadel","guard-captain",11],
+  ["Derider Fanshen","citadel","guard-captain",12]
+];
+
+export const cityPeople018 = [
+  ...existing.map(([name, quarter, profile, page]) => [name, quarter, profile, page, ...catalog.get(name)]),
+  ["Lord Wheatsmill","clerkburg","noble",168,"A prosperous mill owner of an old family. Staff are easier to find at the mill than the lord himself.","Keeps his residence in the High Quarter and leaves operation to workers. Staff can answer practical questions about the mill. He has the final word on disputes over ownership."],
+  ["Kieren Jalucian","clerkburg","archmage",18,"A tall, neatly dressed wizard who appears younger than many expect of the master of the Guild of Wizardry.","Oversees the guild and is connected to the University of Magical Arts. Occasional visits incognito are a private matter. A legitimate student introduction is the clearest way to ask him about training."],
+  ["Horst Manual","clerkburg","guard",172,"A loud young man often seen with other toughs around Gnarlyhouse.","He leads the Gnarlys. The group is more comfortable brawling than meeting armed opponents. Individual members can be approached outside the group without assuming they all share his loyalties."],
+  ["Eric Goodfellow","garden-quarter","commoner",163,"A practiced innkeeper who welcomes people accustomed to ordering unusual drinks.","Proprietor of the Nymph and Satyr. Treat him as a credible witness to the establishment’s ordinary business. His staff can separate an unfamiliar request from routine deliveries."],
+  ["Alphonse Ordealle","garden-quarter","commoner",164,"A formal headwaiter with an eye for who is expected at dinner.","Runs the floor at the Star of Celene. Booking etiquette and existing patronage shape his attitude. A genuine recommendation is more useful than vague claims of importance."],
+  ["Turin Deathstalker","thieves-quarter","spy",184,"The well-connected owner of a servant agency. Wealthier clients know the business by its references.","Guildmaster of the Assassins. The servant agency is genuine business and sometimes supplies cover. He values its ordinary reputation and shields the guild’s use of it."],
+  ["Axel Tharnhew","thieves-quarter","commoner",185,"A working proprietor who knows which regulars prefer to keep to themselves.","Use his establishment as a public first contact. He can tell whether a guest is familiar, but will ask what the party wants before discussing private business."],
+  ["Glenda Silvertoe","thieves-quarter","commoner",185,"A practiced hostess who is at ease among noisy company.","Consult the source for the establishment and regulars. She will separate a sincere request from a patron trying to turn the room against someone."],
+  ["Devin Halfhock","thieves-quarter","commoner",187,"A pawnbroker who looks closely at an object before discussing coin.","Starts Indifferent. Will trade public valuation information and defends the shop’s legitimate reputation. A contested pawn ticket needs testimony or evidence."],
+  ["Old Mother Grubb","thieves-quarter","commoner",186,"A long-established older resident whose name often turns up in neighborhood talk.","A rooted local contact. Treat visitors’ behavior toward her household as more important than formal faction rank."],
+  ["Gundri Garraldson","slum-quarter","spy",189,"A practiced locksmith with close attention to the marks left by work.","The locksmith’s premises connect to deeper guild interests. Keep those connections GM-only until the party earns proof or a genuine introduction."],
+  ["Fedroot","slum-quarter","commoner",190,"The knife seller at the Daggerarium evaluates work with a professional eye.","Protects their work and its reputation. A claim about a blade’s quality can become a dispute over a seller or prior owner."],
+  ["Olaf Al-Azul","foreign-quarter","commoner",177,"A memorable proprietor who has seen enough passing travelers to recognize a newcomer.","Keeps ordinary patrons and the establishment safe. Match the source establishment to the situation before offering a private introduction."],
+  ["Felipe Namarhz","foreign-quarter","commoner",178,"An innkeeper familiar with travelers and proud of the establishment he has built.","Public trade matters more to him than a stranger’s claim to standing. Use the inn’s original account for staff and competing establishments."],
+  ["Dwaven May","river-quarter","commoner",181,"A longstanding resident whose name regulars recognize even when visitors do not.","A useful witness to longstanding habits and the limits of local hospitality. Let a regular make a proper introduction before asking for sensitive names."],
+  ["Brack Snagtooth","river-quarter","commoner",182,"A dwarven proprietor who is plainly accustomed to running a busy establishment.","Sets great store by control of his own rooms. He left Greysmere after a slight. Treat questions about his earlier life as a matter of trust."],
+  ["Jandizuur","river-quarter","noble",183,"The senior priestess at the temple of Trithereon has a direct manner and is known to local petitioners.","Use the temple’s obligations and the boxed-set account for her response to a complaint. She is an independent religious contact, not a City Watch officer."],
+  ["Tigran Gellner","citadel","guard-captain",11,"A broad-shouldered officer with a shaven head and a sharp voice. His troops recognize his standards immediately.","Commands forces outside the city rather than routine ward patrols. Loyal to Greyhawk, reveres Pholtus, and values readiness and order."],
+  ["Magda Kest","south-quarter","commoner",0,"A weighhouse clerk who keeps spare ink and a dry blotter wrapped together.","Campaign original. Loyal to the shift workers. Can compare a contractor’s genuine seal and a duplicate docket. Worried an accusation will cost someone a week’s work."],
+  ["Iris Pennet","university","commoner",0,"A lecturer with chalk-stained cuffs and a direct way of asking students for proof.","Campaign original. University of the Flanaess faculty. Her students copied two versions of the same civic ledger. She will protect a student’s name from public gossip."],
+  ["Perrin Voss","north-end","commoner",0,"A porter who walks the gate steps slowly and counts every load without looking down.","Campaign original. Known to the gate crews. Has seen unusual boxes arrive during the patrol handoff. Shares ordinary shift information with someone who helps their crew."],
+  ["Tessa Moor","docks","commoner",0,"A dock foreperson with a plain coat, a dry tally board and little patience for a blocked landing.","Campaign original. Protects the wharf hands. Holds the last duplicate manifest of a disputed load and wants a neutral witness before lending it."],
+  ["Hadrin Sill","south-end","commoner",0,"A carter with a patched cap who carries spare wooden wedges for other drivers.","Campaign original. Wants an honest account of which wagon lost its shipment. Can vouch for a lawful delivery if asked about facts instead of rumors."]
+];
+
+// Original Greyhawk counterparts to recurring stealth-fiction roles. Each has an independent history.
+export const contacts018 = [
+  ["Merrit Ashbolt","commoner","A stocky cabinetmaker in a patched coat, known for taking apparently impossible retrieval work.","Fixer and former lock case maker. Friendly to crews that get their people home. The watch clerk who framed him still uses one of his original job ledgers."],
+  ["Caro Pennyglass","spy","A pale broker with neatly repaired gloves and a reputation for refusing goods she cannot move.","Discreet fence. Indifferent to new sellers, loyal to a line of honest craft buyers. Her late partner kept a ledger of deals she refused rather than deals she accepted."],
+  ["Jessa Rook","spy","A quick-moving rooftop courier in a slate scarf. Apprentices argue about which roofs she has actually crossed.","Rival burglar. Friendly rivalry if the crew shares a credit, hostile when cut out. Carries an old promise to return a locket before leaving the city."],
+  ["Brindle Vetch","commoner","An older clock repairer whose fingers twitch in time with a mechanism while he thinks.","Mechanism specialist. Former civic fitter. Will identify parts but expects a client to name what will be damaged by the repair. Has an unsigned statement about a fraudulent lamp inspection."],
+  ["Tavin Mar","commoner","A soft-spoken former choir singer who can trade between common and courtly company without raising their voice.","Cover and introductions. Works for independent performers. Will arrange a genuine invitation if the crew settles a stagehand’s overdue wages."],
+  ["Neve Reed","guard","A river guide with a reedy voice and a walking stick worn smooth at the grip.","Canal guide. Friendly to workers who respect water levels. Keeps the location of a refuge private after a past flood drowned a client."],
+  ["Sable Marris","spy","A former courier with a distinctive silver thumb ring. People say she always took a receipt, even from a friend.","Deceased. Her receipt book survives and names an unpaid favor owed by a legitimate merchant. Use the profile in a flashback or when the crew consults witnesses."],
+  ["Orren Valegrain","commoner","A soft-footed appraiser in a coat sewn with deep internal pockets. Their questions are usually about origin and custody.","Art fence and provenance broker. Starts Indifferent. Won’t sell stolen community objects. The missing provenance record in a noble sale concerns their own employer."],
+  ["Lenna Crowstep","warrior-veteran","A night porter with a measured stride who favors an unadorned staff.","Extraction specialist. Friendly to crews who leave witnesses unharmed. Knows which escorts would take someone to safety without asking for an immediate account."],
+  ["Dorrin Slate","guard","A very tall lamp carrier with an unassuming manner and several coats of different trades.","Disguise contact. Keeps costumes for stage work. Someone has ordered uniforms using the reference of a performer who has been out of town for months."],
+  ["Iona Thread","spy","A quiet tailor who remembers how people prefer their clothes to fit.","Former rival, now an information broker. Will warn the crew before passing on information that could put them at risk. Keeps an unfinished apology addressed to someone in the Watch."],
+  ["Wren Coldwick","spy","A watchful smuggler remembered for carrying a small flute whose tune changed with the river traffic.","Presumed dead. A living former associate has a set of departure notes that could prove otherwise. Use the rumor as a lead until the campaign establishes the truth."]
+];

@@ -4,6 +4,13 @@
   {{/if}}
   <div class="greyhawk-factions">
     <h3>Faction attitudes</h3>
+    {{#if (and factionEditor factionParty)}}
+      <p>Drop a Greyhawk faction card onto this sheet. Each dropdown moves all current PCs one step.</p>
+      <div class="greyhawk-factions-create">
+        <input type="text" aria-label="New faction name" placeholder="New faction name" data-greyhawk-name required maxlength="80">
+        <button type="button" data-greyhawk-create>Create card</button>
+      </div>
+    {{/if}}
     {{> "modules/greyhawk-shadows/templates/faction-rows.hbs"}}
   </div>
 </section>

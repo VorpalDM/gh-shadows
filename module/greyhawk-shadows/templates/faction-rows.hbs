@@ -1,24 +1,21 @@
+<div class="greyhawk-faction-list">
   {{#each factions as |faction|}}
-    <fieldset>
-      <legend>{{faction.name}}</legend>
-      {{#if @root.factionParty}}
-        <p><strong>Resultant</strong> {{faction.label}}{{#if faction.count}} ({{faction.average}}){{/if}}</p>
-      {{/if}}
-      {{#each faction.members as |member|}}
-        <label class="greyhawk-factions-row">
-          <span>{{member.name}}</span>
-          {{#if @root.factionEditor}}
-            <select aria-label="{{member.name}}’s standing with {{faction.name}}" data-faction="{{faction.key}}" data-actor="{{member.actor}}">
-              <option value="-1" {{#if (eq member.score -1)}}selected{{/if}}>Hostile (−1)</option>
-              <option value="0" {{#if (eq member.score 0)}}selected{{/if}}>Indifferent (0)</option>
-              <option value="1" {{#if (eq member.score 1)}}selected{{/if}}>Friendly (+1)</option>
-            </select>
-          {{else}}
-            <span>{{member.label}}</span>
-          {{/if}}
-        </label>
+    <div class="greyhawk-faction-row">
+      <button type="button" class="unbutton greyhawk-faction-icon" data-faction-details="{{faction.key}}" aria-label="{{faction.name}} details">
+        <img src="{{faction.img}}" alt="">
+      </button>
+      <button type="button" class="unbutton greyhawk-faction-name" data-faction-details="{{faction.key}}">
+        {{faction.name}}{{#if @root.factionParty}}{{#if faction.count}} <small>({{faction.average}})</small>{{/if}}{{/if}}
+      </button>
+      {{#if (and @root.factionEditor faction.editable)}}
+        <select aria-label="{{faction.name}} attitude" data-faction="{{faction.key}}">
+          <option value="-1" {{#if (eq faction.score -1)}}selected{{/if}}>Hostile (−1)</option>
+          <option value="0" {{#if (eq faction.score 0)}}selected{{/if}}>Indifferent (0)</option>
+          <option value="1" {{#if (eq faction.score 1)}}selected{{/if}}>Friendly (+1)</option>
+        </select>
       {{else}}
-        <p>Add character actors to this Party to track their standing.</p>
-      {{/each}}
-    </fieldset>
+        <span>{{faction.label}}</span>
+      {{/if}}
+    </div>
   {{/each}}
+</div>

@@ -52,7 +52,7 @@ export function validateReleaseManifest(manifest) {
   assert.equal(packs.length, 8);
   for (const pack of packs) {
     assert.equal(pack.path, `packs/${pack.name}`);
-    assert.equal(pack.ownership.PLAYER, pack.name === "backgrounds" ? "OBSERVER" : "NONE");
+    assert.equal(pack.ownership.PLAYER, ["backgrounds", "tools"].includes(pack.name) ? "OBSERVER" : "NONE");
     if (pack.type === "Adventure") assert.equal(pack.system, system.id);
   }
   assert.equal(manifest.url, REPOSITORY);

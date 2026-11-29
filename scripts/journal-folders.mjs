@@ -26,6 +26,7 @@ export function journalOrganization(stableId, locations) {
     folder("city", "Greyhawk City"),
     ...Object.entries(quarters).map(([key, name]) => folder(key, name, "city")),
     folder("city-handouts", "Player Descriptions", "city"),
+    folder("contacts", "Contacts", "city"),
     folder("adventures", "GC: Adventures"),
     folder("misfortune", "01 · A Gentleman’s Misfortune", "adventures"),
     folder("misfortune-gm", "GM Notes", "misfortune"),
@@ -44,7 +45,9 @@ export function journalOrganization(stableId, locations) {
       "location/citadel-cellar": "citadel"
     };
     const quarter = key.startsWith("handout/vale/") ? "misfortune-handouts"
-      : key.startsWith("handout/") ? "city-handouts" : explicit[key] ?? locationsByKey.get(key)?.quarter ?? "citywide";
+      : key.startsWith("handout/") ? "city-handouts"
+      : key === "journal/quarter/contacts" ? "contacts"
+      : journal.flags["greyhawk-shadows"].quarter ?? explicit[key] ?? locationsByKey.get(key)?.quarter ?? "citywide";
     if (!folders.some(folder => folder._id === id(quarter))) throw new Error(`Missing folder for ${key}: ${quarter}`);
     return { ...journal, folder: id(quarter) };
   };

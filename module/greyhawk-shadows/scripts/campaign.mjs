@@ -1,5 +1,4 @@
 const MODULE = "greyhawk-shadows";
-const PARTY_TAB = "greyhawkFactions";
 const RENOWN_TAB = "renown";
 const FACTION_ROWS = `modules/${MODULE}/templates/faction-rows.hbs`;
 const CITY_WATCH = "city-watch";
@@ -24,7 +23,7 @@ function townBackground(actor) {
 const trackedBy = actor => actor.getFlag(MODULE, "factions") ?? {};
 const membersOf = party => [...new Map(party.system.playerCharacters.map(actor => [actor.id, actor])).values()];
 const isActiveGM = () => game.user.isGM && (!game.users?.activeGM || game.users.activeGM.id === game.user.id);
-const tabOf = sheet => sheet.actor.type === "group" ? PARTY_TAB : RENOWN_TAB;
+let publicCards = {};
 
 export function factionRows(actor, worldActors = []) {
   const isParty = actor.type === "group";
@@ -44,6 +43,7 @@ export function factionRows(actor, worldActors = []) {
     }
   }
   return [...active.entries()].map(([key, name]) => {
+    const card = [...parties, ...pcs].map(owner => trackedBy(owner)[key]?.card).find(Boolean) ?? publicCards[key];
     const members = pcs.map(actor => {
       const inherited = backgrounds.get(actor.id)?.standings?.[key];
       const personal = trackedBy(actor)[key];
@@ -55,7 +55,8 @@ export function factionRows(actor, worldActors = []) {
       return { actor: actor.id, name: actor.name, score, label: STANDINGS[score] };
     });
     const collective = resultant(members.map(member => member.score));
-    return { key, name, members, label: collective.label,
+    return { key, name, card, img: card?.img ?? "icons/svg/shield.svg", members, label: collective.label,
+      score: Math.sign(collective.average), editable: members.length > 0,
       average: collective.average?.toFixed(2), count: members.length };
   });
 }
@@ -71,6 +72,7 @@ async function syncPartyFactions(party) {
       const field = `flags.${MODULE}.factions.${key}`;
       if (!current?.name) update[`${field}.name`] = row.name;
       if (!current?.enrolled) update[`${field}.enrolled`] = true;
+      if (row.card && !current?.card) update[`${field}.card`] = row.card;
       const legacy = row.standings?.[pc.id];
       if (current?.previousStanding === undefined && [-1, 0, 1].includes(legacy)) {
         update[`${field}.previousStanding`] = legacy;
@@ -85,9 +87,54 @@ export async function addPartyFaction(party, item) {
   if (party.type !== "group" || !party.isOwner || !game.user.isGM) return false;
   const key = item?.getFlag(MODULE, "factionKey");
   if (item?.documentName !== "Item" || !validFactionKey(key)) return false;
-  if (!trackedBy(party)[key]?.name) await party.update({ [`flags.${MODULE}.factions.${key}.name`]: item.name });
+  if (!trackedBy(party)[key]?.card) {
+    const field = `flags.${MODULE}.factions.${key}`;
+    await party.update({
+      [`${field}.name`]: item.name,
+      [`${field}.card`]: { uuid: item.uuid ?? "", img: item.img ?? "icons/svg/shield.svg",
+        description: item.system?.description?.value ?? "" }
+    });
+  }
   await syncPartyFactions(party);
   return true;
+}
+
+export async function setFactionAttitude(actor, key, desired, worldActors = []) {
+  if (!game.user.isGM || !actor.isOwner || !validFactionKey(key) || ![-1, 0, 1].includes(desired)) return false;
+  const row = factionRows(actor, worldActors).find(row => row.key === key);
+  if (!row?.editable) return false;
+  const field = `flags.${MODULE}.factions.${key}`;
+  if (actor.type === "character") {
+    await actor.update({ [`${field}.name`]: row.name, [`${field}.standing`]: desired });
+    return true;
+  }
+  const direction = Math.sign(desired - row.score);
+  if (!direction) return false;
+  const ownedIds = new Set(membersOf(actor).filter(pc => pc.isOwner).map(pc => pc.id));
+  const updates = row.members.filter(member => ownedIds.has(member.actor)).flatMap(({ actor, score }) => {
+    const standing = Math.max(-1, Math.min(1, score + direction));
+    return standing === score ? [] : [{ _id: actor, [`${field}.name`]: row.name, [`${field}.standing`]: standing }];
+  });
+  if (updates.length) await Actor.updateDocuments(updates);
+  return Boolean(updates.length);
+}
+
+async function showFaction(row) {
+  if (!row) return;
+  if (game.user.isGM && row.card?.uuid) {
+    const item = await fromUuid(row.card.uuid);
+    if (item?.sheet) return item.sheet.render(true);
+  }
+  const container = document.createElement("section");
+  const { TextEditor } = foundry.applications.ux;
+  container.innerHTML = await TextEditor.enrichHTML(row.card?.description ?? "<p>This faction has no shared description.</p>",
+    { secrets: false, documents: false, links: false });
+  await foundry.applications.api.DialogV2.wait({
+    window: { title: row.name },
+    content: container,
+    buttons: [{ action: "close", label: "Close", default: true }],
+    rejectClose: false
+  });
 }
 
 function runFactionUpdate(operation) {
@@ -120,29 +167,35 @@ function bindPartyDrop(sheet, html) {
     event.preventDefault();
     event.stopImmediatePropagation();
     return runFactionUpdate((async () => {
-      if (await addPartyFaction(sheet.actor, await fromUuid(data.uuid))) sheet.changeTab(PARTY_TAB, "primary");
+      if (await addPartyFaction(sheet.actor, await fromUuid(data.uuid))) sheet.changeTab(RENOWN_TAB, "primary");
     })());
   }, { capture: true });
 }
 
 function bindFactionTab(sheet, html) {
-  const pane = html.querySelector(`[data-tab="${tabOf(sheet)}"][data-group="primary"]`);
+  const pane = html.querySelector(`[data-tab="${RENOWN_TAB}"][data-group="primary"]`);
   if (pane) openFactionSheets.add(sheet);
-  if (!game.user.isGM || !sheet.actor.isOwner) return;
-  if (sheet.actor.type === "group") bindPartyDrop(sheet, html);
+  const dm = game.user.isGM && sheet.actor.isOwner;
+  if (dm && sheet.actor.type === "group") bindPartyDrop(sheet, html);
   if (!pane || pane.dataset.greyhawkBound) return;
   pane.dataset.greyhawkBound = "true";
-
-  pane.addEventListener("change", event => {
+  pane.addEventListener("click", event => {
+    const key = event.target.closest?.("[data-faction-details]")?.dataset.factionDetails;
+    if (!key) return;
+    runFactionUpdate(showFaction(factionRows(sheet.actor, game.actors).find(row => row.key === key)));
+  });
+  if (!dm) return;
+  pane.addEventListener("change", async event => {
     const input = event.target;
-    const { faction, actor } = input.dataset;
+    const { faction } = input.dataset;
     if (!validFactionKey(faction) || !Object.hasOwn(STANDINGS, input.value)) return;
-    const sheetActor = sheet.actor;
-    const character = (sheetActor.type === "group" ? membersOf(sheetActor) : [sheetActor]).find(pc => pc.id === actor);
-    const row = factionRows(sheetActor, game.actors).find(entry => entry.key === faction);
-    if (!row || !character?.isOwner) return;
-    const field = `flags.${MODULE}.factions.${faction}`;
-    runFactionUpdate(character.update({ [`${field}.name`]: row.name, [`${field}.standing`]: Number(input.value) }));
+    input.disabled = true;
+    try {
+      await runFactionUpdate(setFactionAttitude(sheet.actor, faction, Number(input.value), game.actors));
+    } finally {
+      input.disabled = false;
+      if (sheet.rendered) sheet.render({ parts: [RENOWN_TAB] });
+    }
   });
   pane.querySelector("[data-greyhawk-create]")?.addEventListener("click", () => {
     const input = pane.querySelector("[data-greyhawk-name]");
@@ -195,48 +248,46 @@ async function organizeUnfiledJournals() {
 
 if (typeof Hooks !== "undefined") {
   Hooks.once("ready", () => {
+    fetch(new URL("./faction-cards.json", import.meta.url)).then(response => {
+      if (!response.ok) throw new Error(`Faction cards returned HTTP ${response.status}`);
+      return response.json();
+    }).then(cards => {
+      publicCards = cards;
+      for (const sheet of openFactionSheets) {
+        if (sheet.rendered && sheet.tabGroups?.primary === RENOWN_TAB) sheet.render({ parts: [RENOWN_TAB] });
+      }
+    }).catch(error => console.error("Greyhawk faction details", error));
     if (!isActiveGM()) return;
     organizeUnfiledJournals().catch(error => console.error("Greyhawk journal filing", error));
     runFactionUpdate(Promise.all(Array.from(game.actors).filter(actor => actor.type === "group").map(syncPartyFactions)));
   });
   Hooks.once("setup", () => {
     const sheets = game.dnd5e?.applications?.actor;
-    const Party = sheets?.GroupActorSheet;
-    if (Party && !Party.TABS.some(tab => tab.tab === PARTY_TAB)) {
-      Party.TABS = [...Party.TABS, { tab: PARTY_TAB, label: "Factions", icon: "fa-solid fa-flag" }];
-      Party.PARTS = { ...Party.PARTS, [PARTY_TAB]: {
-        container: { classes: ["tab-body"], id: "tabs" },
-        template: `modules/${MODULE}/templates/factions.hbs`,
-        templates: [FACTION_ROWS],
-        scrollable: [""]
-      } };
-    }
-    const Character = sheets?.CharacterActorSheet;
-    if (Character) {
+    for (const name of ["GroupActorSheet", "CharacterActorSheet"]) {
+      const Sheet = sheets?.[name];
+      if (!Sheet) continue;
       const condition = actor => !actor.inCompendium;
-      const renown = Character.PARTS.renown;
-      const existingTab = Character.TABS.find(tab => tab.tab === RENOWN_TAB);
-      Character.TABS = existingTab
-        ? Character.TABS.map(tab => tab === existingTab ? { ...tab, condition } : tab)
-        : [...Character.TABS, { tab: RENOWN_TAB, label: "Renown", icon: "fa-solid fa-wreath-laurel", condition }];
-      Character.PARTS = { ...Character.PARTS, renown: {
+      const renown = Sheet.PARTS.renown;
+      const existingTab = Sheet.TABS.find(tab => tab.tab === RENOWN_TAB);
+      Sheet.TABS = existingTab
+        ? Sheet.TABS.map(tab => tab === existingTab ? { ...tab, condition } : tab)
+        : [...Sheet.TABS, { tab: RENOWN_TAB, label: "Renown", icon: "fa-solid fa-wreath-laurel", condition }];
+      Sheet.PARTS = { ...Sheet.PARTS, renown: {
         container: { classes: ["tab-body"], id: "tabs" },
         scrollable: [""],
         ...renown,
         template: `modules/${MODULE}/templates/renown.hbs`,
         templates: [...(renown?.templates ?? []), FACTION_ROWS]
       } };
-    }
-    for (const name of ["GroupActorSheet", "CharacterActorSheet"]) {
       Hooks.on(`render${name}`, bindFactionTab);
       Hooks.on(`close${name}`, sheet => openFactionSheets.delete(sheet));
     }
     Hooks.on("dnd5e.prepareSheetContext", (sheet, partId, context) => {
-      if (!["group", "character"].includes(sheet.actor?.type) || partId !== tabOf(sheet)) return;
+      if (!["group", "character"].includes(sheet.actor?.type) || partId !== RENOWN_TAB) return;
       context.factions = factionRows(sheet.actor, game.actors);
       context.factionEditor = game.user.isGM && sheet.actor.isOwner;
       context.factionParty = sheet.actor.type === "group";
-      context.nativeRenown = Boolean(game.dnd5e.settings?.renownScore && sheet.actor.type === "character");
+      context.nativeRenown = Boolean(game.dnd5e.settings?.renownScore);
     });
     Hooks.on("updateActor", (actor, changes) => {
       const changedFactions = changes.flags?.[MODULE]?.factions || Object.keys(changes).some(key =>
@@ -246,12 +297,11 @@ if (typeof Hooks !== "undefined") {
       if (!changedFactions && !changedMembers) return;
       if (changedMembers && isActiveGM()) runFactionUpdate(syncPartyFactions(actor));
       for (const sheet of openFactionSheets) {
-        const tab = tabOf(sheet);
-        if (!sheet.rendered || sheet.tabGroups?.primary !== tab) continue;
+        if (!sheet.rendered || sheet.tabGroups?.primary !== RENOWN_TAB) continue;
         if (sheet.actor.id === actor.id || (sheet.actor.type === "group" && actor.type === "character"
             && membersOf(sheet.actor).some(pc => pc.id === actor.id)) || (sheet.actor.type === "character"
             && actor.type === "group" && (changedMembers || membersOf(actor).some(pc => pc.id === sheet.actor.id)))) {
-          sheet.render({ parts: [tab] });
+          sheet.render({ parts: [RENOWN_TAB] });
         }
       }
     });

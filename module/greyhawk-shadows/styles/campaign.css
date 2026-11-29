@@ -1,20 +1,34 @@
 .greyhawk-factions {
   padding: 0.75rem;
 }
-
-.greyhawk-factions fieldset {
-  margin: 0.75rem 0;
+.greyhawk-faction-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) minmax(8rem, 10rem);
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 0;
 }
 
-.greyhawk-factions-row,
+.greyhawk-faction-icon img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  display: block;
+}
+
+.greyhawk-faction-name {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.greyhawk-faction-name:hover {
+  text-decoration: underline;
+}
+
 .greyhawk-factions-create {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(8rem, 10rem);
   align-items: center;
   gap: 0.5rem;
   margin-block: 0.35rem;
-}
-
-.greyhawk-factions-row span {
-  overflow-wrap: anywhere;
 }

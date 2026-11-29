@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { people, portraitSheets, archetypeReferences } from "../source-data/artisans-people.mjs";
 import { artisanBiographies } from "../source-data/people-biographies.mjs";
+import { quarters018 } from "../source-data/quarter-expansion.mjs";
+import { cityPeople018, contacts018 } from "../source-data/quarter-people.mjs";
+import { boxedSetLinks } from "./city-journals.mjs";
 import { readFileSync } from "node:fs";
 
 const archetypes = JSON.parse(readFileSync(new URL("../source-data/srd52-archetypes.json", import.meta.url), "utf8"));
@@ -77,4 +80,27 @@ export function artisanActors(stableId, html) {
     };
   });
   return { folders, actors };
+}
+
+export function expandedActors(stableId, html) {
+  const id = key => stableId(`actor-folder/city/${key}`);
+  const folders = [
+    ...quarters018.map(({id: key, name}) => ({ _id: id(key), name, type: "Actor", sorting: "a" })),
+    { _id: id("contacts"), name: "Contacts", type: "Actor", sorting: "a" }
+  ];
+  const actors = [...cityPeople018, ...contacts018.map(([name, profile, publicBio, gm]) =>
+    [name, "contacts", profile, 0, publicBio, gm])].map(([name, quarter, profile, page, publicBio, gm]) => {
+    const key = name.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+    const base = structuredClone(archetypes[profile]);
+    base.system.identifier = key;
+    base.system.details.biography = {
+      public: `<p>${html(publicBio)}</p>`,
+      value: `<section class="secret" id="${stableId(`actor/city/${key}/secret`)}"><p><strong>GM · Attitude, affiliations and secrets</strong> ${html(gm)}</p>${boxedSetLinks([page])}</section>`
+    };
+    const img = "icons/svg/mystery-man.svg";
+    return { ...base, _id: stableId(`actor/city/${key}`), name, type: "npc", img, folder: id(quarter),
+      ownership: { default: 0 }, prototypeToken: { name, texture: { src: img }, actorLink: false, width: 1, height: 1 },
+      flags: { [MODULE]: { sourceKey: `actor/city/${key}`, quarter, pdf: page || null } } };
+  });
+  return { actors, folders };
 }

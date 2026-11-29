@@ -4,8 +4,9 @@ import { readFile } from "node:fs/promises";
 import { sceneLights, sceneNavigation } from "./scene-details.mjs";
 import { campaignDocuments } from "./campaign-documents.mjs";
 import { journalOrganization } from "./journal-folders.mjs";
-import { toolDrafts } from "./tools-review.mjs";
+import { approvedEquipment } from "./approved-equipment.mjs";
 import { boxedSetLinks, cityHandout } from "./city-journals.mjs";
+import { quarterDocuments } from "./quarter-documents.mjs";
 import { cityDescriptions } from "../source-data/city-descriptions.mjs";
 
 export const MODULE = "greyhawk-shadows";
@@ -196,15 +197,28 @@ export function assemble(data) {
     flags: { [MODULE]: { release: "0.1" } }
   };
   const campaign = campaignDocuments({ stableId, html, page, journal });
+  const expanded = quarterDocuments({ stableId, html, page, journal }, false);
+  const expandedWorld = quarterDocuments({ stableId, html, page, journal }, true);
+  const cityAdventure = {
+    _id: stableId("adventure/greyhawk-quarters"), name: "Greyhawk City · District Guide",
+    caption: "Locations, contacts and encounters",
+    description: "<p>Import the additional quarter guides, NPCs, shareable location handouts and encounter tables.</p>",
+    scenes: [], actors: expandedWorld.actors, journal: expandedWorld.journals, tables: expandedWorld.tables,
+    folders: [...expandedWorld.folders, ...expandedWorld.tableFolders]
+  };
   const { folders: journalFolders, distribute } = journalOrganization(stableId, locations);
   return { ...campaign,
-    tools: toolDrafts({ stableId, html }),
-    adventures: [adventure, ...campaign.adventures].map(entry => ({
+    ...approvedEquipment({ stableId, html }),
+    adventures: [adventure, ...campaign.adventures, cityAdventure].map(entry => ({
       ...entry, folders: [...journalFolders, ...(entry.folders ?? [])], journal: entry.journal.map(distribute)
     })),
     scenes: [packedStudy, control, ...campaign.scenes],
     journals: [guide(locations, false), ...locations.map(location => locationJournal(location, sources, false)),
-      ...cityHandouts, ...campaign.journals].map(distribute),
+      ...cityHandouts, ...campaign.journals, ...expanded.journals].map(distribute),
+    actors: [...campaign.actors, ...expanded.actors],
+    actorFolders: [...campaign.actorFolders, ...expanded.folders],
+    encounters: [...campaign.encounters, ...expanded.tables],
+    encounterFolders: expanded.tableFolders,
     journalFolders,
     legacyLights: { [packedStudy._id]: studyLegacy, [control._id]: controlLegacy } };
 }

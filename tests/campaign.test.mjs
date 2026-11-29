@@ -73,10 +73,10 @@ test("world and compendium filing preserve resident art, player handouts and GM 
   assert.match(handout.pages.find(page => page.type === "image").src, /\/scouting-map\.webp$/);
   assert.equal(handout.ownership.default, 0);
   for (const entry of data.journals) assert(folders.has(entry.folder));
-  assert.equal(data.actors.length, 24);
-  assert.equal(adventure.actors.length, data.actors.length);
-  assert.equal(new Set(data.actors.map(actor => actor.img)).size, data.actors.length);
-  for (const actor of data.actors) {
+  assert.equal(data.actors.length, 78);
+  assert.equal(adventure.actors.length, 24);
+  assert.equal(new Set(adventure.actors.map(actor => actor.img)).size, adventure.actors.length);
+  for (const actor of adventure.actors) {
     assert.equal(actor.type, "npc");
     assert.equal(folders.get(actor.folder).type, "Actor");
     assert.match(actor.img, /-portrait\.webp$/);
@@ -139,7 +139,7 @@ test("resultant uses the signed mathematical average and excludes an empty party
   assert.equal(new Set(data.factions.map(item => item.img)).size, 22);
 });
 
-test("dropping on a Party registers all members in Renown, and their edits set the Party average", async () => {
+test("both sheets use Renown, Party changes shift one step, and PC edits stay individual", async () => {
   const callbacks = {};
   const save = (event, callback) => { callbacks[event] = callback; };
   class PartySheet {
@@ -186,14 +186,14 @@ test("dropping on a Party registers all members in Renown, and their edits set t
   try {
     await import("../module/greyhawk-shadows/scripts/campaign.mjs?foundry-hooks");
     callbacks.setup();
-    assert.deepEqual(PartySheet.TABS.map(tab => tab.tab), ["members", "greyhawkFactions"]);
+    assert.deepEqual(PartySheet.TABS.map(tab => tab.tab), ["members", "renown"]);
     assert.deepEqual(CharacterSheet.TABS.map(tab => tab.tab), ["details", "renown"]);
     assert.equal(CharacterSheet.TABS[1].condition(pc), true);
     assert(CharacterSheet.PARTS.renown.template.endsWith("/renown.hbs"));
-    assert(PartySheet.PARTS.greyhawkFactions.template.endsWith("/factions.hbs"));
+    assert(PartySheet.PARTS.renown.template.endsWith("/renown.hbs"));
     const sheet = { actor: party, render: async () => true, changeTab: tab => { sheet.activeTab = tab; } };
     const context = {};
-    callbacks["dnd5e.prepareSheetContext"](sheet, "greyhawkFactions", context);
+    callbacks["dnd5e.prepareSheetContext"](sheet, "renown", context);
     assert.equal(context.factions[0].name, "City Watch");
     assert.equal(context.factions[0].average, "-0.50");
     assert.equal(context.factions[0].label, "Hostile");
@@ -213,25 +213,28 @@ test("dropping on a Party registers all members in Renown, and their edits set t
     };
     await listeners.drop(drop);
     assert(intercepted);
-    assert.equal(sheet.activeTab, "greyhawkFactions");
+    assert.equal(sheet.activeTab, "renown");
     assert.equal(factionRows(pc).find(row => row.key === "thieves-guild").members[0].score, 0);
     assert.equal(factionRows(other).find(row => row.key === "thieves-guild").members[0].score, 0);
     assert.equal(factionRows(party).find(row => row.key === "thieves-guild").average, "0.00");
     assert.equal(factionRows(pc).find(row => row.key === "old-guild").members[0].score, -1);
-    listeners.change({ target: { dataset: { faction: "city-watch", actor: "pc-one" }, value: "1" } });
-    assert.equal(pc.change["flags.greyhawk-shadows.factions.city-watch.standing"], 1);
+    await listeners.change({ target: { dataset: { faction: "city-watch" }, value: "0" } });
+    assert.equal(flags["city-watch"].standing, 0);
+    assert.equal(otherFlags["city-watch"].standing, 1);
+    assert.equal(factionRows(party)[0].average, "0.50");
     callbacks["dnd5e.prepareSheetContext"]({ actor: pc }, "renown", context);
-    assert.equal(context.factions[0].members[0].label, "Friendly");
+    assert.equal(context.factions[0].members[0].label, "Indifferent");
     assert.equal(context.factionParty, false);
     callbacks.renderCharacterActorSheet({ actor: pc }, { querySelector: () => ({ ...tab, dataset: {} }) });
-    listeners.change({ target: { dataset: { faction: "city-watch", actor: "pc-one" }, value: "0" } });
+    await listeners.change({ target: { dataset: { faction: "city-watch" }, value: "-1" } });
     assert.equal(factionRows(party, game.actors)[0].average, "0.00");
-    listeners.change({ target: { dataset: { faction: "thieves-guild", actor: "pc-one" }, value: "1" } });
+    assert.equal(otherFlags["city-watch"].standing, 1);
+    await listeners.change({ target: { dataset: { faction: "thieves-guild" }, value: "1" } });
     await callbacks.renderGroupActorSheet(sheet, root);
     await listeners.drop(drop);
     assert.equal(factionRows(party).find(row => row.key === "thieves-guild").average, "0.50");
     game.user.isGM = false;
-    callbacks["dnd5e.prepareSheetContext"](sheet, "greyhawkFactions", context);
+    callbacks["dnd5e.prepareSheetContext"](sheet, "renown", context);
     assert.equal(context.factionEditor, false);
   } finally {
     delete globalThis.Hooks;

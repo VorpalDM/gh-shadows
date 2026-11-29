@@ -1,5 +1,11 @@
 # Release 0.1 build status
 
+## 0.1.8 City expansion and approved equipment
+
+The release has three Adventures, four Scenes, 246 Journal Entries, 32 encounter tables, 78 NPC Actors and 58 equipment Items. The new district Adventure contains journals, actors and tables. Its 54 Actors include 12 original Contacts. The tools pack contains 57 approved Items and the coated-arrow output.
+
+Checks cover Foundry’s 14.371 document models, pack readback, faction batch updates, independent PC edits, damage-type replacements and the equipment definitions. Situational gear still calls for GM adjudication when its effect depends on the environment. Live Foundry gameplay testing is pending.
+
 ## 0.1.7 Campaign reference and Tools of the Trade review
 
 The release has eight packs with 66 draft tool Items, 111 Journal Entries, 24 NPC Actors, and the established background, faction and encounter documents. The 67 location and room handouts are separate from the GM location entries. NPC bios include a public description and secret GM details, with journal profiles for the additional named contacts. The boxed-set page viewer operates on the GM-selected local file.

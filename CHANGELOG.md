@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8
+
+- Moved faction attitudes to single rows on both Renown sheets. Added clickable faction-card details and one-step Party changes.
+- Added a separately importable city expansion with 60 locations, 42 district NPCs, 12 original Contacts and 30 new encounter tables. Clerkburg has streets, rooftop and Undercity material.
+- Promoted the equipment selections, added Master’s Picks, and organized the playable cards into three folders. Added Radiant coated ammunition, one-hour Breath Draught, one-use Focus Tonic, Light/Finesse nonlethal Blackjack and lockpicking Advantage.
+- Carried forward the existing maps and scenes.
+
 ## 0.1.7
 
 - Added a GM-only review pack and a checkable list of 66 draft heist items with proposed 2024 5e rules.
