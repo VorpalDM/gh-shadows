@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7
+
+- Added a GM-only review pack and a checkable list of 66 draft heist items with proposed 2024 5e rules.
+- Moved PC faction attitudes onto Renown. Dropping a faction card on the Party enrolls its members, preserves saved standings, and shows their average.
+- Added public biographies and private NPC details, shareable location and room descriptions, direct GM links into the local boxed-set PDF, and **Greyhawk · Law and the Watch**.
+- Carried forward existing maps and scenes for the Dungeon Alchemist mapping workflow.
+
 ## 0.1.6
 
 - Declared Foundry 14.371 as the Verified build, covering 14.369–14.371 in Foundry’s native badge.

@@ -1,5 +1,11 @@
 # Release 0.1 build status
 
+## 0.1.7 Campaign reference and Tools of the Trade review
+
+The release has eight packs with 66 draft tool Items, 111 Journal Entries, 24 NPC Actors, and the established background, faction and encounter documents. The 67 location and room handouts are separate from the GM location entries. NPC bios include a public description and secret GM details, with journal profiles for the additional named contacts. The boxed-set page viewer operates on the GM-selected local file.
+
+Offline QA covers Foundry 14.371 document models and the 14.369–14.371 badge, dnd5e 6.0.6 and 6.1.2 sheet integration points, Faction drops and neutral defaults, preservation of saved standings, and the LevelDB archive. The existing four scenes and art were compared with v0.1.6. Live Foundry gameplay testing is pending.
+
 ## 0.1.6 Vale House grid and Children of the Root
 
 The manifest declares 14.371 Verified. The official 14.371 core availability and badge logic returns the native success badge for 14.369, 14.370 and 14.371, with the English localization “Package is verified for this version of Foundry.” Core schemas and compiled paths were checked offline. Live Foundry install, gameplay and multiplayer checks are pending.

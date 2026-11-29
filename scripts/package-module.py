@@ -21,7 +21,8 @@ def require(condition, message):
 def package_files(staged, manifest, scenes, extra_textures):
     files = {
         "module.json", "ATTRIBUTION.md", "scripts/scene-repair.mjs", "scripts/scene-repair.json",
-        "scripts/campaign.mjs", "scripts/journal-folders.json", "templates/factions.hbs", "styles/campaign.css",
+        "scripts/campaign.mjs", "scripts/boxed-set-viewer.mjs", "scripts/journal-folders.json", "templates/factions.hbs",
+        "templates/faction-rows.hbs", "templates/renown.hbs", "styles/campaign.css",
     }
     for pack in manifest["packs"]:
         pack_path = pack["path"]

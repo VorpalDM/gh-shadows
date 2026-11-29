@@ -5,6 +5,8 @@ import { districtLights, districtOrigins } from "../source-data/artisans-scenes.
 import { estateTransitions, valeFloors } from "../source-data/vale-floors.mjs";
 import { abilities, skills, feats, gear, factions, backgrounds } from "../source-data/campaign-backgrounds.mjs";
 import { artisanActors } from "./artisans-actors.mjs";
+import { districtDescriptions, districtSourcePages, valeDescriptions } from "../source-data/city-descriptions.mjs";
+import { boxedSetLinks, cityReferenceJournals, shareableText } from "./city-journals.mjs";
 
 const MODULE = "greyhawk-shadows";
 const ASSET = `modules/${MODULE}/assets`;
@@ -213,6 +215,7 @@ function campaignMaps(stableId) {
 }
 
 export function campaignDocuments({ stableId, html, page, journal }) {
+  const builder = { stableId, html, page, journal };
   const tables = encountersPack(stableId, html);
   const { folders: actorFolders, actors } = artisanActors(stableId, html);
   const section = rows => rows.map(([title, description]) => `<h2>${html(title)}</h2><p>${html(description)}</p>`).join("");
@@ -221,11 +224,19 @@ export function campaignDocuments({ stableId, html, page, journal }) {
   const tableReferences = world => tables.map(table =>
     `<li>@UUID[${world ? "RollTable" : `Compendium.${MODULE}.encounters.RollTable`}.${table._id}]{${table.name}}</li>`).join("");
   const shareablePage = (...args) => ({ ...page(...args), ownership: { default: -1 } });
+  const districtHandout = key => `handout/district/${key}`;
+  const roomHandout = key => `handout/vale/${key}`;
+  const playerJournals = [
+    ...district.sites.map(([key, title]) => shareableText(builder, districtHandout(key), title, districtDescriptions[key])),
+    ...heist.rooms.map(([key, title]) => shareableText(builder, roomHandout(key),
+      title.replace("Concealed servants’ gallery", "Service passage"), valeDescriptions[key]))
+  ];
+  const playerLink = (key, world) => `<p>${journalPackReference(key, "Open player handout", world)}</p>`;
   const makeJournals = world => [
     journal(districtKey, "Artisans’ District · GM Gazetteer", [
       page(districtKey, "overview", "The quarter at work", section(district.overview) + `<ul>${tableReferences(world)}</ul><p>${journalPackReference(rosterKey, "Artisans’ District NPC directory", world)}</p>`),
       ...district.sites.map(([key, title, , description, play], index) =>
-        page(districtKey, key, title, `<p>${html(description)}</p><p>${html(play)}</p>`, (index + 1) * 100000))
+        page(districtKey, key, title, `<p>${html(districtDescriptions[key])}</p>${playerLink(districtHandout(key), world)}<h3>GM notes</h3><p>${html(description)}</p><p>${html(play)}</p>${boxedSetLinks(districtSourcePages[key] ?? [])}`, (index + 1) * 100000))
     ]),
     journal(heistKey, heist.title, [
       page(heistKey, "overview", "The offer", `<p>${html(heist.overview)}</p><h2>Read or paraphrase</h2><p>${html(heist.briefing)}</p><p>${journalPackReference(mapKey, "Vale House player scouting map", world)}</p><h2>What is happening</h2><p>${html(heist.background)}</p><p>${journalPackReference(districtKey, "Artisans’ District GM Gazetteer", world)}</p>`),
@@ -236,7 +247,7 @@ export function campaignDocuments({ stableId, html, page, journal }) {
         ["evidence", "Evidence and alternatives", heist.evidence], ["outcomes", "Exit and debrief", heist.outcomes]
       ].map(([key, title, rows], index) => page(heistKey, key, title, section(rows), (index + 1) * 100000)),
       ...heist.rooms.map(([key, title, body], index) =>
-        page(heistKey, key, title, `<p>${html(body)}</p>`, (index + 10) * 100000))
+        page(heistKey, key, title, `<p>${html(valeDescriptions[key])}</p>${playerLink(roomHandout(key), world)}<h3>GM notes</h3><p>${html(body)}</p>`, (index + 10) * 100000))
     ]),
     journal("journal/vale-ledger-handout", "Vale House · Ledger excerpt", [
       shareablePage("journal/vale-ledger-handout", "text", "Copy for the players", `<p>${html(heist.handout)}</p>`)
@@ -254,12 +265,14 @@ export function campaignDocuments({ stableId, html, page, journal }) {
           const uuid = world ? `Actor.${actor._id}` : `Compendium.${MODULE}.actors.Actor.${actor._id}`;
           return `<li>@UUID[${uuid}]{${actor.name}} · ${html(site)} · ${html(archetype)} (${html(classification)})</li>`;
         }).join("")}</ul>`)
-    ])
+    ]),
+    ...cityReferenceJournals(builder),
+    ...playerJournals
   ];
   const maps = campaignMaps(stableId);
   const cards = Object.entries(factions).map(([key, [name, prose]]) => ({
     _id: stableId(`faction/${key}`), name, type: "loot", img: `${ASSET}/cards/factions/${key}.webp`,
-    system: { description: { value: `<p>${html(prose)}</p><p>Drag this card into the Factions tab of a Party or PC sheet.</p>` }, identifier: key },
+    system: { description: { value: `<p>${html(prose)}</p><p>Drop this card onto a Party sheet to track it on the party’s Factions tab and the members’ Renown tabs.</p>` }, identifier: key },
     flags: { [MODULE]: { factionKey: key } }, ownership: { default: 0 }
   }));
   return {

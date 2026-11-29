@@ -4,6 +4,9 @@ import { readFile } from "node:fs/promises";
 import { sceneLights, sceneNavigation } from "./scene-details.mjs";
 import { campaignDocuments } from "./campaign-documents.mjs";
 import { journalOrganization } from "./journal-folders.mjs";
+import { toolDrafts } from "./tools-review.mjs";
+import { boxedSetLinks, cityHandout } from "./city-journals.mjs";
+import { cityDescriptions } from "../source-data/city-descriptions.mjs";
 
 export const MODULE = "greyhawk-shadows";
 export const SOURCE_ROOT = new URL("../source-data/", import.meta.url);
@@ -51,9 +54,13 @@ function formatSource(ref, sources) {
   return parts.filter(Boolean).map(html).join(", ");
 }
 
-function locationJournal(record, sources) {
+function locationJournal(record, sources, world) {
   const key = record.journalKey;
+  const [, description] = cityDescriptions[record.id];
+  const handout = `@UUID[${world ? "JournalEntry" : `Compendium.${MODULE}.journals.JournalEntry`}.${stableId(`handout/${key}`)}]{Open player handout}`;
   const reference = record.sourceReferences.map(ref => `<li>${formatSource(ref, sources)}</li>`).join("");
+  const preview = record.sourceReferences.find(ref => ref.source === "cog-1989-preview");
+  const previewLink = preview ? `<p><a href="${html(sources[preview.source].url)}#page=${Number(preview.pdfPage)}">Publisher’s adventure-card preview, PDF p. ${html(preview.pdfPage)}</a></p>` : "";
   const people = record.associatedNpcs.length ? html(record.associatedNpcs.join(", ")) : "Pending source review.";
   const details = [
     record.boxedSetMapId ? `Map key ${html(record.boxedSetMapId)}.` : "",
@@ -61,8 +68,8 @@ function locationJournal(record, sources) {
     record.coordinateEvidence ? `Anchor recorded on the ${html(record.coordinateEvidence.map)} sheet.` : ""
   ].filter(Boolean).join(" ");
   return journal(key, record.name, [
-    page(key, "description", "Location", `<p>${html(record.canonicalDescriptionSummary)}</p>`),
-    page(key, "gm", "GM reference", `<p>${details}</p><p>NPC leads: ${people}</p>`, 100000),
+    page(key, "description", "Player description", `<p>${html(description)}</p><p>${handout}</p>`),
+    page(key, "gm", "GM reference", `<p>${html(record.canonicalDescriptionSummary)}</p><p>${details}</p><p>NPC leads: ${people}</p>${boxedSetLinks(record.sourceReferences.filter(ref => ref.source === "cog-1989").map(ref => Number(ref.pdfPage)))}${previewLink}`, 100000),
     page(key, "sources", "Sources and conversion", `<ul>${reference}</ul>`, 200000)
   ]);
 }
@@ -174,7 +181,7 @@ export function assemble(data) {
   const [x1, y1, x2, y2] = study.keyedCrop;
   const studySize = [x2 - x1, y2 - y1].map(v => Math.round(v * factor));
   const calibrationSize = calibration.sizeFeet.map(v => Math.round(v * calibration.pixelSize / calibration.gridFeet));
-  const entries = locations.map(location => locationJournal(location, sources));
+  const cityHandouts = locations.map(location => cityHandout({ stableId, html, page, journal }, location));
   const notes = studyNotes(locations, frame, study, studySize);
   const { legacyLights: controlLegacy, ...control } = makeScene(calibration, "calibration", calibrationSize, data);
   const { legacyLights: studyLegacy, ...packedStudy } = makeScene(study, "citadel", studySize, data);
@@ -184,17 +191,20 @@ export function assemble(data) {
     name: "Cartographic Foundation",
     caption: "Private campaign · Release 0.1 development build",
     description: "<p>Import the registered north Citadel map study, GM location notes, source journals and the Service Court calibration scene as a group.</p>",
-    scenes: [linkedStudy, control], journal: [guide(locations, true), ...entries],
+    scenes: [linkedStudy, control], journal: [guide(locations, true),
+      ...locations.map(location => locationJournal(location, sources, true)), ...cityHandouts],
     flags: { [MODULE]: { release: "0.1" } }
   };
   const campaign = campaignDocuments({ stableId, html, page, journal });
   const { folders: journalFolders, distribute } = journalOrganization(stableId, locations);
   return { ...campaign,
+    tools: toolDrafts({ stableId, html }),
     adventures: [adventure, ...campaign.adventures].map(entry => ({
       ...entry, folders: [...journalFolders, ...(entry.folders ?? [])], journal: entry.journal.map(distribute)
     })),
     scenes: [packedStudy, control, ...campaign.scenes],
-    journals: [guide(locations, false), ...entries, ...campaign.journals].map(distribute),
+    journals: [guide(locations, false), ...locations.map(location => locationJournal(location, sources, false)),
+      ...cityHandouts, ...campaign.journals].map(distribute),
     journalFolders,
     legacyLights: { [packedStudy._id]: studyLegacy, [control._id]: controlLegacy } };
 }

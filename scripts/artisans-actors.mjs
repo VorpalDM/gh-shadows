@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { people, portraitSheets, archetypeReferences } from "../source-data/artisans-people.mjs";
+import { artisanBiographies } from "../source-data/people-biographies.mjs";
 import { readFileSync } from "node:fs";
 
 const archetypes = JSON.parse(readFileSync(new URL("../source-data/srd52-archetypes.json", import.meta.url), "utf8"));
@@ -48,6 +49,7 @@ export function artisanActors(stableId, html) {
   assert.deepEqual([...portraitSheets.flat()].sort(), [...ids].sort());
   const actors = people.map(record => {
     const [key,name,source,site,reference,classification,origin,roleplay,skill] = record;
+    const [publicBio, gmBio] = artisanBiographies[key];
     const base = source === "performer" ? performer() : structuredClone(archetypes[source]);
     const [profile, page] = archetypeReferences[source];
     const img = `modules/${MODULE}/assets/people/${key}-portrait.webp`;
@@ -63,8 +65,8 @@ export function artisanActors(stableId, html) {
       classification === "role" ? "Reusable actor for an unnamed role." : "Named figure in the boxed set.";
     const note = source === "performer" ? "<p><strong>Reaction</strong> When hit, the performer can use their reaction to halve the attack’s damage. Apply this in the tracker when needed.</p>" : "";
     base.system.details.biography = {
-      value: `<p><strong>${html(site)}</strong> ${html(origin)}</p><p><strong>At the table</strong> ${html(roleplay)}</p>${note}<p><strong>Conversion</strong> ${html(edition)} ${html(profile)}, 5.5e Monster Manual printed p. ${html(page)}. City of Greyhawk PDF ${html(reference)}.</p>`,
-      public: ""
+      value: `<section class="secret" id="${stableId(`actor/${key}/gm-biography`)}"><p><strong>GM · Attitude, affiliations and secrets</strong> ${html(gmBio)}</p><p><strong>${html(site)}</strong> ${html(origin)}</p><p><strong>At the table</strong> ${html(roleplay)}</p>${note}<p><strong>Conversion</strong> ${html(edition)} ${html(profile)}, 5.5e Monster Manual printed p. ${html(page)}. City of Greyhawk PDF ${html(reference)}.</p></section>`,
+      public: `<p>${html(publicBio)}</p>`
     };
     return {
       ...base, _id: stableId(`actor/artisans/${key}`), name, type: "npc", img, folder: id(actorType(record)),

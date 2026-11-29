@@ -47,9 +47,9 @@ export function validateReleaseManifest(manifest) {
   assert.equal(relationships.requires?.length ?? 0, 0, "The module has no additional dependencies.");
   assert.deepEqual(Object.fromEntries(packs.map(pack => [pack.name, pack.type])), {
     adventures: "Adventure", scenes: "Scene", journals: "JournalEntry", encounters: "RollTable",
-    backgrounds: "Item", factions: "Item", actors: "Actor"
+    backgrounds: "Item", factions: "Item", actors: "Actor", tools: "Item"
   });
-  assert.equal(packs.length, 7);
+  assert.equal(packs.length, 8);
   for (const pack of packs) {
     assert.equal(pack.path, `packs/${pack.name}`);
     assert.equal(pack.ownership.PLAYER, pack.name === "backgrounds" ? "OBSERVER" : "NONE");

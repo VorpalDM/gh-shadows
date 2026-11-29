@@ -44,19 +44,36 @@ test("Adventure notes link to included location pages on their correct level", (
 
 test("draft content remains GM-only in both source pack and Adventure", () => {
   const result = assemble(source);
-  const expectedCount = source.locations.length + 1;
-  assert.equal(result.journals.length, expectedCount + 5);
+  const expectedCount = source.locations.length * 2 + 1;
+  assert.equal(result.journals.length, 111);
   assert.equal(result.adventures[0].journal.length, expectedCount);
   for (const pack of source.manifest.packs) {
     assert.equal(pack.ownership.PLAYER, pack.name === "backgrounds" ? "OBSERVER" : "NONE");
   }
   for (const item of [...result.journals, ...result.adventures[0].journal]) {
     assert.equal(item.ownership.default, 0);
-    const handout = ["journal/vale-scouting-map", "journal/vale-ledger-handout"].includes(item.flags[MODULE].sourceKey);
+    const key = item.flags[MODULE].sourceKey;
+    const handout = key.startsWith("handout/") || ["journal/vale-scouting-map", "journal/vale-ledger-handout"].includes(key);
     for (const page of item.pages) assert.equal(page.ownership.default, handout ? -1 : 0);
   }
   assert.match(result.journals[0].pages[1].text.content, new RegExp(`Compendium\\.${MODULE}\\.journals`));
   assert.match(result.adventures[0].journal[0].pages[1].text.content, /@UUID\[JournalEntry\./);
+});
+
+test("source links stay on GM pages and draft items are available only for review", () => {
+  const data = assemble(source);
+  const players = data.journals.filter(entry => entry.flags[MODULE].sourceKey.startsWith("handout/"));
+  assert.equal(players.length, 68);
+  for (const entry of players) {
+    assert(entry.pages.every(page => !/undefined|greyhawk-boxed-set-page|GM notes/.test(page.text.content)));
+  }
+  const law = data.journals.find(entry => entry.flags[MODULE].sourceKey === "journal/greyhawk-law");
+  assert.match(law.pages[0].text.content, /People’s Constables/);
+  assert.match(law.pages[1].text.content, /Artisans’ Quarter/);
+  assert(law.pages.every(page => page.ownership.default === 0));
+  assert.equal(data.tools.length, 66);
+  assert(data.tools.every(item => item.ownership.default === 0 && item.flags[MODULE].draftTool));
+  assert(data.adventures.every(adventure => !adventure.items?.some(item => item.flags[MODULE]?.draftTool)));
 });
 
 test("both Adventure scenes carry native level backgrounds, vision and level-specific lights", () => {

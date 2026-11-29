@@ -1,0 +1,24 @@
+  {{#each factions as |faction|}}
+    <fieldset>
+      <legend>{{faction.name}}</legend>
+      {{#if @root.factionParty}}
+        <p><strong>Resultant</strong> {{faction.label}}{{#if faction.count}} ({{faction.average}}){{/if}}</p>
+      {{/if}}
+      {{#each faction.members as |member|}}
+        <label class="greyhawk-factions-row">
+          <span>{{member.name}}</span>
+          {{#if @root.factionEditor}}
+            <select aria-label="{{member.name}}’s standing with {{faction.name}}" data-faction="{{faction.key}}" data-actor="{{member.actor}}">
+              <option value="-1" {{#if (eq member.score -1)}}selected{{/if}}>Hostile (−1)</option>
+              <option value="0" {{#if (eq member.score 0)}}selected{{/if}}>Indifferent (0)</option>
+              <option value="1" {{#if (eq member.score 1)}}selected{{/if}}>Friendly (+1)</option>
+            </select>
+          {{else}}
+            <span>{{member.label}}</span>
+          {{/if}}
+        </label>
+      {{else}}
+        <p>Add character actors to this Party to track their standing.</p>
+      {{/each}}
+    </fieldset>
+  {{/each}}

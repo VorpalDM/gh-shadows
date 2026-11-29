@@ -5,9 +5,9 @@ D&D campaign module for Foundry VTT v14 and dnd5e 6.x. The Artisans’ District 
 ## Install or upgrade
 
 1. From Foundry Setup, use **Add-on Modules** to update **Greyhawk: Shadows of the Free City**. For a first install, use **Install Module** and paste the GitHub manifest URL below.
-2. Open a dnd5e 6.x world on Foundry 14.369–14.371 and enable **Greyhawk: Shadows of the Free City** in **Manage Modules**. A GM can see all seven compendia. Players can browse **Greyhawk Campaign Backgrounds**.
-3. Open **Greyhawk Adventures** and import **A Gentleman’s Misfortune**. If you imported an earlier release, back up any edits to imported documents you want to preserve, then re-import this Adventure and approve Foundry’s replacement prompt. The Adventure brings in the updated Vale House scene, district overview, encounter tables, journals and NPCs.
-4. The separate **Cartographic Foundation** Adventure imports the North Citadel Approach and Service Court test scenes. If they already exist in your world, leave them in place and use the new Adventure for the campaign content.
+2. Open a dnd5e 6.x world on Foundry 14.369–14.371 and enable **Greyhawk: Shadows of the Free City** in **Manage Modules**. A GM can see all eight compendia. Players can browse **Greyhawk Campaign Backgrounds**.
+3. Open **Greyhawk Adventures** and import **A Gentleman’s Misfortune**. In an existing world, back up any edits to imported documents you want to preserve, then select **Journals** and **Actors** for the v0.1.7 update and approve Foundry’s replacement prompt.
+4. **Cartographic Foundation** holds the North Citadel Approach and Service Court test scenes and their city journals. An existing world can import its **Journals** alone to update the older location entries and handouts.
 
 The GitHub manifest URL is `https://github.com/VorpalDM/gh-shadows/releases/latest/download/module.json`. For a manual install, download the release ZIP and transfer it to the host. Stop Foundry, move the previous `greyhawk-shadows` folder out of the active modules directory, and extract the new folder there. Keep `modules/greyhawk-shadows/module.json` directly below the active data directory and use your other modules’ ownership and permissions. Then restart Foundry. [Greyhawk-Shadows releases](https://github.com/VorpalDM/gh-shadows/releases) · [Foundry module management](https://foundryvtt.com/article/modules/)
 
@@ -23,15 +23,27 @@ Open **Journal → GC: Adventures → 01 · A Gentleman’s Misfortune → GM No
 
 The **Player Handouts** folder holds **Vale House · Player scouting map** and the separate evidence handout. Give the party Observer access to the scouting map entry at briefing. Share the evidence when they find it.
 
+## City references and player handouts
+
+Use **Greyhawk City → Citywide → Greyhawk · Law and the Watch** for a two-page guide to who responds, how minor and serious cases proceed, and how the response changes by quarter.
+
+NPC Actors have a player description in their native public biography and a secret section in the GM biography. Use Limited permission when giving a player access to an NPC sheet. **Campaign Contacts · Player Biographies** and the separate **Campaign Contacts · GM Dossiers** cover named contacts and city officials represented in the journals.
+
+Open a city gazetteer entry or Vale House room key and follow **Open player handout** to share that first impression without sharing the GM entry. Give the selected handout Observer permission when the players encounter it. In a GM location or law page, click **PDF p.** and choose your local `TSR1043 - Greyhawk - City of Greyhawk.pdf` the first time. The browser opens the original page from the file on your computer. Choose a new file by reloading the Foundry tab.
+
+## Tools of the Trade
+
+Open **Greyhawk Tools of the Trade · GM Review** to inspect all 66 draft Items. The release’s HTML checklist saves your checks in the browser and downloads the selected names as Markdown. The Items use proposed 2024 5e rules with GM-adjudicated effects. The draft pack is GM-only and the items are outside campaign loot, advancement, and starting equipment while selection is pending.
+
 ## Factions and character creation
 
-Create a dnd5e Actor of type **Party** and add your PCs as members. The **Factions** tab appears on the standard Party sheet and standard PC sheet, starting with City Watch. The GM can drag Items from **Greyhawk Faction Cards** or create a world faction card from either tab. A card added to the Party appears for its members, and a card added to a PC also appears in that PC’s Party view. Set a PC’s standing from either sheet. Both sheets use the same saved value, with existing v0.1.4 Party values and background defaults available when that PC hasn’t been edited.
+Create a dnd5e Actor of type **Party** and add your PCs as members. Drop a card from **Greyhawk Faction Cards** anywhere on the Party sheet. The card appears on **Party → Factions** and on each PC’s **Renown** tab. The GM can change any standing from either sheet. A newly registered faction defaults to Indifferent for members without a saved standing, and existing saved standings carry forward.
 
 The Party result averages all current PC members using Hostile (−1), Indifferent (0) and Friendly (+1). A negative mean is Hostile, zero is Indifferent, and a positive mean is Friendly. The sheet displays the mean to two decimals.
 
 Choose one illustrated Item from **Greyhawk Campaign Backgrounds** when making each PC. Drag it onto a character sheet and complete the 2024 dnd5e Advancement prompts. The module rejects other background items and second backgrounds through normal PC creation and item-add workflows. The rules and starting kits use the 2024 framework. Contacts and standing are campaign roleplay hooks. [D&D Free Rules · Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins)
 
-**Root-Tender** and **Culvert Listener** start Friendly with **Children of the Root** and add that faction to the tracker when assigned to a PC.
+The background-only defaults still appear on their own. **Root-Tender** and **Culvert Listener** have a Friendly background default with **Children of the Root**. Registering the faction through the Party starts a new Party record at Indifferent where no GM standing has been saved.
 
 ## Compatibility verification
 
@@ -49,9 +61,10 @@ $env:PYTHONPATH = (Join-Path (Get-Location) 'scripts')
 python -m unittest discover -s tests
 pnpm run build
 python scripts/package-module.py
+node scripts/render-tools-review.mjs dist/greyhawk-tools-of-the-trade-review.html
 ```
 
-The build writes a fresh staging directory under `build/`, with generated JSON and a LevelDB readback beside the module. `dist/` receives the install ZIP and a byte-identical copy of its `module.json`. The ZIP contains ten map backgrounds, seven compiled packs, the illustrated handout and all card, portrait and token artwork. Keep source books, concept images, OCR and registered scans local. [Night art production](NIGHT_ART.md)
+The build writes a fresh staging directory under `build/`, with generated JSON and a LevelDB readback beside the module. `dist/` receives the install ZIP and a byte-identical copy of its `module.json`. The ZIP contains eight compiled packs and the existing scenes and artwork. Source books, OCR, and registered scans stay local. New maps will be authored in Dungeon Alchemist.
 
 ## Project files
 

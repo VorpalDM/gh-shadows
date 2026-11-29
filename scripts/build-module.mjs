@@ -20,7 +20,8 @@ const writeJson = (file, value) => writeFile(file, JSON.stringify(value, null, 2
 await mkdir(staged, { recursive: true });
 await cp(path.join(source, "module.json"), path.join(staged, "module.json"));
 await cp(path.join(root, "ATTRIBUTION.md"), path.join(staged, "ATTRIBUTION.md"));
-for (const asset of [...data.manifest.esmodules, ...data.manifest.styles, "templates/factions.hbs"]) {
+for (const asset of [...data.manifest.esmodules, ...data.manifest.styles,
+  "templates/factions.hbs", "templates/faction-rows.hbs", "templates/renown.hbs"]) {
   const dest = path.join(staged, asset);
   await mkdir(path.dirname(dest), { recursive: true });
   await cp(path.join(source, asset), dest);

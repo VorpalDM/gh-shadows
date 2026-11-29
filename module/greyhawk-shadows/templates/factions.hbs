@@ -1,36 +1,10 @@
 <section class="tab {{tab.cssClass}} greyhawk-factions" data-tab="{{tab.id}}" data-group="{{tab.group}}">
   {{#if factionEditor}}
-    <p>Drop a card from <strong>Greyhawk Faction Cards</strong> here to track it, or create a new faction.</p>
+    <p>Drop a card from <strong>Greyhawk Faction Cards</strong> onto this sheet, or create a new faction.</p>
     <div class="greyhawk-factions-create">
       <input type="text" aria-label="New faction name" placeholder="New faction name" data-greyhawk-name required maxlength="80">
       <button type="button" data-greyhawk-create><i class="fa-solid fa-plus" inert></i> Create card</button>
     </div>
   {{/if}}
-  {{#if factionParty}}
-    <p>The resultant averages the current PCs’ standings.</p>
-  {{/if}}
-  {{#each factions as |faction|}}
-    <fieldset>
-      <legend>{{faction.name}}</legend>
-      {{#if @root.factionParty}}
-        <p><strong>Resultant</strong> {{faction.label}}{{#if faction.count}} ({{faction.average}}){{/if}}</p>
-      {{/if}}
-      {{#each faction.members as |member|}}
-        <label class="greyhawk-factions-row">
-          <span>{{member.name}}</span>
-          {{#if @root.factionEditor}}
-            <select aria-label="{{member.name}}’s standing with {{faction.name}}" data-faction="{{faction.key}}" data-actor="{{member.actor}}">
-              <option value="-1" {{#if (eq member.score -1)}}selected{{/if}}>Hostile (−1)</option>
-              <option value="0" {{#if (eq member.score 0)}}selected{{/if}}>Indifferent (0)</option>
-              <option value="1" {{#if (eq member.score 1)}}selected{{/if}}>Friendly (+1)</option>
-            </select>
-          {{else}}
-            <span>{{member.label}}</span>
-          {{/if}}
-        </label>
-      {{else}}
-        <p>Add character actors to this Party to track their standing.</p>
-      {{/each}}
-    </fieldset>
-  {{/each}}
+  {{> "modules/greyhawk-shadows/templates/faction-rows.hbs"}}
 </section>

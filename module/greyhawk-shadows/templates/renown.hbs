@@ -1,0 +1,9 @@
+<section class="tab {{ tab.cssClass }}" data-tab="{{ tab.id }}" data-group="{{ tab.group }}">
+  {{#if nativeRenown}}
+    {{> "systems/dnd5e/templates/inventory/inventory.hbs"}}
+  {{/if}}
+  <div class="greyhawk-factions">
+    <h3>Faction attitudes</h3>
+    {{> "modules/greyhawk-shadows/templates/faction-rows.hbs"}}
+  </div>
+</section>

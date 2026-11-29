@@ -81,6 +81,9 @@ test("world and compendium filing preserve resident art, player handouts and GM 
     assert.equal(folders.get(actor.folder).type, "Actor");
     assert.match(actor.img, /-portrait\.webp$/);
     assert.equal(actor.prototypeToken.texture.src, actor.img.replace("-portrait", "-token"));
+    assert.match(actor.system.details.biography.value, /class="secret"/);
+    assert.match(actor.system.details.biography.public, /^<p>.+<\/p>$/);
+    assert(!actor.system.details.biography.public.includes("GM ·"));
   }
 });
 
@@ -136,7 +139,7 @@ test("resultant uses the signed mathematical average and excludes an empty party
   assert.equal(new Set(data.factions.map(item => item.img)).size, 22);
 });
 
-test("Party and PC faction tabs share edits and preserve existing Party standings", async () => {
+test("dropping on a Party registers all members in Renown, and their edits set the Party average", async () => {
   const callbacks = {};
   const save = (event, callback) => { callbacks[event] = callback; };
   class PartySheet {
@@ -144,10 +147,17 @@ test("Party and PC faction tabs share edits and preserve existing Party standing
     static PARTS = { members: {} };
   }
   class CharacterSheet {
-    static TABS = [{ tab: "details" }];
-    static PARTS = { details: {} };
+    static TABS = [{ tab: "details" }, { tab: "renown", condition: () => false }];
+    static PARTS = { details: {}, renown: { template: "native-renown", scrollable: [""] } };
   }
   const flags = {};
+  function applyFlags(store, updates) {
+    for (const [path, value] of Object.entries(updates)) {
+      if (!path.startsWith("flags.greyhawk-shadows.factions.")) continue;
+      const [, , , key, property] = path.split(".");
+      (store[key] ??= {})[property] = value;
+    }
+  }
   globalThis.Hooks = { once: save, on: save };
   globalThis.game = { user: { isGM: true },
     dnd5e: { applications: { actor: { GroupActorSheet: PartySheet, CharacterActorSheet: CharacterSheet } } } };
@@ -156,24 +166,32 @@ test("Party and PC faction tabs share edits and preserve existing Party standing
     items: [{ type: "background", getFlag: (module, key) => background.flags[module][key] }],
     getFlag: () => flags, update: async change => {
       pc.change = change;
-      const prefix = "flags.greyhawk-shadows.factions.city-watch.";
-      flags["city-watch"] = { name: change[prefix + "name"], standing: change[prefix + "standing"] };
+      applyFlags(flags, change);
     }
   };
-  const other = { id: "pc-two", name: "Ledger", type: "character", items: [], getFlag: () => ({}) };
+  const otherFlags = {};
+  const other = { id: "pc-two", name: "Ledger", type: "character", isOwner: true, items: [], getFlag: () => otherFlags };
+  const partyFlags = { "city-watch": { name: "City Watch", standings: { "pc-one": -1, "pc-two": 0 } },
+    "old-guild": { name: "Old Guild", standings: { "pc-one": -1 } } };
   const party = {
     id: "party", type: "group", isOwner: true, system: { playerCharacters: [pc, other] },
-    getFlag: () => ({ "city-watch": { name: "City Watch", standings: { "pc-two": 0 } },
-      "old-guild": { name: "Old Guild", standings: { "pc-one": -1 } } })
+    getFlag: () => partyFlags, update: async change => applyFlags(partyFlags, change)
   };
+  globalThis.Actor = { updateDocuments: async edits => {
+    for (const edit of edits) applyFlags(edit._id === pc.id ? flags : otherFlags, edit);
+  } };
+  const card = { documentName: "Item", name: "Thieves’ Guild", getFlag: () => "thieves-guild" };
+  globalThis.fromUuid = async () => card;
   game.actors = [pc, other, party];
   try {
     await import("../module/greyhawk-shadows/scripts/campaign.mjs?foundry-hooks");
     callbacks.setup();
     assert.deepEqual(PartySheet.TABS.map(tab => tab.tab), ["members", "greyhawkFactions"]);
-    assert.deepEqual(CharacterSheet.TABS.map(tab => tab.tab), ["details", "greyhawkFactions"]);
+    assert.deepEqual(CharacterSheet.TABS.map(tab => tab.tab), ["details", "renown"]);
+    assert.equal(CharacterSheet.TABS[1].condition(pc), true);
+    assert(CharacterSheet.PARTS.renown.template.endsWith("/renown.hbs"));
     assert(PartySheet.PARTS.greyhawkFactions.template.endsWith("/factions.hbs"));
-    const sheet = { actor: party, render: async () => true };
+    const sheet = { actor: party, render: async () => true, changeTab: tab => { sheet.activeTab = tab; } };
     const context = {};
     callbacks["dnd5e.prepareSheetContext"](sheet, "greyhawkFactions", context);
     assert.equal(context.factions[0].name, "City Watch");
@@ -186,20 +204,39 @@ test("Party and PC faction tabs share edits and preserve existing Party standing
       querySelector: () => null,
       addEventListener: (event, callback) => { listeners[event] = callback; }
     };
-    callbacks.renderGroupActorSheet(sheet, { querySelector: () => tab });
+    const root = { querySelector: () => tab, addEventListener: tab.addEventListener };
+    callbacks.renderGroupActorSheet(sheet, root);
+    let intercepted = false;
+    const drop = {
+      dataTransfer: { getData: () => JSON.stringify({ type: "Item", uuid: "Compendium.greyhawk-shadows.factions.Item.draft" }) },
+      preventDefault() {}, stopImmediatePropagation() { intercepted = true; }
+    };
+    await listeners.drop(drop);
+    assert(intercepted);
+    assert.equal(sheet.activeTab, "greyhawkFactions");
+    assert.equal(factionRows(pc).find(row => row.key === "thieves-guild").members[0].score, 0);
+    assert.equal(factionRows(other).find(row => row.key === "thieves-guild").members[0].score, 0);
+    assert.equal(factionRows(party).find(row => row.key === "thieves-guild").average, "0.00");
+    assert.equal(factionRows(pc).find(row => row.key === "old-guild").members[0].score, -1);
     listeners.change({ target: { dataset: { faction: "city-watch", actor: "pc-one" }, value: "1" } });
     assert.equal(pc.change["flags.greyhawk-shadows.factions.city-watch.standing"], 1);
-    callbacks["dnd5e.prepareSheetContext"]({ actor: pc }, "greyhawkFactions", context);
+    callbacks["dnd5e.prepareSheetContext"]({ actor: pc }, "renown", context);
     assert.equal(context.factions[0].members[0].label, "Friendly");
     assert.equal(context.factionParty, false);
     callbacks.renderCharacterActorSheet({ actor: pc }, { querySelector: () => ({ ...tab, dataset: {} }) });
     listeners.change({ target: { dataset: { faction: "city-watch", actor: "pc-one" }, value: "0" } });
     assert.equal(factionRows(party, game.actors)[0].average, "0.00");
+    listeners.change({ target: { dataset: { faction: "thieves-guild", actor: "pc-one" }, value: "1" } });
+    await callbacks.renderGroupActorSheet(sheet, root);
+    await listeners.drop(drop);
+    assert.equal(factionRows(party).find(row => row.key === "thieves-guild").average, "0.50");
     game.user.isGM = false;
     callbacks["dnd5e.prepareSheetContext"](sheet, "greyhawkFactions", context);
     assert.equal(context.factionEditor, false);
   } finally {
     delete globalThis.Hooks;
     delete globalThis.game;
+    delete globalThis.Actor;
+    delete globalThis.fromUuid;
   }
 });
